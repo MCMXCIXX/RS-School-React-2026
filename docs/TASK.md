@@ -1,122 +1,122 @@
-# Task 2 — Routing (SPA) (AI era)
+# Задание 2 — маршрутизация в SPA (Routing, SPA, эпоха ИИ)
 
-> Part of the revised React program. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы по React. Обоснование программы см. в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`routing`** branch, and create your working branch from there.
+> **Стартовый проект:** возьми свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. раздел [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) — требования к репозиторию), переключись на его ветку **`routing`** и создай рабочую ветку от неё.
 
-## 🧠 What you'll build
+## 🧠 Что ты создашь
 
-A **Character catalog**: a paginated list of items, a detail view, search, an About page, and a 404
-page — a single-page application with **client-side routing**. The focus is **routing**: URL-driven
-state, nested layouts, and navigation.
+**Каталог персонажей** (Character catalog): список элементов с пагинацией, просмотр деталей, поиск,
+страница About и страница 404 — одностраничное приложение с **клиентской маршрутизацией**. Главный
+акцент — **маршрутизация**: состояние, задаваемое URL, вложенные макеты (layouts) и навигация.
 
-Suggested API: **[Rick & Morty API](https://rickandmortyapi.com/)** (no key, paginated, has detail
-endpoints). Any key-free paginated API works. **No backend** — the focus is React + routing.
+Рекомендуемый API: **[Rick & Morty API](https://rickandmortyapi.com/)** (без ключа, с пагинацией, есть
+эндпоинты деталей). Подойдёт любой API с пагинацией и без ключа. **Без бэкенда** — акцент на React + маршрутизации.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Навыки / цели обучения
 
-- Set up a router and a **nested layout** with an `Outlet`.
-- Drive UI from the **URL**: dynamic params, and **pagination synced to the URL**.
-- Navigate with links and programmatically.
-- Handle **unknown routes** with a 404 page.
+- Настроить роутер и **вложенный макет** с `Outlet`.
+- Управлять UI из **URL**: динамические параметры и **пагинация, синхронизированная с URL**.
+- Переходить по ссылкам и программно.
+- Обрабатывать **неизвестные маршруты** страницей 404.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
-- [Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/hooks/README.md)
+- [Хуки](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/hooks/README.md)
 - [React Router](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/router/README.md)
-- For TanStack Router: the [official docs](https://tanstack.com/router/latest).
-- [Playwright](https://playwright.dev/docs/intro) — end-to-end testing (introduced in this task).
+- Для TanStack Router: [официальная документация](https://tanstack.com/router/latest).
+- [Playwright](https://playwright.dev/docs/intro) — end-to-end тестирование (появляется в этом задании).
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **наставляет, решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги по сессиям + обоснованные решения).
+Полный протокол — в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). Этот стартовый проект поставляется вместе с
+каркасом коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалами для чтения
+по каждому решению в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этом задании:**
 
-- **Which router:** React Router **or** TanStack Router. Have the AI present the tradeoffs **neutrally**;
-  you choose and justify. Note (the AI should remind you) that this choice pairs with your later
-  state/query choices into a coherent stack (see the "library paths" in the program doc) — but it must
-  **not** steer your pick.
-- If using React Router: **data** vs **declarative** mode.
-- **URL schema** for pagination and details (e.g. `?page=2&details=1` vs `/:page/:id`).
-- **E2E scope & structure:** which user flows to cover with Playwright (e.g. pagination, master-detail, 404) and how to organize specs (page-object helpers vs inline). Keep E2E on user-visible behavior.
+- **Какой роутер:** React Router **или** TanStack Router. Попроси ИИ **нейтрально** изложить компромиссы;
+  выбираешь и обосновываешь ты. Учти (ИИ должен тебе об этом напомнить), что этот выбор складывается с
+  твоими последующими решениями по состоянию и запросам в целостный стек (см. «library paths» в документе
+  программы), но он **не должен** подталкивать тебя к конкретному варианту.
+- Если используешь React Router: **data** или **declarative** режим.
+- **Схема URL** для пагинации и деталей (например, `?page=2&details=1` или `/:page/:id`).
+- **Объём и структура E2E:** какие пользовательские сценарии покрыть через Playwright (например, пагинация, master-detail, 404) и как организовать спеки (хелперы в духе page object или инлайн-селекторы). E2E — только на поведение, видимое пользователю.
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Project setup (**5 points**)
+### Фича 1: Настройка проекта (**5 баллов**)
 
-- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript throughout; no `any`/`ts-ignore`.
+- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript везде; без `any` и `ts-ignore`.
 
-### Feature 2: Router & nested layout (**15 points**)
+### Фича 2: Роутер и вложенный макет (**15 баллов**)
 
-- Router configured for **SPA mode**.
-- A shared layout renders child routes through an **`Outlet`**.
+- Роутер настроен на **режим SPA**.
+- Общий макет рендерит дочерние маршруты через **`Outlet`**.
 
-### Feature 3: List with URL-synced pagination (**20 points**)
+### Фича 3: Список с пагинацией, синхронизированной с URL (**20 баллов**)
 
-- The list page shows items and pagination controls (visible after data loads).
-- The current page is reflected in the **URL** and always matches the visible page.
-- Changing the search resets the page to 1 and updates the URL.
+- Страница списка показывает элементы и элементы управления пагинацией (видны после загрузки данных).
+- Текущая страница отражается в **URL** и всегда совпадает с видимой страницей.
+- Изменение поиска сбрасывает страницу на 1 и обновляет URL.
 
-### Feature 4: Master-detail via `Outlet` (**15 points**)
+### Фича 4: Master-detail через `Outlet` (**15 баллов**)
 
-- Clicking an item opens a **detail view** (route with a param) beside the list, rendered via `Outlet`.
-- A loading indicator shows while details load; a close control hides them.
-- On first load no item is selected. The URL reflects page + selected item.
+- Клик по элементу открывает **просмотр деталей** (маршрут с параметром) рядом со списком, отрисованный через `Outlet`.
+- Пока грузятся детали, показывается индикатор загрузки; элемент управления закрытием их скрывает.
+- При первой загрузке ни один элемент не выбран. URL отражает страницу + выбранный элемент.
 
-### Feature 5: Search reflected in the URL (**10 points**)
+### Фича 5: Поиск, отражённый в URL (**10 баллов**)
 
-- A search control filters results and is reflected in the URL (e.g. `?search=rick`).
+- Элемент управления поиском фильтрует результаты и отражается в URL (например, `?search=rick`).
 
-### Feature 6: About page (**5 points**)
+### Фича 6: Страница About (**5 баллов**)
 
-- An About page with author info and a link to the RS School React course, reachable via a nav link.
+- Страница About с информацией об авторе и ссылкой на курс RS School React, доступная по ссылке в навигации.
 
-### Feature 7: 404 page (**5 points**)
+### Фича 7: Страница 404 (**5 баллов**)
 
-- Any unknown route shows a 404 page with a clear message and a link back to the app. Works on localhost.
+- Любой неизвестный маршрут показывает страницу 404 с понятным сообщением и ссылкой назад в приложение. Работает на localhost.
 
-### Feature 8: Unit tests (**10 points**)
+### Фича 8: Юнит-тесты (**10 баллов**)
 
-- Vitest + RTL tests covering routing, pagination, and the detail view. Network mocked. Coverage ≥ the thresholds.
+- Тесты на Vitest + RTL, покрывающие маршрутизацию, пагинацию и просмотр деталей. Сеть замокана. Покрытие ≥ порогов.
 
-### Feature 9: End-to-end tests (Playwright) (**15 points**)
+### Фича 9: End-to-end тесты (Playwright) (**15 баллов**)
 
-- Playwright E2E specs in `e2e/` cover the key user journeys: paginating the list, opening and closing a
-  detail view, searching, and hitting a 404. Tests run against the built app (`pnpm build && pnpm preview`)
-  and pass headlessly.
+- E2E-спеки Playwright в `e2e/` покрывают ключевые пользовательские сценарии: листание списка по страницам, открытие и закрытие
+  просмотра деталей, поиск и переход на 404. Тесты идут против собранного приложения (`pnpm build && pnpm preview`)
+  и проходят в headless-режиме.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `routing_{your-github-account}` created from the `routing` branch of your `rs-react-setup` repository; open your Pull Request into `routing` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
-3. Function components only (no class components needed here).
-4. Keep a `CHANGELOG.md`.
-5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description. Configure the SPA fallback to `index.html` so direct visits to nested URLs and page reloads work.
+1. Работай в ветке `routing_{your-github-account}`, созданной от ветки `routing` твоего репозитория `rs-react-setup`; открывай пул-реквест в `routing` — никогда в `main`. Полный порядок действий — в разделе [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. Стек: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
+3. Только функциональные компоненты (классовые здесь не нужны).
+4. Веди `CHANGELOG.md`.
+5. Разверни приложение (например, GitHub Pages, Netlify, Vercel) и добавь ссылку на живое приложение в описание PR. Настрой SPA-fallback на `index.html`, чтобы работали прямые переходы по вложенным URL и перезагрузка страницы.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Class components: **-50 each**. · Direct DOM manipulation or navigation bypassing the router (e.g. `window.location.href = ...`): **-50 each**.
-- Component libraries (MUI/AntD): **-100**.
-- Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
-- No E2E (Playwright) tests: **-30**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- TypeScript не используется: **-95** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Классовые компоненты: **-50** за каждый. · Прямая манипуляция DOM или навигация в обход роутера (например, `window.location.href = ...`): **-50** за каждую.
+- Библиотеки компонентов (MUI/AntD): **-100**.
+- Покрытие ниже порогов: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; всё покрытие <50%: **-50**.
+- Нет E2E-тестов (Playwright): **-30**.
+- Нет `CHANGELOG.md`: **-90**.
+- Приложение не развёрнуто: **-20**.
 
 ## FAQ
 
-### React Router or TanStack Router?
+### React Router или TanStack Router?
 
-Your choice — justify it in `CHANGELOG.md`. The AI must stay neutral.
+Твой выбор — обоснуй его в `CHANGELOG.md`. ИИ должен оставаться нейтральным.
 
-### Does the page param always need to be in the URL?
+### Параметр страницы всегда должен быть в URL?
 
-Yes, e.g. `?page=1` even by default.
+Да, например `?page=1`, даже по умолчанию.
 
-### Must the 404 work locally?
+### 404 должна работать локально?
 
-Yes — cross-check runs on localhost.
+Да — кросс-чек идёт на localhost.

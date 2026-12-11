@@ -1,1 +1,1 @@
-# Decision log — Character Catalog (Task 2)
+# Журнал решений — Character Catalog (Задание 2)

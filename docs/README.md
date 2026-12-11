@@ -1,22 +1,23 @@
-# docs/ — what to read, and when
+# docs/ — что читать и когда
 
-Reference material for this task. When a decision comes up, read the relevant entry here (or the official
-docs it links), then make your choice and record a one-line justification in `CHANGELOG.md`.
+Справочные материалы для этого задания. Когда встаёт вопрос о решении, прочитай нужный пункт здесь
+(или официальную документацию по ссылке), затем сделай выбор и запиши обоснование одной строкой в
+`CHANGELOG.md`.
 
-- **[`TASK.md`](./TASK.md)** — the assignment: what to build, the feature/points breakdown, and penalties.
-  Read this first.
-- **[`router.md`](./router.md)** — curated links to the official React Router documentation.
+- **[`TASK.md`](./TASK.md)** — само задание: что нужно сделать, разбивка по фичам и баллам, штрафы.
+  Читай в первую очередь.
+- **[`router.md`](./router.md)** — подборка ссылок на официальную документацию React Router.
 
-## Decision → reading map
+## Карта «решение → материалы для чтения»
 
-| When you're deciding…                                             | Read                                                                                                                   |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Router choice** (React Router vs TanStack Router)               | `router.md` → _Getting Started_ and _API Reference_                                                                    |
-| **Data vs declarative mode** (if React Router)                    | `router.md` → _Getting Started_ and the data-router links                                                              |
-| **URL schema** for pagination / selected detail / search          | `router.md` → _Basic Routing_ (URL values) and _Hooks_ (`useSearchParams`, `useParams`)                                |
-| **Nested layout / `Outlet`**                                      | `router.md` → _Navigation and Outlet_                                                                                  |
-| **Unit testing strategy** (what to test, how to mock the network) | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
-| **E2E scope & structure** (which journeys, how to organize specs) | [Playwright](https://playwright.dev/docs/intro)                                                                        |
+| Когда решаешь…                                                     | Что читать                                                                                                             |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Выбор роутера** (React Router или TanStack Router)               | `router.md` → _С чего начать работу с React Router_ и _Справочник по API_                                              |
+| **Режим data или declarative** (если React Router)                 | `router.md` → _С чего начать работу с React Router_ и ссылки про data router                                           |
+| **Схема URL** для пагинации / выбранной детали / поиска            | `router.md` → _Основы маршрутизации_ (URL values) и _Хуки в React Router v7_ (`useSearchParams`, `useParams`)          |
+| **Вложенный макет / `Outlet`**                                     | `router.md` → _Навигация и Outlet_                                                                                     |
+| **Стратегия юнит-тестов** (что тестировать, как мокать сеть)       | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
+| **Объём и структура E2E** (какие сценарии, как организовать спеки) | [Playwright](https://playwright.dev/docs/intro)                                                                        |
 
-> The feature requirements themselves live in `TASK.md`. This folder is for the **background reading** that
-> helps you make the task's decisions yourself.
+> Сами требования к фичам лежат в `TASK.md`. Эта папка — для **фонового чтения**, которое помогает
+> принимать решения по заданию самостоятельно.
