@@ -1,21 +1,21 @@
 <!--
-  Pull Request requirements: https://rs.school/docs/short-track/pull-request-requirements
-  Open this PR from `{module_name}_{your-github-account}` into the module branch (e.g. `functional-components`) — never into `main`.
-  Score: copy every item from your branch's `docs/TASK.md` → "Functional Requirements" (with its points) and
-  "Penalties", then mark each one: [x] done · [±] partly done (write the points) · [ ] not done.
-  The PR must not contain commented code or leftover/irrelevant files (auto-generated code, node_modules, etc.).
+  Требования к пул-реквесту: https://rs.school/docs/short-track/pull-request-requirements
+  Открывай этот PR из `{module_name}_{your-github-account}` в ветку модуля (например, `functional-components`) — никогда в `main`.
+  Баллы: скопируй каждый пункт из `docs/TASK.md` своей ветки → «Функциональные требования» (вместе с их баллами) и
+  «Штрафы», затем отметь каждый: [x] сделано · [±] частично сделано (впиши баллы) · [ ] не сделано.
+  В PR не должно быть закомментированного кода и лишних или нерелевантных файлов (автогенерированный код, node_modules и т. п.).
 -->
 
-1. Task: <!-- 🔗 link to your task in https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/tasks -->
-2. Screenshot:
-   <!-- 📸 drag-and-drop a screenshot of the result here -->
-3. Deployment: <!-- 🔗 URL -->
-4. Done DD.MM.YYYY / deadline DD.MM.YYYY
-5. Score: \_\_\_ / 100
+1. Задание: <!-- 🔗 ссылка на твоё задание в https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/tasks -->
+2. Скриншот:
+   <!-- 📸 перетащи сюда скриншот результата -->
+3. Деплой: <!-- 🔗 URL -->
+4. Готово DD.MM.YYYY / дедлайн DD.MM.YYYY
+5. Баллы: \_\_\_ / 100
 
-- <!-- Requirement group --> (\_\_ / \_\_)
-  - [ ] <!-- requirement --> (\_\_)
+- <!-- Группа требований --> (\_\_ / \_\_)
+  - [ ] <!-- требование --> (\_\_)
 
-Penalties:
+Штрафы:
 
-- [ ] <!-- penalty --> (-\_\_)
+- [ ] <!-- штраф --> (-\_\_)

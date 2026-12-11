@@ -1,40 +1,40 @@
-# RS React — course starters (AI era)
+# RS React — стартовые проекты курса (эпоха ИИ)
 
-Starter projects for the [RS School React course](https://github.com/rolling-scopes-school/tasks/tree/master/react).
-**Each course module has its own branch** with a ready-to-run project, the task spec and theory in `docs/`,
-and an AI coaching harness: you build the app **with an AI assistant coaching you**, not writing it for you.
+Стартовые проекты для [курса RS School по React](https://github.com/rolling-scopes-school/tasks/tree/master/react).
+**У каждого модуля курса есть своя ветка** — с готовым к запуску проектом, спецификацией задания и теорией в `docs/`,
+и каркасом ИИ-коучинга: ты собираешь приложение **с ИИ-ассистентом, который тебя наставляет**, а не пишет его за тебя.
 
-> **`main` is the task-less template** the module branches are generated from. There is nothing to build on
-> `main` — pick a module branch below.
+> **`main` — это шаблон без задания**, из которого генерируются ветки модулей. На `main` делать нечего —
+> выбери ветку модуля ниже.
 
-## Module branches
+## Ветки модулей
 
-| Branch                  | Task                                            |
-| ----------------------- | ----------------------------------------------- |
-| `functional-components` | Task 1 — Functional Components, State & Testing |
-| `routing`               | Task 2 — Routing, SPA                           |
-| `state-management`      | Task 3 — State Management + Context             |
-| `queries`               | Task 4 — Data Queries                           |
-| `advanced-hooks`        | Task 5 — Advanced Hooks & Patterns              |
-| `forms`                 | Task 6 — Forms                                  |
-| `performance`           | Task 7 — Performance Optimization               |
-| `nextjs-ssr-ssg`        | Task 8 — Next.js SSR / SSG                      |
+| Ветка                   | Задание                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| `functional-components` | Задание 1 — функциональные компоненты, состояние и тестирование |
+| `routing`               | Задание 2 — маршрутизация, SPA                                  |
+| `state-management`      | Задание 3 — управление состоянием + Context                     |
+| `queries`               | Задание 4 — запросы данных                                      |
+| `advanced-hooks`        | Задание 5 — продвинутые хуки и паттерны                         |
+| `forms`                 | Задание 6 — формы                                               |
+| `performance`           | Задание 7 — оптимизация производительности                      |
+| `nextjs-ssr-ssg`        | Задание 8 — Next.js SSR / SSG                                   |
 
-On every module branch:
+В каждой ветке модуля:
 
-- 📋 **What to build:** `docs/TASK.md` — requirements, feature/points breakdown, penalties.
-- 📚 **What to read:** `docs/` — curated theory per topic and an index (`docs/README.md`) mapping each
-  decision to its reading.
-- 🤖 **How the AI must help you:** `AGENTS.md` — the coaching contract (canonical source: `CLAUDE.md`).
-- 📝 **Your decision log:** `CHANGELOG.md` — **mandatory** (missing = -90 points).
+- 📋 **Что нужно сделать:** `docs/TASK.md` — требования, разбивка по фичам и баллам, штрафы.
+- 📚 **Что читать:** `docs/` — подобранная теория по каждой теме и индекс (`docs/README.md`), который
+  связывает каждое решение с материалами для чтения.
+- 🤖 **Как ИИ должен помогать:** `AGENTS.md` — контракт коучинга (канонический источник — `CLAUDE.md`).
+- 📝 **Твой журнал решений:** `CHANGELOG.md` — **обязателен** (нет файла = -90 баллов).
 
-## How to use this repo
+## Как пользоваться этим репозиторием
 
-1. **Create your own repository from this template:** on GitHub, click **Use this template → Create a new
-   repository**, and tick **Include all branches** — otherwise you only get `main` and none of the module
-   branches.
-2. **Clone your repository** and install the prerequisites below.
-3. **For each module**, create your working branch **from that module's branch**:
+1. **Создай свой репозиторий из этого шаблона:** на GitHub нажми **Use this template → Create a new
+   repository** и отметь **Include all branches** — иначе получишь только `main` и ни одной ветки
+   модулей.
+2. **Клонируй свой репозиторий** и установи то, что перечислено в разделе «Требования» ниже.
+3. **Для каждого модуля** создавай рабочую ветку **от ветки этого модуля**:
 
    ```sh
    git switch functional-components
@@ -42,46 +42,47 @@ On every module branch:
    pnpm install
    ```
 
-4. Work on your branch, commit, and push it to **your** repository.
-5. **Open a pull request from your branch into the module branch** (e.g.
-   `functional-components_your-github-account` → `functional-components`) in your repository. That PR is
-   what gets reviewed. Its description is pre-filled from `.github/pull_request_template.md`: fill it in and
-   copy your task's score items from `docs/TASK.md` into it.
+4. Работай в своей ветке, коммить и пушь её в **свой** репозиторий.
+5. **Открой пул-реквест из своей ветки в ветку модуля** (например,
+   `functional-components_your-github-account` → `functional-components`) в своём репозитории. Проверяют
+   именно этот PR. Его описание предзаполнено из `.github/pull_request_template.md`: заполни его и перенеси
+   туда пункты баллов своего задания из `docs/TASK.md`.
 
-### Branch rules
+### Правила веток
 
-- Working branches are named **`{module_name}_{github_account}`**, where `{module_name}` is the module
-  branch you started from — e.g. `functional-components_my-shiny-github-acc` → `functional-components`.
-- **Pull requests go into the module branch only — never into `main`.**
-- Don't merge one module's work into another module's branch; each module starts from its own branch.
+- Рабочие ветки называются **`{module_name}_{github_account}`**, где `{module_name}` — ветка модуля,
+  из которой ты начал, — например, `functional-components_my-shiny-github-acc` → `functional-components`.
+- **Пул-реквесты идут только в ветку модуля — никогда в `main`.**
+- Не мержи работу одного модуля в ветку другого: каждый модуль начинается со своей ветки.
 
-### Deploy a static module to GitHub Pages
+### Деплой статического модуля на GitHub Pages
 
-1. In your repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push your module's working branch. After **CI** succeeds for the push, **Deploy course modules to Pages** publishes the build.
-3. Open the deployment link in the workflow run and use it in your pull request. On a standard project site, the link is
+1. В своём репозитории открой **Settings → Pages** и установи **Source** в **GitHub Actions**.
+2. Запушь рабочую ветку модуля. После успешного **CI** для этого пуша **Deploy course modules to Pages** опубликует сборку.
+3. Открой ссылку на деплой в запуске workflow и используй её в пул-реквесте. На стандартном сайте проекта ссылка такая:
    `https://<github-account>.github.io/<repository>/<module>/`.
 
-The workflow lives on the default branch and saves each module's latest successful build on the generated
-`pages-builds` branch. Deploying a new module keeps earlier module links live.
+Этот workflow живёт на ветке по умолчанию и сохраняет последнюю успешную сборку каждого модуля в сгенерированной
+ветке `pages-builds`. Деплой нового модуля не ломает ссылки на предыдущие модули.
 
-For Routing, configure your router for the module's public base path and test a direct visit and reload on a
-nested URL. The workflow serves the routing app through the Pages `404.html` fallback, so these responses
-carry an HTTP 404 status even when the app renders the route.
+Для модуля Routing настрой роутер на публичный базовый путь модуля и проверь прямой заход и перезагрузку на
+вложенном URL. Workflow раздаёт приложение маршрутизации через fallback `404.html` GitHub Pages, поэтому такие
+ответы несут HTTP-статус 404, даже когда приложение отрисовывает маршрут.
 
-Deploy the Next.js SSR/SSG module to a host that supports request-time Next.js rendering.
+Деплой модуля Next.js SSR/SSG — на хост, который поддерживает рендеринг Next.js во время запроса.
 
-## Prerequisites
+## Требования
 
-- **Node.js 24** (LTS) — the version CI uses. `.nvmrc` pins it, so `nvm use` / `fnm use` picks it up.
-- **pnpm** — install it once with `corepack enable` or from <https://pnpm.io/installation>. Other package
-  managers are blocked (`only-allow pnpm`).
-- **LF line endings** — `.gitattributes` makes Git check files out with LF on every OS, which the
-  formatter expects. If your files were checked out before it was added (e.g. on Windows, where
-  `pnpm format` then flags every file), commit your work and re-checkout once:
+- **Node.js 24** (LTS) — версия, которую использует CI. `.nvmrc` фиксирует её, так что `nvm use` / `fnm use`
+  подхватят её.
+- **pnpm** — установи один раз через `corepack enable` или со страницы <https://pnpm.io/installation>.
+  Другие пакетные менеджеры заблокированы (`only-allow pnpm`).
+- **LF-окончания строк** — `.gitattributes` заставляет Git выдавать файлы с LF на любой ОС, на это
+  рассчитывает форматтер. Если файлы были выгружены до того, как он появился (например, на Windows, где
+  `pnpm format` потом ругается на каждый файл), закоммить работу и один раз перевыгрузи:
   `git rm --cached -r -q . && git reset --hard`.
 
-## Quick start
+## Быстрый старт
 
 ```sh
 pnpm install     # install dependencies + set up Husky hooks
@@ -94,127 +95,135 @@ pnpm format      # Oxfmt (check); pnpm format:fix to write
 pnpm build       # type-check + production build
 ```
 
-> First E2E run: `pnpm exec playwright install chromium` downloads the browser once.
+> При первом запуске E2E: `pnpm exec playwright install chromium` один раз скачивает браузер.
 
-## What's already set up
+## Что уже настроено
 
-- **Vite + React 19 + TypeScript** (`strict`, no `any`, no `ts-ignore`).
-- **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
-- **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
-- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
-  `src/App.test.tsx` — replace it with real tests).
-- **Playwright** for end-to-end tests (config in `playwright.config.ts`, specs in `e2e/`; a smoke spec is
-  included). Vitest owns `src/**`, Playwright owns `e2e/**` — separate globs.
-- **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
-  `verify:harness` + `test`. (E2E runs in CI, not in local hooks — browser downloads are heavy.)
-- **Per-assistant enforcement hooks** (on top of the instruction files below):
-  - **Claude Code** (`.claude/settings.json`): starts in **plan mode**, uses the course's **Coach** output
-    style (`.claude/output-styles/coach.md`, part of the system prompt), and a `UserPromptSubmit` hook
-    re-states the coaching contract each turn. Personal overrides go in `.claude/settings.local.json` (git-ignored).
-  - **Codex** (`.codex/config.toml`): a `UserPromptSubmit` hook re-injects the same contract every turn
-    (runs once you _trust_ the project in Codex).
-  - **Cursor** (`.cursor/hooks.json`): the contract is always applied via `.cursor/rules/coaching.mdc`;
-    a `beforeSubmitPrompt` hook additionally **blocks** if the instruction files have been stripped.
-- **Coaching skills** (`.claude/skills/`, mirrored to `.agents/skills/`) — see [below](#coaching-skills).
-- **Playwright MCP, opt-in** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — see
-  [below](#browser-mcp-playwright-opt-in).
-- Optional: add **MSW** yourself if you prefer it over Vitest mocks for the network layer.
+- **Vite + React 19 + TypeScript** (`strict`, без `any`, без `ts-ignore`).
+- **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) — линтер.
+- **Oxfmt** (`.oxfmtrc.json`) — форматтер: единый инструментарий oxc вместе с Oxlint.
+- **Vitest + React Testing Library + jsdom + jest-dom** для юнит- и компонентных тестов (смоук-тест лежит в
+  `src/App.test.tsx` — замени его настоящими тестами).
+- **Playwright** для end-to-end тестов (конфиг — `playwright.config.ts`, спеки — `e2e/`; смоук-спека
+  включена). Vitest владеет `src/**`, Playwright — `e2e/**`: глобы не пересекаются.
+- **Хуки Husky**: pre-commit запускает `verify:harness` + `lint` + `format`, pre-push —
+  `verify:harness` + `test`. (E2E идут в CI, а не в локальных хуках: браузеры скачивать слишком дорого.)
+- **Хуки-ограничители для каждого ассистента** (поверх файлов инструкций ниже):
+  - **Claude Code** (`.claude/settings.json`): стартует в **plan mode**, использует **Coach** output style
+    курса (`.claude/output-styles/coach.md`, часть системного промпта), а хук `UserPromptSubmit` каждый ход
+    заново напоминает контракт коучинга. Личные переопределения живут в `.claude/settings.local.json` (файл в
+    `.gitignore`).
+  - **Codex** (`.codex/config.toml`): хук `UserPromptSubmit` каждый ход заново внедряет тот же контракт
+    (заработает после того, как ты _доверишься_ проекту в Codex).
+  - **Cursor** (`.cursor/hooks.json`): контракт применяется всегда через `.cursor/rules/coaching.mdc`;
+    хук `beforeSubmitPrompt` вдобавок **блокирует**, если файлы инструкций урезали.
+- **Скиллы для коучинга** (`.claude/skills/`, зеркало — `.agents/skills/`) — см. [ниже](#скиллы-для-коучинга).
+- **Playwright MCP, по желанию** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — см.
+  [ниже](#браузерный-mcp-playwright-по-желанию).
+- Опционально: сам добавь **MSW**, если он удобнее моков Vitest для сетевого слоя.
 
-## Working with your AI assistant
+## Работа с ИИ-ассистентом
 
-Whichever assistant you use follows the **same** coaching rules. **[`AGENTS.md`](./AGENTS.md) is the
-cross-tool standard baseline** — the open [agents.md](https://agents.md) convention read by Codex, OpenCode,
-Kiro, Windsurf, Amazon Q, Aider, Gemini, Zed, VS Code, and more. The other files below carry the **same full
-rules** (not pointers) as redundancy for assistants that prefer their own file:
+Какого бы ассистента ты ни использовал, он следует **одним и тем же** правилам коучинга. **[`AGENTS.md`](./AGENTS.md) —
+базовый стандарт для всех инструментов**: открытая конвенция [agents.md](https://agents.md), которую читают Codex,
+OpenCode, Kiro, Windsurf, Amazon Q, Aider, Gemini, Zed, VS Code и другие. Остальные файлы ниже несут **те же полные
+правила** (не ссылки на них) — как дубль для ассистентов, которые предпочитают собственный файл:
 
-| Assistant                   | Instruction file                  |
-| --------------------------- | --------------------------------- |
-| **Any tool / the standard** | `AGENTS.md`                       |
-| Claude                      | `CLAUDE.md` (canonical source)    |
-| GitHub Copilot              | `.github/copilot-instructions.md` |
-| Gemini                      | `GEMINI.md`                       |
-| Cursor                      | `.cursor/rules/coaching.mdc`      |
+| Ассистент                       | Файл инструкций                     |
+| ------------------------------- | ----------------------------------- |
+| **Любой инструмент / стандарт** | `AGENTS.md`                         |
+| Claude                          | `CLAUDE.md` (канонический источник) |
+| GitHub Copilot                  | `.github/copilot-instructions.md`   |
+| Gemini                          | `GEMINI.md`                         |
+| Cursor                          | `.cursor/rules/coaching.mdc`        |
 
-**Using another assistant?** Whatever tool you use, point it at **`AGENTS.md`** (or `CLAUDE.md`) — the same
-coaching rules apply no matter which file loaded. Convenience hooks (plan-mode default, a per-turn reminder,
-a tamper tripwire) ship for Claude/Codex/Cursor, but the rules **don't depend on them**.
+**Используешь другого ассистента?** Каким бы инструментом ты ни пользовался, направь его на **`AGENTS.md`** (или
+`CLAUDE.md`) — одни и те же правила коучинга действуют, какой бы файл ни загрузился. Удобные хуки (plan mode по
+умолчанию, напоминание каждый ход, сигнализация о подмене правил) есть для Claude/Codex/Cursor, но правила
+**от них не зависят**.
 
-The assistant will: **not** write the whole app; ask you to **plan first**; at each decision point lay out
-the **options + the criteria to weigh them + what to read** in `docs/`, then let **you choose and justify**
-(it will decline "just build it" **and** "which is better? / you decide" — it won't hand you the pick);
-and record every decision in `CHANGELOG.md`. You own the code and must be able to explain every line.
+Ассистент будет: **не** писать приложение целиком; просить тебя **сначала спланировать**; в каждой точке принятия
+решения раскладывать **варианты + критерии для их сравнения + что читать** в `docs/`, а затем давать **тебе выбрать
+и обосновать** (он откажется и от «просто сделай», **и** от «что лучше? / сам реши» — готовый выбор он тебе не
+подсунет); и записывать каждое решение в `CHANGELOG.md`. Код принадлежит тебе, и ты должен уметь объяснить каждую
+строку.
 
-> This repo ships a **coaching-harness integrity check** (`pnpm verify:harness`, run by the Husky hooks
-> and CI): it confirms the instruction files and the in-code `AI-COACH-RULES` notes are present. Removing
-> them is not the assignment — the check will fail your commit, and it's visible in review.
+Ассистент общается с тобой по-русски: объяснения, вопросы, варианты решений, критерии и обратная
+связь — на русском. Код, имена файлов, команды и названия технологий остаются на английском, а сами
+правила обучения для ассистента (`AGENTS.md`, `CLAUDE.md`) — на английском, чтобы одинаково работать
+в разных инструментах.
 
-## Coaching skills
+> В этом репозитории есть **проверка целостности каркаса коучинга** (`pnpm verify:harness`, её запускают хуки Husky
+> и CI): она подтверждает, что файлы инструкций и пометки `AI-COACH-RULES` в коде на месте. Удалять их — не часть
+> задания: проверка завалит твой коммит, и это будет видно на ревью.
 
-Slash-command helpers that **coach, never implement** — they report findings, point to the reading and ask
-you questions; you make the changes. You run them on purpose (`/review`, `/quiz-me`, …); the AI can suggest
-them but never triggers them by itself.
+## Скиллы для коучинга
 
-| Always available      | What it does                                                                   |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `/explain [concept]`  | Explains a concept with a small example unrelated to your task + where to read |
-| `/options [decision]` | Options + criteria + reading for a decision — you pick                         |
-| `/review [path]`      | Findings on your changes (severity, rule, reading) — no rewrites               |
-| `/test-ideas`         | Behaviors worth testing (Given/When/Then) — no test code                       |
-| `/debug-coach`        | Hypotheses + what to inspect — not the fix                                     |
-| `/quiz-me`, `/defend` | Self-check and a mock cross-check on your own code                             |
-| `/log-decision`       | Drafts the `CHANGELOG.md` entry from **your** words                            |
+Хелперы в виде слэш-команд, которые **наставляют, но не реализуют**: они сообщают находки, указывают на материалы
+для чтения и задают тебе вопросы; изменения делаешь ты. Ты запускаешь их намеренно (`/review`, `/quiz-me`, …); ИИ
+может их предложить, но сам никогда не запускает.
 
-**Topic skills** (`/hooks-review`, `/routing-review`, `/state-review`, `/query-review`, `/a11y-review`,
-`/composition-review`, `/forms-review`, `/rsc-review`, `/e2e-review`, …) ship on the module branches whose
-task needs them (none on `main`) and are switched on in `.claude/settings.json` → `skillOverrides`. If a
-branch ships one that is off, turn it on for yourself in the git-ignored `.claude/settings.local.json`:
+| Всегда доступно       | Что делает                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| `/explain [concept]`  | Объясняет понятие на маленьком примере, не связанном с твоим заданием, + что читать         |
+| `/options [decision]` | Варианты + критерии + материалы для чтения по решению — выбираешь ты                        |
+| `/review [path]`      | Находки по твоим изменениям (серьёзность, правило, материал для чтения) — без переписывания |
+| `/test-ideas`         | Поведения, которые стоит протестировать (Given/When/Then) — без кода тестов                 |
+| `/debug-coach`        | Гипотезы + что проверить — не готовое исправление                                           |
+| `/quiz-me`, `/defend` | Самопроверка и учебная перекрёстная проверка твоего кода                                    |
+| `/log-decision`       | Черновик записи в `CHANGELOG.md` из **твоих** слов                                          |
+
+**Тематические скиллы** (`/hooks-review`, `/routing-review`, `/state-review`, `/query-review`, `/a11y-review`,
+`/composition-review`, `/forms-review`, `/rsc-review`, `/e2e-review`, …) поставляются в ветках модулей, которым они
+нужны по заданию (на `main` их нет), и включаются в `.claude/settings.json` → `skillOverrides`. Если в ветке есть
+выключенный скилл, включи его себе в игнорируемом Git файле `.claude/settings.local.json`:
 
 ```json
 { "skillOverrides": { "a11y-review": "on" } }
 ```
 
-Skills used for a step are noted in `CHANGELOG.md`. Assistants other than Claude Code read the same skills
-from `.agents/skills/`; the coaching rules are written into each skill, so they apply there too.
+Использованные на шаге скиллы отмечаются в `CHANGELOG.md`. Ассистенты помимо Claude Code читают те же скиллы из
+`.agents/skills/`; правила коучинга записаны в каждый скилл, поэтому действуют и там.
 
-## Browser MCP (Playwright, opt-in)
+## Браузерный MCP (Playwright, по желанию)
 
-Lets your assistant **open the running app** to inspect it — accessibility tree, console, network — so it can
-help you debug and explore role-based locators. It is **off until you enable it**, pinned to one version,
-headless, and configured with `--codegen none`.
+Позволяет ассистенту **открыть запущенное приложение** и осмотреть его — дерево доступности, консоль, сеть, — чтобы
+помочь тебе отлаживать и подбирать локаторы по ролям. Он **выключен, пока ты его не включишь**, зафиксирован на одной
+версии, работает headless и настроен с `--codegen none`.
 
-- **Claude Code:** asks for approval the first time (`.mcp.json`).
-- **Cursor:** enable `playwright` under _Settings → MCP_ (`.cursor/mcp.json`).
-- **Codex:** shipped with `enabled = false`; run `codex -c mcp_servers.playwright.enabled=true` to opt in.
-- **VS Code / Copilot:** discovers `.mcp.json` in trusted workspaces; disable it for yourself via
-  _MCP: List Servers_.
+- **Claude Code:** спросит подтверждение при первом запуске (`.mcp.json`).
+- **Cursor:** включи `playwright` в _Settings → MCP_ (`.cursor/mcp.json`).
+- **Codex:** поставляется с `enabled = false`; запусти `codex -c mcp_servers.playwright.enabled=true`, чтобы включить.
+- **VS Code / Copilot:** находит `.mcp.json` в доверенных воркспейсах; выключи его себе через _MCP: List Servers_.
 
-> It will **not write your E2E tests** — those are graded work. Playwright's test agents
-> (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
-> fails if their files appear.
+> Он **не будет писать твои E2E-тесты** — это оцениваемая работа. Тестовые агенты Playwright
+> (`npx playwright init-agents`: planner / generator / healer) здесь запрещены, а проверка каркаса падает, если их
+> файлы появятся.
 
-## Creating a module branch from `main` (course authors)
+## Создание ветки модуля из `main` (авторы курса)
 
-1. Branch off `main`: `git switch main && git switch -c <module>` — the branch name is the module name
-   (students' branches are `<module>_<github-account>`). Add the branch to the table at the top of this
-   README on `main`.
-2. `package.json`: set `name` (`rs-react-<module>`) and `aiCoaching.task` (e.g. `"Task 3"`) — the mirror
-   headers read this label.
-3. `docs/TASK.md`: paste the task spec from
+1. Ответвись от `main`: `git switch main && git switch -c <module>` — имя ветки и есть имя модуля (ветки
+   студентов называются `<module>_<github-account>`). Добавь ветку в таблицу в начале этого README на `main`.
+2. `package.json`: задай `name` (`rs-react-<module>`) и `aiCoaching.task` (например, `"Task 3"`) — заголовки в
+   файлах-зеркалах читают эту метку.
+3. `docs/TASK.md`: вставь спецификацию задания из
    [`react/modules/tasks/`](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/tasks).
-   Make every relative link absolute (theory modules →
-   `https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/<topic>`), and replace the
-   _"Fresh repository; dedicated branch; first commit only `README.md`"_ requirement with this repo's
-   workflow (branch `<module>_<github-account>` from `<module>`, PR into `<module>`, never `main`). Add one
-   theory file per topic (copied from
+   Сделай все относительные ссылки абсолютными (модули теории →
+   `https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/<topic>`), а требование
+   _«Свежий репозиторий; выделенная ветка; первый коммит — только `README.md`»_ замени на workflow этого
+   репозитория (ветка `<module>_<github-account>` от `<module>`, PR в `<module>`, никогда в `main`). Добавь по
+   одному файлу теории на тему (скопированному из
    [`react/modules/<topic>/README.md`](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules))
-   and fill the decision → reading table in `docs/README.md`.
-4. `CLAUDE.md`: set the H1, §1 context (the app being built), and §4 task-specific decision points
-   (options + criteria + reading — never a recommended pick). Then run `pnpm instructions:sync`.
-5. `scripts/verify-harness.mjs`: add the theory file(s) to `docsFiles`.
-6. Topic skills: add the task's topic skills to `.claude/skills/` (keep the `COACH-SKILL` preamble and
-   `disable-model-invocation: true`), switch them on in `.claude/settings.json` → `skillOverrides`, and run
-   `pnpm instructions:sync` to mirror them into `.agents/skills/`.
-7. **Tasks without E2E (1, 7):** remove `@playwright/test`, `playwright.config.ts`, `e2e/`, the `e2e*` scripts,
-   the CI browser/E2E steps, and `playwright.config.ts` from `sentinelFiles`.
-8. Rename the placeholder heading (`index.html` title, `src/App.tsx`, both smoke tests), set the
-   `CHANGELOG.md` title, then run `pnpm install && pnpm verify:harness && pnpm lint && pnpm format && pnpm test`.
+   и заполни таблицу «решение → материалы для чтения» в `docs/README.md`.
+4. `CLAUDE.md`: задай H1, контекст в §1 (какое приложение собирается) и специфичные для задания точки принятия
+   решений в §4 (варианты + критерии + материалы для чтения — никогда не готовый выбор). Затем запусти
+   `pnpm instructions:sync`.
+5. `scripts/verify-harness.mjs`: добавь файл(ы) теории в `docsFiles`.
+6. Тематические скиллы: добавь тематические скиллы задания в `.claude/skills/` (сохрани преамбулу `COACH-SKILL`
+   и `disable-model-invocation: true`), включи их в `.claude/settings.json` → `skillOverrides` и запусти
+   `pnpm instructions:sync`, чтобы отразить их в `.agents/skills/`.
+7. **Задания без E2E (1, 7):** удали `@playwright/test`, `playwright.config.ts`, `e2e/`, скрипты `e2e*`,
+   шаги CI для браузера/E2E и `playwright.config.ts` из `sentinelFiles`.
+8. Переименуй заголовок-плейсхолдер (title в `index.html`, а также заголовки в `src/App.tsx` и в обоих
+   смоук-тестах), задай заголовок `CHANGELOG.md`, затем запусти
+   `pnpm install && pnpm verify:harness && pnpm lint && pnpm format && pnpm test`.

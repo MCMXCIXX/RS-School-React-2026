@@ -1,18 +1,18 @@
-# docs/ — what to read, and when
+# docs/ — что читать и когда
 
-Reference material for this task. When a decision comes up, read the relevant entry here (or the official
-docs it links), then make your choice and record a one-line justification in `CHANGELOG.md`.
+Справочные материалы для этого задания. Когда встаёт какой-то выбор, прочитай соответствующий пункт здесь (или
+официальную документацию, на которую он ссылается), затем сделай свой выбор и запиши однострочное обоснование в
+`CHANGELOG.md`.
 
-- **[`TASK.md`](./TASK.md)** — the assignment: what to build, the feature/points breakdown, and penalties.
-  Read this first.
-- Theory files for the task's topics live next to this index (one curated reading list per topic, linking
-  to the official documentation).
+- **[`TASK.md`](./TASK.md)** — задание: что собирать, разбивка по фичам и баллам, штрафы. Прочитай это первым.
+- Файлы теории по темам задания лежат рядом с этим индексом (по одному подобранному списку чтения на тему, со
+  ссылками на официальную документацию).
 
-## Decision → reading map
+## Решение → материалы для чтения
 
-| When you're deciding… | Read |
-| --------------------- | ---- |
-|                       |      |
+| Когда ты решаешь… | Что читать |
+| ----------------- | ---------- |
+|                   |            |
 
-> The feature requirements themselves live in `TASK.md`. This folder is for the **background reading** that
-> helps you make the task's decisions yourself.
+> Сами требования к фичам лежат в `TASK.md`. Эта папка — для **фонового чтения**, которое помогает тебе самому
+> принимать решения по заданию.
