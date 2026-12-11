@@ -1,153 +1,168 @@
-# Task 8 — Next.js SSR / SSG (AI era)
+# Задание 8 — Next.js SSR / SSG (эпоха ИИ)
 
-> Part of the revised React program. See the rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы React. Обоснование см. в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`nextjs-ssr-ssg`** branch, and create your working branch from there. This starter is already a fresh `create-next-app` (App Router) project; build the app from scratch on top of it.
+> **Стартовый проект:** используй свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. [Требования к репозиторию](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), переключись на его ветку **`nextjs-ssr-ssg`** и создай из неё свою рабочую ветку. Этот стартовый проект — уже свежий проект `create-next-app` (App Router); строй приложение с нуля на его основе.
 
-> **Change from the old task:** there is **no migration** from a previous `api-queries` branch.
+> **Отличие от старой задачи:** миграции из предыдущей ветки `api-queries` **нет**.
 
-## 🧠 What you'll build
+## 🧠 Что ты построишь
 
-A **server-rendered application** using **Next.js (App Router)** that reuses the "search results + detail
-panel" idea from earlier tasks, but implemented the Next.js way: **React Server Components**, **server
-actions**, **file-based routing**, internationalization, and image optimization.
+**Приложение с серверным рендерингом** на **Next.js (App Router)**, которое переиспользует идею «результаты
+поиска + панель деталей» из предыдущих задач, но собрано так, как принято в Next.js: **React Server
+Components**, **серверные экшены**, **маршрутизация на основе файлов**, интернационализация и оптимизация
+изображений.
 
-Suggested API: any key-free public API with search + detail (e.g. Rick & Morty, GitHub REST, PokeAPI).
-**No custom backend required** beyond Next.js server components / route handlers.
+Предлагаемый API: любой публичный API без ключа с поиском и деталями (например, Rick & Morty, GitHub REST,
+PokeAPI). **Собственный бэкенд не нужен** — достаточно серверных компонентов Next.js и обработчиков
+маршрутов (route handlers).
 
-> **Optional:** you may use the experimental [`vinext`](https://github.com/cloudflare/vinext) framework
-> instead of Next.js. It is still experimental, but allowed for this task.
+> **Опционально:** можно использовать экспериментальный фреймворк [`vinext`](https://github.com/cloudflare/vinext)
+> вместо Next.js. Он всё ещё экспериментальный, но в этой задаче разрешён.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Скиллы / цели обучения
 
-- Understand **SSR vs CSR vs SSG** and the role of **React Server Components**.
-- Build with the **App Router**: file-based routing, shared layouts, server/client components.
-- Use **server actions** for data operations (search, CSV generation).
-- Add **internationalization** with **next-intl** and optimized images with **`next/image`**.
+- Понимать **SSR vs CSR vs SSG** и роль **React Server Components**.
+- Строить приложение на **App Router**: маршрутизация на основе файлов, общие макеты (layout), серверные и
+  клиентские компоненты.
+- Использовать **серверные экшены** для операций с данными (поиск, генерация CSV).
+- Добавить **интернационализацию** с **next-intl** и оптимизированные изображения с **`next/image`**.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
-- [Next.js SSR/SSG module](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/nextjs-ssr-ssg/README.md)
+- [Модуль Next.js SSR/SSG](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/nextjs-ssr-ssg/README.md)
 - [Next.js docs — App Router](https://nextjs.org/docs/app)
 - [Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
 - [Forms and Server Actions](https://nextjs.org/docs/app/guides/forms)
-- [next-intl](https://next-intl.dev/) and its
+- [next-intl](https://next-intl.dev/) и его
   [`createNavigation`](https://next-intl.dev/docs/getting-started/app-router/with-i18n-routing#i18n-navigation)
-- [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
+- [Playwright](https://playwright.dev/docs/intro) — end-to-end тестирование.
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **наставляет, а решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги по сессиям + обоснованные
+решения). Полный протокол см. в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). Этот стартовый проект поставляется с
+каркасом коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалами для чтения
+по каждому решению в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этой задаче:**
 
-- Which components are **server** vs **client** (move as much as possible to the server).
-- **Static (SSG)** vs **dynamic (SSR)** rendering per route.
-- Where **server actions** vs client-side data libraries are appropriate.
-- **E2E scope & structure:** which flows to cover with Playwright (locale switch, navigation across
-  server-rendered routes, search via server action, CSV export). Run against `next build && next start`.
+- Какие компоненты **серверные**, а какие **клиентские** (переноси на сервер как можно больше).
+- **Статический (SSG)** или **динамический (SSR)** рендеринг для каждого маршрута.
+- Где уместны **серверные экшены**, а где — клиентские библиотеки загрузки данных.
+- **Объём и структура E2E:** какие сценарии покрыть Playwright (смена локали, навигация по маршрутам с
+  серверным рендерингом, поиск через серверный экшен, экспорт CSV). Запускай против `next build && next start`.
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Fresh Next.js App Router app (**5 points**)
+### Фича 1: Свежее приложение Next.js на App Router (**5 баллов**)
 
-- A fresh `create-next-app` (App Router) project — **this starter already is one** — with TypeScript and file-based routing. Builds and runs.
+- Свежий проект `create-next-app` (App Router) — **этот стартовый проект уже такой** — на TypeScript и с
+  маршрутизацией на основе файлов. Собирается и запускается.
 
-### Feature 2: Internationalization (**10 points**)
+### Фича 2: Интернационализация (**10 баллов**)
 
-- **next-intl** is used for internationalization with at least two languages: **+5**.
-- The language can be changed via a **client-side switcher**: **+5**.
-- UI and navigation only; API data need not be translated.
+- Для интернационализации используется **next-intl** как минимум с двумя языками: **+5**.
+- Язык можно менять через **переключатель на стороне клиента** (client-side switcher): **+5**.
+- Только интерфейс и навигация; данные из API переводить не нужно.
 
-### Feature 3: Shared layout (**5 points**)
+### Фича 3: Общий макет (**5 баллов**)
 
-- A shared root layout is used across all pages.
+- Общий корневой макет используется на всех страницах.
 
-### Feature 4: 404 page (**5 points**)
+### Фича 4: Страница 404 (**5 баллов**)
 
-- A 404 page is shown for unknown routes.
+- Для неизвестных маршрутов показывается страница 404.
 
-### Feature 5: Image rendering (**10 points**)
+### Фича 5: Рендеринг изображений (**10 баллов**)
 
-- All images are rendered via **`next/image`** (with `remotePatterns` configured for external URLs).
-- If your API has no images, you get these points automatically.
+- Все изображения рендерятся через **`next/image`** (с `remotePatterns`, настроенным для внешних URL).
+- Если в твоём API нет изображений, эти баллы начисляются автоматически.
 
-### Feature 6: Localized links (**10 points**)
+### Фича 6: Локализованные ссылки (**10 баллов**)
 
-- All navigation links use **next-intl** `createNavigation` so they work across locales.
+- Все ссылки навигации используют `createNavigation` из **next-intl**, чтобы работать во всех локалях.
 
-### Feature 7: About page as SSG server component (**10 points**)
+### Фича 7: Страница About как SSG-серверный компонент (**10 баллов**)
 
-- The About page content is a **server component** only (no client components for core content): **+5**.
-- The About page is **statically generated** (SSG); no client-side data fetching: **+5**.
+- Содержимое страницы About — только **серверный компонент** (никаких клиентских компонентов для основного
+  контента): **+5**.
+- Страница About **генерируется статически** (SSG); загрузки данных на клиенте нет: **+5**.
 
-### Feature 8: Server-side CSV via server action (**10 points**)
+### Фича 8: CSV на сервере через серверный экшен (**10 баллов**)
 
-- CSV export is compiled and served **from the server** via a server action (e.g. with `useActionState`) or a
+- Экспорт CSV собирается и отдаётся **с сервера** через серверный экшен (например, с `useActionState`) или
   route handler.
 
-### Feature 9: Search results page with server components + SSR (**10 points**)
+### Фича 9: Страница результатов поиска на серверных компонентах + SSR (**10 баллов**)
 
-- The initial load of the search results page (current page + query params) is **server-rendered**: **+5**.
-- The results list and layout (including the detail-panel container) are **server components**: **+5**.
+- Первая загрузка страницы результатов поиска (текущая страница + параметры запроса) **рендерится на
+  сервере**: **+5**.
+- Список результатов и макет (включая контейнер панели деталей) — **серверные компоненты**: **+5**.
 
-### Feature 10: Server actions for search & detail selection (**10 points**)
+### Фича 10: Серверные экшены для поиска и выбора деталей (**10 баллов**)
 
-- Search submissions run through **server actions** / server functions, not ad-hoc client-only `fetch`: **+5**.
-- Selecting an item triggers **server-side** data fetching for its detail panel: **+5**.
+- Отправка поиска идёт через **серверные экшены** / серверные функции, а не через ad-hoc `fetch` только на
+  клиенте: **+5**.
+- Выбор элемента запускает **серверную** загрузку данных для его панели деталей: **+5**.
 
-### Feature 11: End-to-end tests (Playwright) (**15 points**)
+### Фича 11: End-to-end тесты (Playwright) (**15 баллов**)
 
-- Playwright E2E specs in `e2e/` cover the key journeys (locale switch, navigation across routes, search via
-  server action, CSV export). Run against a production server (`next build && next start`) and pass headlessly.
+- Спеки Playwright E2E в `e2e/` покрывают ключевые сценарии (смена локали, навигация по маршрутам, поиск
+  через серверный экшен, экспорт CSV). Запускаются против production-сервера (`next build && next start`) и
+  проходят в headless-режиме.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `nextjs-ssr-ssg_{your-github-account}` created from the `nextjs-ssr-ssg` branch of your `rs-react-setup` repository; open your Pull Request into `nextjs-ssr-ssg` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. **Next.js App Router + TypeScript.** ESLint per Next defaults (this task is the Oxlint carve-out).
-   **Playwright** is still required for E2E.
-3. Theme switching (if included) implemented by hand (React Context + optional `localStorage`); no `next-themes`.
-4. Keep a `CHANGELOG.md`.
-5. Deploy the app (e.g. Vercel, Netlify) and add the live link to the PR description.
+1. Работай в ветке `nextjs-ssr-ssg_{your-github-account}`, созданной из ветки `nextjs-ssr-ssg` твоего репозитория `rs-react-setup`; открывай пул-реквест в `nextjs-ssr-ssg` — никогда в `main`. Полный процесс см. в [Требования к репозиторию](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. **Next.js App Router + TypeScript.** ESLint с настройками Next.js по умолчанию (в этой задаче —
+   исключение из правила Oxlint). **Playwright** по-прежнему обязателен для E2E.
+3. Переключение темы (если оно есть) реализуется вручную (React Context + опционально `localStorage`); без
+   `next-themes`.
+4. Веди `CHANGELOG.md`.
+5. Задеплой приложение (например, на Vercel, Netlify) и добавь ссылку на живое приложение в описание PR.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-100** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Direct DOM manipulation inside components: **-50 each**.
-- Component libraries (MUI/AntD): **-100**.
-- No E2E (Playwright) tests: **-30**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- TypeScript не используется: **-100** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Прямая манипуляция DOM внутри компонентов: **-50 за каждую**.
+- Библиотеки компонентов (MUI/AntD): **-100**.
+- Нет E2E-тестов (Playwright): **-30**.
+- Нет `CHANGELOG.md`: **-90**.
+- Приложение не задеплоено: **-20**.
 
 ## FAQ
 
-### Do I migrate my old app?
+### Мигрировать старое приложение?
 
-No — build fresh on this starter (it's already a `create-next-app` App Router project).
+Нет — строй заново на этом стартовом проекте (это уже проект `create-next-app` с App Router).
 
-### Do I translate API data?
+### Переводить данные из API?
 
-No — localize UI and navigation only (texts, headings, labels).
+Нет — локализуй только интерфейс и навигацию (тексты, заголовки, подписи).
 
-### Where should requests go?
+### Куда должны уходить запросы?
 
-Search results and item details → server (RSC with `searchParams` for the initial load, server actions for search and selection; see Features 9–10). Client data libraries (RTK Query / TanStack Query) are allowed only for extra client-side interactions beyond these requirements. Move as much as possible to the server.
+Результаты поиска и детали элемента → на сервер (RSC с `searchParams` для начальной загрузки, серверные
+экшены для поиска и выбора; см. фичи 9–10). Клиентские библиотеки загрузки данных (RTK Query / TanStack
+Query) разрешены только для дополнительных клиентских взаимодействий сверх этих требований. Переноси на
+сервер как можно больше.
 
-### When should a component be a server component?
+### Когда компонент должен быть серверным?
 
-Whenever it needs no state or hooks — better for performance and SEO.
+Всегда, когда ему не нужны состояние или хуки — так лучше для производительности и SEO.
 
-### How do I serve the CSV?
+### Как отдавать CSV?
 
-Build it on the server. A route handler can send it with proper headers (`Content-Type`, `Content-Disposition`); a server action returns the CSV string, and the client downloads it as a `Blob`.
+Собирай его на сервере. Обработчик маршрута (route handler) может отдать его с правильными заголовками
+(`Content-Type`, `Content-Disposition`); серверный экшен возвращает строку CSV, а клиент скачивает её как
+`Blob`.
 
-### What about external images?
+### А что с внешними изображениями?
 
-Configure `images.remotePatterns` in `next.config`; avoid custom loaders unless strictly necessary.
+Настрой `images.remotePatterns` в `next.config`; не используй кастомные загрузчики, если без них можно
+обойтись.
 
-### Where to deploy?
+### Куда деплоить?
 
-Anywhere (Vercel, Netlify, GitHub Pages, …). Vercel integrates tightly with Next.js.
+Куда угодно (Vercel, Netlify, GitHub Pages, …). Vercel тесно интегрирован с Next.js.

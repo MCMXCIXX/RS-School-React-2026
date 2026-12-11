@@ -1,47 +1,51 @@
-# Next.js. SSR and SSG ⚙️
+# Next.js. SSR и SSG ⚙️
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** and curated articles — read them when a decision in `TASK.md` depends on
-> understanding server rendering, React Server Components or Next.js.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки
+> ниже ведут на **официальную документацию** и подобранные статьи — читай их, когда решение в `TASK.md`
+> зависит от понимания серверного рендеринга, React Server Components или Next.js.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-This module introduces students to Server Side Rendering and Static Site Generation with Next.js framework. It aims to provide an in-depth understanding of server rendering and difference between client and server computations. The module covers a range of topics from understating the principles of server rendering to implementing it with Next.js, and React Server Components.
+Этот модуль знакомит студентов с серверным рендерингом (Server Side Rendering) и статической генерацией
+сайта (Static Site Generation) на фреймворке Next.js. Его цель — дать глубокое понимание серверного
+рендеринга и разницы между клиентскими и серверными вычислениями. Модуль охватывает темы от принципов
+серверного рендеринга до его реализации на Next.js и React Server Components.
 
-In addition, this module covers alternative approaches of enabling SSG and SSR for React application: the React-Router 7 (ex Remix), and TanStack Start.
+Кроме того, модуль рассматривает альтернативные подходы к включению SSG и SSR для React-приложения:
+React Router 7 (бывший Remix) и TanStack Start.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+После этого модуля ты:
 
-- Understand principles and goals of server rendering.
-- Learn how to migrate from client to server rendering with Next.js.
-- Get familiar with React Server Components.
+- Понимаешь принципы и цели серверного рендеринга.
+- Умеешь переходить с клиентского рендеринга на серверный с Next.js.
+- Знаком с React Server Components.
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **12 hours**
+- **12 часов**
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to study the following resources:
+Изучи следующие материалы:
 
-1. **Understanding client and server rendering:**
-   - [SSR vs CSR](https://wpwebinfotech.com/blog/server-side-rendering-vs-client-side-rendering/) - 1 hour
-   - [SSR vs SSG](https://www.sanity.io/ssr-vs-ssg-guide) - 30 minutes
-   - [The two reacts](https://overreacted.io/the-two-reacts/) - 30 minutes
+1. **Понимание клиентского и серверного рендеринга:**
+   - [SSR vs CSR](https://wpwebinfotech.com/blog/server-side-rendering-vs-client-side-rendering/) - 1 час
+   - [SSR vs SSG](https://www.sanity.io/ssr-vs-ssg-guide) - 30 минут
+   - [The two reacts](https://overreacted.io/the-two-reacts/) - 30 минут
 
-2. **React Server Components:**
-   - [RSC from scratch](https://github.com/reactwg/server-components/discussions/5) - 2 hours
-   - [Sense of RSC](https://www.joshwcomeau.com/react/server-components/) - 2 hours
+2. **Серверные компоненты (React Server Components):**
+   - [RSC from scratch](https://github.com/reactwg/server-components/discussions/5) - 2 часа
+   - [Sense of RSC](https://www.joshwcomeau.com/react/server-components/) - 2 часа
 
 3. **Next.js:**
-   - [Migration from Vite to Next.js](https://nextjs.org/docs/app/building-your-application/upgrading/from-vite) - 2 hours
-   - [Next.js quick start](https://nextjs.org/docs/getting-started/installation) - 4 hours
+   - [Migration from Vite to Next.js](https://nextjs.org/docs/app/building-your-application/upgrading/from-vite) - 2 часа
+   - [Next.js quick start](https://nextjs.org/docs/getting-started/installation) - 4 часа
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-Expand your knowledge with these additional materials:
+Расширь знания с помощью этих дополнительных материалов:
 
 1. [React Router Framework](https://reactrouter.com/start/framework/installation)
 2. [Address Book RR7 Tutorial](https://reactrouter.com/tutorials/address-book)

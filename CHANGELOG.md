@@ -1,1 +1,1 @@
-# Decision log — Next.js SSR / SSG (Task 8)
+# Журнал решений — Next.js SSR / SSG (Задание 8)
