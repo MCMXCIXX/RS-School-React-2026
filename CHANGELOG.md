@@ -1,1 +1,1 @@
-# Decision log — Form Playground (Task 6)
+# Журнал решений — Form Playground (Задание 6)

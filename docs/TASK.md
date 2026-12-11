@@ -1,154 +1,145 @@
-# Task 6 — Forms (AI era)
+# Задание 6 — формы (эпоха ИИ)
 
-> Part of the revised React program. See the rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы по React. Обоснование — в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`forms`** branch, and create your working branch from there.
+> **Стартовый проект:** возьми свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), переключись на его ветку **`forms`** и создай рабочую ветку от неё.
 
-> The accessible **modal** and **autocomplete** can be **either reused from [Task 5 — Advanced Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) or built from scratch following the same principles** — your call. Either way, this task is about **forms**, so don't let those patterns become the focus.
+> Доступное **модальное окно** и **автокомплит** можно **либо переиспользовать из [задания 5 — Advanced Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md), либо собрать с нуля по тем же принципам** — решаешь ты. В любом случае это задание про **формы**, поэтому не позволяй этим паттернам стать главным.
 
-## 🧠 What you'll build
+## 🧠 Что ты построишь
 
-A **form playground**: the **same data captured two ways** — an **uncontrolled** form (no React state for
-values) and a **React Hook Form** form — both opened in an accessible **modal** (React Portal; reuse the one
-from Task 5 or build it the same way), both validated by the **same schema**, with successful submissions
-stored and displayed as cards on the main page. This is the applied case of **controlled vs uncontrolled**
-(a Task 5 concept): the uncontrolled form vs the RHF-driven (controlled) form. The focus is **form handling,
-validation, and accessibility**.
+**Площадка для работы с формами**: **одни и те же данные собираются двумя способами** — **неконтролируемой** формой (без React-состояния для значений) и формой на **React Hook Form** — обе открываются в доступном **модальном окне** (React Portal; переиспользуй окно из задания 5 или собери такое же), обе валидируются **одной схемой**, а успешные отправки сохраняются и показываются карточками на главной странице. Это прикладной случай **контролируемого против неконтролируемого** (концепция из задания 5): неконтролируемая форма против формы на RHF (контролируемой). В центре внимания — **работа с формами, валидация и доступность**.
 
-**No backend** — submissions live in a store (and optionally `localStorage`). The focus is React forms.
+**Без бэкенда** — отправки живут в сторе (и по желанию в `localStorage`). Главное — формы в React.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Скиллы / цели обучения
 
-- Build an **uncontrolled** form (values read via `FormData`/refs) and a **React Hook Form** form — the
-  applied form of **controlled vs uncontrolled** from Task 5.
-- Validate both with a shared **Zod** or **Yup** schema (name, age, email, passwords + strength, country
-  autocomplete, image upload → base64, terms).
-- Provide an accessible **modal** (Portal) and **autocomplete** (combobox) to host the forms — **reuse them
-  from Task 5, or build them fresh following the same principles**; keep them out of the spotlight.
-- Store submissions in a **store** (Redux Toolkit or Zustand) and render them on the main page.
+- Соберёшь **неконтролируемую** форму (значения читаются через `FormData`/refs) и форму на **React Hook Form** — прикладной вариант идеи **контролируемого против неконтролируемого** из задания 5.
+- Будешь валидировать обе общей схемой **Zod** или **Yup** (имя, возраст, email, пароли + надёжность, автокомплит стран, загрузка изображения → base64, условия).
+- Сделаешь доступное **модальное окно** (Portal) и **автокомплит** (комбобокс) для форм — **переиспользуй их из задания 5 или собери заново по тем же принципам**; не выводи их на первый план.
+- Будешь хранить отправки в **сторе** (Redux Toolkit или Zustand) и выводить их на главной странице.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
-- [Task 5 — Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) — the canonical **accessible modal (Portal)**,
-  **controlled/uncontrolled**, and **combobox/autocomplete** patterns; reuse them here or rebuild the same way.
-- [Portals](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/portals/README.md) — modal internals, for a refresher
-- [State management (Redux Toolkit / Zustand)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/README.md)
-- [React Hook Form](https://react-hook-form.com/) · [Zod](https://zod.dev/) or [Yup](https://github.com/jquense/yup)
-- [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
+- [Задание 5 — Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) — канонические паттерны **доступного модального окна (Portal)**,
+  **контролируемого/неконтролируемого** и **комбобокса/автокомплита**; переиспользуй их здесь или собери так же заново.
+- [Порталы](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/portals/README.md) — внутреннее устройство модальных окон, чтобы освежить знания
+- [Управление состоянием (Redux Toolkit / Zustand)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/README.md)
+- [React Hook Form](https://react-hook-form.com/) · [Zod](https://zod.dev/) или [Yup](https://github.com/jquense/yup)
+- [Playwright](https://playwright.dev/docs/intro) — end-to-end тестирование.
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **обучает, решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги по сессиям + обоснованные решения).
+Полный протокол — в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). В этом стартовом проекте есть
+каркас коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалы для каждого решения
+в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этом задании:**
 
-- **Validation library:** Zod **or** Yup (present tradeoffs neutrally; you choose and justify). One schema
-  drives both forms.
-- **State library:** Redux Toolkit **or** Zustand for storing submissions and the countries list.
-- **Uncontrolled strategy:** how to read values without controlling them (`FormData` vs refs) and how to
-  validate on submit only.
-- **Modal & autocomplete — reuse or rebuild:** carry the accessible modal (Portal) and autocomplete (combobox)
-  across from Task 5, **or** build them from scratch following the same principles. Weigh the tradeoff (reuse
-  saves time; rebuilding may fit this app better) and justify your choice.
-- **E2E scope & structure:** which flows to cover with Playwright (fill + submit each form, validation
-  errors, image upload, new-card highlight).
+- **Библиотека валидации:** Zod **или** Yup (компромиссы излагаются нейтрально; ты выбираешь и обосновываешь). Одна схема
+  задаёт правила для обеих форм.
+- **Библиотека состояния:** Redux Toolkit **или** Zustand для хранения отправок и списка стран.
+- **Стратегия неконтролируемой формы:** как читать значения, не контролируя их (`FormData` vs refs) и как
+  валидировать только при отправке.
+- **Модальное окно и автокомплит — переиспользовать или собрать заново:** перенеси доступное модальное окно (Portal) и автокомплит (комбобокс)
+  из задания 5, **или** собери их с нуля по тем же принципам. Взвесь компромисс (переиспользование
+  экономит время; сборка заново может лучше подойти этому приложению) и обоснуй свой выбор.
+- **Объём и структура E2E:** какие сценарии покрыть в Playwright (заполнить + отправить каждую форму, ошибки
+  валидации, загрузка изображения, подсветка новой карточки).
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Project setup (**5 points**)
+### Фича 1: настройка проекта (**5 баллов**)
 
-- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript throughout; no `any`/`ts-ignore`.
+- Vite `react-ts` + Oxlint + Oxfmt + Husky. Везде TypeScript; без `any`/`ts-ignore`.
 
-### Feature 2: Accessible modal host (**10 points**)
+### Фича 2: доступный хост модального окна (**10 баллов**)
 
-- An accessible modal — **reuse the one from [Task 5](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md), or build it from scratch following
-  the same principles**: rendered through a **Portal**, with **focus trap**, **ESC to close**, **click-outside
-  to close**, and **focus returned** to the trigger. The same modal hosts either form. Points are for correct,
-  accessible **behavior** — the modal isn't the focus of this task, so keep it lean whichever route you take.
+- Доступное модальное окно — **переиспользуй окно из [задания 5](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) или собери его с нуля по
+  тем же принципам**: рендерится через **Portal**, с **ловушкой фокуса** (focus trap), **закрытием по ESC**,
+  **закрытием по клику снаружи** и **возвратом фокуса** на элемент, который открыл окно. Одно и то же окно принимает обе
+  формы. Баллы — за корректное и доступное **поведение**; модальное окно не главное в этом задании, поэтому в любом варианте держи его простым.
 
-### Feature 3: Two forms with all fields (**25 points**)
+### Фича 3: две формы со всеми полями (**25 баллов**)
 
-- An **uncontrolled** form and a **React Hook Form** form collecting the same data: name, age, email,
-  gender, terms, passwords (+ strength indicator), country **autocomplete** (reuse the Task 5 combobox or
-  build one the same way, fed from the stored list), and an **image upload** validated by type/size and
-  stored as **base64**.
-  Labels connected via `htmlFor`. This is the heart of the task — the two form strategies are where the
-  points are.
+- **Неконтролируемая** форма и форма на **React Hook Form**, собирающие одни и те же данные: имя, возраст, email,
+  пол, согласие с условиями, пароли (+ индикатор надёжности), **автокомплит** страны (переиспользуй комбобокс из задания 5 или
+  собери такой же, который берёт варианты из сохранённого списка) и **загрузка изображения**, валидируемая по типу/размеру и
+  хранимая в **base64**.
+  Подписи связаны с полями через `htmlFor`. Это сердце задания — баллы именно за две стратегии работы с формами.
 
-### Feature 4: Shared validation schema (**15 points**)
+### Фича 4: общая схема валидации (**15 баллов**)
 
-- One **Zod or Yup** schema validates **both** forms: name capitalized, age non-negative number, basic
-  email structure (no regex), passwords match, image type/size, country exists in the list. RHF validates
-  live (submit disabled while invalid); the uncontrolled form validates on submit.
+- Одна схема **Zod или Yup** валидирует **обе** формы: имя с заглавной буквы, возраст — неотрицательное число, базовая
+  структура email (без regex), пароли совпадают, тип/размер изображения, страна есть в списке. RHF валидирует
+  на лету (кнопка отправки заблокирована, пока форма невалидна); неконтролируемая форма валидируется при отправке.
 
-### Feature 5: Submissions in the store (**10 points**)
+### Фича 5: отправки в сторе (**10 баллов**)
 
-- Successful submissions (from both forms) are stored in **Redux Toolkit or Zustand** as a history; the
-  countries list also lives in the store.
+- Успешные отправки (из обеих форм) хранятся в **Redux Toolkit или Zustand** как история; список
+  стран тоже живёт в сторе.
 
-### Feature 6: Submission display (**10 points**)
+### Фича 6: показ отправок (**10 баллов**)
 
-- On success the modal closes and the form resets; submissions render as **cards/tiles** on the main page,
-  and the newest is briefly **highlighted** (border/background for a few seconds).
+- При успехе модальное окно закрывается, а форма сбрасывается; отправки выводятся **карточками/плитками** на главной странице,
+  а самая новая ненадолго **подсвечивается** (рамка/фон на несколько секунд).
 
-### Feature 7: Unit tests (**10 points**)
+### Фича 7: юнит-тесты (**10 баллов**)
 
-- Vitest + RTL tests for the forms (rendering, validation, submission), the modal, the store, and utilities
-  (password strength, image→base64). Coverage ≥ thresholds.
+- Тесты Vitest + RTL для форм (рендеринг, валидация, отправка), модального окна, стора и утилит
+  (надёжность пароля, image→base64). Покрытие не ниже порогов.
 
-### Feature 8: End-to-end tests (Playwright) (**15 points**)
+### Фича 8: end-to-end тесты (Playwright) (**15 баллов**)
 
-- Playwright E2E specs in `e2e/` cover the key journeys (fill + submit each form, see validation errors,
-  upload an image, verify the new card + highlight). Run against the built app (`pnpm build && pnpm preview`)
-  and pass headlessly.
+- E2E-спеки Playwright в `e2e/` покрывают ключевые сценарии (заполнить + отправить каждую форму, увидеть ошибки валидации,
+  загрузить изображение, проверить новую карточку + подсветку). Запускаются против собранного приложения (`pnpm build && pnpm preview`)
+  и проходят в headless-режиме.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `forms_{your-github-account}` created from the `forms` branch of your `rs-react-setup` repository; open your Pull Request into `forms` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + form + validation +
-   state libraries.
-3. Uncontrolled = **without** React Hook Form; the other form = **with** RHF. Both use the shared schema.
-4. Keep a `CHANGELOG.md`.
-5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
+1. Работай в ветке `forms_{your-github-account}`, созданной от ветки `forms` твоего репозитория `rs-react-setup`; открывай Pull Request в `forms` — никогда в `main`. Полный процесс — в [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. Стек: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + библиотеки форм, валидации и
+   состояния.
+3. Неконтролируемая = **без** React Hook Form; другая форма = **с** RHF. Обе используют общую схему.
+4. Веди `CHANGELOG.md`.
+5. Разверни приложение (например, GitHub Pages, Netlify, Vercel) и добавь ссылку на рабочую версию в описание PR.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Validation implemented without **Zod**/**Yup**: **-25**.
-- Direct DOM manipulation inside components: **-50 each**. · Component libraries (MUI/AntD, including headless libraries such as Radix/Headless UI): **-100**.
-- Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
-- No E2E (Playwright) tests: **-30**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- Не используется TypeScript: **-95** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Валидация сделана без **Zod**/**Yup**: **-25**.
+- Прямая работа с DOM внутри компонентов: **-50 за каждый случай**. · Библиотеки компонентов (MUI/AntD, включая headless-библиотеки вроде Radix/Headless UI): **-100**.
+- Покрытие ниже порогов: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; все <50%: **-50**.
+- Нет E2E-тестов (Playwright): **-30**.
+- Нет `CHANGELOG.md`: **-90**.
+- Приложение не развёрнуто: **-20**.
 
 ## FAQ
 
-### Do I reuse or rebuild the modal and autocomplete?
+### Переиспользовать модальное окно и автокомплит или собрать заново?
 
-Either — reuse your Task 5 (Advanced Hooks) modal
-(Portal) and combobox, **or** build them from scratch following the same principles. Keep them lean; this
-task's points are for the forms, not those patterns.
+Допустимы оба варианта: переиспользуй модальное окно
+(Portal) и комбобокс из задания 5 (Advanced Hooks) **или** собери их с нуля по тем же принципам. Держи их простыми; баллы этого
+задания — за формы, а не за эти паттерны.
 
-### What is an uncontrolled form here?
+### Что такое неконтролируемая форма в этом задании?
 
-Inputs are not driven by React state; read values via `FormData` or
-refs, validate on submit.
+Инпуты не управляются React-состоянием; значения читаются через `FormData` или
+рефы, валидация — при отправке.
 
-### Store only the latest submission?
+### Хранить только последнюю отправку?
 
-No — keep a history and show all as cards.
+Нет — веди историю и показывай все отправки карточками.
 
-### Are Tailwind / icon libraries allowed?
+### Разрешены ли Tailwind / библиотеки иконок?
 
-Yes — they are not UI component libraries.
+Да — они не являются UI-библиотеками компонентов.
 
-### How do I test file upload?
+### Как тестировать загрузку файла?
 
-`userEvent.upload` in RTL; a real file input flow in Playwright.
+`userEvent.upload` в RTL; реальный сценарий с file input в Playwright.
 
-### Do both forms share the schema?
+### Обе формы используют общую схему?
 
-Yes — one Zod/Yup schema applied to both.
+Да — одна схема Zod/Yup применяется к обеим.

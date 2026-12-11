@@ -1,38 +1,38 @@
-# Portals 🌟
+# Порталы 🌟
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding portals and modals.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки ниже ведут на
+> **официальную документацию** — читай их, когда какое-то решение в `TASK.md` зависит от понимания порталов и модальных окон.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-The "React Portals" module explores the concept of rendering child components outside their parent DOM hierarchy. Through this module, students will learn how to use React Portals to render content in different parts of the DOM tree, which is particularly useful for modal dialogs, tooltips, and other overlay components.
+Модуль «Порталы» разбирает идею рендеринга дочерних компонентов вне иерархии DOM своего родителя. В этом модуле ты узнаешь, как с помощью порталов (React Portals) рендерить контент в разных частях дерева DOM — это особенно полезно для модальных диалогов, тултипов и других компонентов-оверлеев.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Чему ты научишься:
 
-- Understand what React Portals are and their use cases
-- Learn how to create and use Portals in React applications
-- Master implementing modal dialogs using Portals
-- Understand event bubbling through Portals
-- Learn about Portal accessibility considerations
-- Know how to manage Portal lifecycle and cleanup
-- Understand how to handle state and context with Portals
-- Learn best practices for implementing tooltips and popovers
-- Master proper focus management in modal dialogs
-- Understand how to handle Portal mounting points
+- Поймёшь, что такое порталы (React Portals) и в каких случаях их применяют.
+- Научишься создавать порталы и пользоваться ими в React-приложениях.
+- Освоишь реализацию модальных диалогов на порталах.
+- Разберёшься, как события всплывают через порталы.
+- Узнаешь, что важно для доступности порталов.
+- Поймёшь, как управлять жизненным циклом порталов и их очисткой.
+- Разберёшься, как работать с состоянием и контекстом при использовании порталов.
+- Изучишь лучшие практики реализации тултипов и поповеров.
+- Освоишь правильное управление фокусом в модальных диалогах.
+- Поймёшь, как работать с точками монтирования порталов.
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **5 hours**
+- **5 часов**
 
-## React 19 and Portals
+## React 19 и порталы
 
-### What's New with Portals?
+### Что нового в порталах?
 
-React 19 maintains the same Portal API while introducing some performance improvements and better integration with Server Components. The `createPortal` function remains the primary way to create portals, with enhanced support for streaming and concurrent features.
+React 19 сохраняет тот же API порталов, но приносит улучшения производительности и лучшую интеграцию с серверными компонентами (React Server Components). Функция `createPortal` остаётся основным способом создания порталов — с улучшенной поддержкой потокового рендеринга (streaming) и конкурентных возможностей.
 
-### Example Usage
+### Пример использования
 
 ```jsx
 import { createPortal } from 'react-dom';
@@ -47,55 +47,55 @@ function Modal({ children, isOpen }) {
 }
 ```
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to explore the following resources:
+Познакомься со следующими материалами:
 
-1. **Understanding React Portals:**
+1. **Как устроены порталы в React:**
 
-   - [react.dev: Escape Hatches - Portals](https://react.dev/reference/react-dom/createPortal) - [20 minutes]
-   - [article: Building a modal in React with React Portals](https://blog.logrocket.com/build-modal-with-react-portals/) - [11 minutes]
-   - [video: React Portal In 10 Minutes](https://www.youtube.com/watch?v=LyLa7dU5tp8) - [12 minutes]
+   - [react.dev: Escape Hatches — порталы](https://react.dev/reference/react-dom/createPortal) — [20 минут]
+   - [статья: Building a modal in React with React Portals](https://blog.logrocket.com/build-modal-with-react-portals/) — [11 минут]
+   - [видео: React Portal In 10 Minutes](https://www.youtube.com/watch?v=LyLa7dU5tp8) — [12 минут]
 
-2. **Implementing Modal Dialogs:**
+2. **Реализация модальных диалогов:**
 
-   - [article: Creating a Modal with React Portals](https://upmostly.com/tutorials/modal-components-react-custom-hooks) - [20 minutes]
-   - [tutorial: Learn React Portals by example](https://blog.logrocket.com/learn-react-portals-example/) - [9 minutes]
+   - [статья: Creating a Modal with React Portals](https://upmostly.com/tutorials/modal-components-react-custom-hooks) — [20 минут]
+   - [туториал: Learn React Portals by example](https://blog.logrocket.com/learn-react-portals-example/) — [9 минут]
 
-3. **Portal Accessibility:**
-   - [article: What are Portals in React, and How do you Make them Accessible](https://levelup.gitconnected.com/what-are-portals-in-react-and-how-do-you-make-them-accessible-ab2ad38d7734) - [3 minutes]
-   - [WAI-ARIA: Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) - [20 minutes]
+3. **Доступность порталов:**
+   - [статья: What are Portals in React, and How do you Make them Accessible](https://levelup.gitconnected.com/what-are-portals-in-react-and-how-do-you-make-them-accessible-ab2ad38d7734) — [3 минуты]
+   - [WAI-ARIA: паттерн диалога](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) — [20 минут]
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-Expand your knowledge with these additional materials:
+Расширь свои знания с помощью этих дополнительных материалов:
 
-- [library: react-portal](https://github.com/tajo/react-portal) - [20 minutes]
+- [библиотека: react-portal](https://github.com/tajo/react-portal) — [20 минут]
 
-## Best Practices for Portal Usage
+## Лучшие практики использования порталов
 
-1. **Mount Points:**
+1. **Точки монтирования:**
 
-   - Create dedicated mount points for different types of portals
-   - Consider using multiple mount points for different z-index layers
-   - Handle mount point creation and cleanup properly
+   - Создавай отдельные точки монтирования для разных типов порталов.
+   - Рассмотри вариант с несколькими точками монтирования для разных слоёв z-index.
+   - Корректно создавай точки монтирования и очищай их.
 
-2. **Accessibility:**
+2. **Доступность:**
 
-   - Manage focus correctly
-   - Use proper ARIA attributes
-   - Ensure keyboard navigation works
-   - Handle escape key for modal dismissal
+   - Правильно управляй фокусом.
+   - Используй корректные ARIA-атрибуты.
+   - Убедись, что навигация с клавиатуры работает.
+   - Обрабатывай нажатие Escape, чтобы закрыть модальный диалог.
 
-3. **Performance:**
+3. **Производительность:**
 
-   - Create portals only when needed
-   - Clean up portals when unmounting
-   - Use lazy loading for portal content
-   - Consider using a portal pool for frequently used elements
+   - Создавай порталы только тогда, когда они нужны.
+   - Убирай порталы при размонтировании.
+   - Используй ленивую загрузку контента порталов.
+   - Подумай о пуле порталов (portal pool) для часто используемых элементов.
 
-4. **State Management:**
-   - Keep portal state in the parent component
-   - Use context when needed
-   - Handle portal lifecycle properly
-   - Manage portal animations correctly
+4. **Управление состоянием:**
+   - Держи состояние портала в родительском компоненте.
+   - Используй контекст, когда он нужен.
+   - Правильно управляй жизненным циклом портала.
+   - Корректно управляй анимациями портала.

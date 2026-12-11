@@ -1,44 +1,44 @@
-# Forms 🌟
+# Формы 🌟
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding forms.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки ниже ведут на
+> **официальную документацию** — читай их, когда какое-то решение в `TASK.md` зависит от понимания форм.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-The "React Form" module explores the most popular form libraries for React are **React Hook Form** or **Formik**. Through this module, students will learn an overview of solutions to handle forms. The module covers one of the most popular solutions to create a fully functional form with input validation.
+Модуль «Формы в React» (React Form) разбирает популярные библиотеки форм для React — **React Hook Form** и **Formik**. В этом модуле ты получишь обзор решений для работы с формами. Модуль охватывает один из самых популярных способов собрать полноценную форму с валидацией полей.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Чему ты научишься:
 
-- Understand the basics of working with forms in React.
-- Learn how to create basic forms in React.
-- Know how to control the state of a form using React state.
-- Understand controlled and uncontrolled form elements.
-- Learn how to use event handlers to process submitted forms.
-- Understand form validation in React.
-- Learn about form libraries like **React Hook Form** or **Formik** to simplify working with forms in React.
-- Understand how to handle file uploads in React forms.
-- Know how to create dynamic forms in React
-- Learn how to push submitted form data to the server or to state management libraries.
+- Поймёшь основы работы с формами в React.
+- Научишься создавать базовые формы в React.
+- Узнаешь, как управлять состоянием формы средствами React.
+- Разберёшься, чем отличаются контролируемые и неконтролируемые элементы форм.
+- Научишься применять обработчики событий при отправке форм.
+- Поймёшь, как устроена валидация форм в React.
+- Познакомишься с библиотеками форм вроде **React Hook Form** или **Formik**, которые упрощают работу с формами в React.
+- Разберёшься, как обрабатывать загрузку файлов в формах React.
+- Узнаешь, как создавать динамические формы в React
+- Научишься отправлять данные формы на сервер или в библиотеки управления состоянием.
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **7 hours**
+- **7 часов**
 
-## React 19 and the _useActionState_
+## React 19 и _useActionState_
 
-### What is useActionState?
+### Что такое useActionState?
 
-The [`useActionState`](https://react.dev/reference/react/useActionState) hook is a new addition in React 19 that allows developers to manage state in a more declarative and efficient manner. It is designed to simplify state management by providing a way to define state transitions directly within the component.
+Хук [`useActionState`](https://react.dev/reference/react/useActionState) появился в React 19 и позволяет управлять состоянием более декларативно и эффективно. Он создан, чтобы упростить управление состоянием: даёт возможность описывать переходы между состояниями прямо внутри компонента.
 
-### How does it work?
+### Как это работает?
 
-- **Declarative State Transitions:** `useActionState` allows you to define state transitions in a declarative manner, making your code more readable and easier to maintain.
-- **Efficiency:** By managing state transitions more efficiently, `useActionState` can help reduce unnecessary re-renders and improve the performance of your application.
-- **Integration with Actions:** The hook integrates seamlessly with actions, allowing you to define how state should change in response to specific actions.
+- **Декларативные переходы состояния:** `useActionState` позволяет описывать переходы состояния декларативно, благодаря чему код становится читаемее и проще в поддержке.
+- **Эффективность:** более эффективное управление переходами состояния помогает сократить лишние повторные рендеринги и повысить производительность приложения.
+- **Интеграция с экшенами (actions):** хук легко сочетается с экшенами, позволяя описать, как должно меняться состояние в ответ на конкретные действия.
 
-### Example Usage
+### Пример использования
 
 ```jsx
 import { useActionState } from 'react';
@@ -58,72 +58,72 @@ function StatefulForm({}) {
 }
 ```
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to explore the following resources:
+Познакомься со следующими материалами:
 
-1. **Getting Started with React Forms:**
+1. **С чего начать работу с формами в React:**
 
-   - [video: webDev React JS #10 Forms](https://www.youtube.com/watch?v=LLum_dcrbFo) - [15 minutes]
-   - [article: Create a Form using React JS](https://www.geeksforgeeks.org/create-a-form-using-reactjs/) - [10 minutes]
-   - [article: React Forms](https://www.w3schools.com/react/react_forms.asp) - [10 minutes]
+   - [видео: webDev React JS #10 Forms](https://www.youtube.com/watch?v=LLum_dcrbFo) — [15 минут]
+   - [статья: Create a Form using React JS](https://www.geeksforgeeks.org/create-a-form-using-reactjs/) — [10 минут]
+   - [статья: React Forms](https://www.w3schools.com/react/react_forms.asp) — [10 минут]
 
-2. **How to create basic forms in React:**
+2. **Как создавать базовые формы в React:**
 
-   - [react.dev: Form components](https://react.dev/reference/react-dom/components#form-components) - [5 minutes]
-   - [react.dev: The built-in browser &lt;form&gt; component](https://react.dev/reference/react-dom/components/form) - [10 minutes]
+   - [react.dev: Form components](https://react.dev/reference/react-dom/components#form-components) — [5 минут]
+   - [react.dev: The built-in browser &lt;form&gt; component](https://react.dev/reference/react-dom/components/form) — [10 минут]
 
-3. **How to control the state of a form using React state:**
+3. **Как управлять состоянием формы средствами React:**
 
-   - [react.dev: Reacting to Input with State](https://react.dev/learn/reacting-to-input-with-state) - [30 minutes]
+   - [react.dev: Reacting to Input with State](https://react.dev/learn/reacting-to-input-with-state) — [30 минут]
 
-4. **Controlled and uncontrolled form elements:**
+4. **Контролируемые и неконтролируемые элементы форм:**
 
-   - [article: Controlled and Uncontrolled Components in React](https://reactjsguru.com/controlled-and-uncontrolled-components-in-react/) - [20 minutes]
-   - [article: Uncontrolled vs Controlled components in React](https://www.geeksforgeeks.org/controlled-vs-uncontrolled-components-in-reactjs/) - [10 minutes]
-   - [old documentation: Uncontrolled components](https://legacy.reactjs.org/docs/uncontrolled-components.html) - [10 minutes]
-   - [react.dev: Manipulating the DOM with Refs](https://react.dev/learn/manipulating-the-dom-with-refs) - [30 minutes]
+   - [статья: Controlled and Uncontrolled Components in React](https://reactjsguru.com/controlled-and-uncontrolled-components-in-react/) — [20 минут]
+   - [статья: Uncontrolled vs Controlled components in React](https://www.geeksforgeeks.org/controlled-vs-uncontrolled-components-in-reactjs/) — [10 минут]
+   - [старая документация: Uncontrolled components](https://legacy.reactjs.org/docs/uncontrolled-components.html) — [10 минут]
+   - [react.dev: Manipulating the DOM with Refs](https://react.dev/learn/manipulating-the-dom-with-refs) — [30 минут]
 
-5. **How to use event handlers to process submitted forms:**
+5. **Как использовать обработчики событий при отправке форм:**
 
-   - [article: React onSubmit Event](https://www.geeksforgeeks.org/react-onsubmit-event/) - [5 minutes]
-   - [react.dev: State as a Snapshot](https://react.dev/learn/state-as-a-snapshot) - [20 minutes]
+   - [статья: React onSubmit Event](https://www.geeksforgeeks.org/react-onsubmit-event/) — [5 минут]
+   - [react.dev: State as a Snapshot](https://react.dev/learn/state-as-a-snapshot) — [20 минут]
 
-6. **Form libraries like **React Hook Form** to simplify working with forms in React:**
+6. **Библиотеки форм вроде **React Hook Form**, упрощающие работу с формами в React:**
 
-   - [React Hook Form](https://www.react-hook-form.com/get-started/) - [60 minutes]
+   - [React Hook Form](https://www.react-hook-form.com/get-started/) — [60 минут]
 
-7. **Form validation in React:**
+7. **Валидация форм в React:**
 
-   - [article: How to perform form validation in React?](https://www.geeksforgeeks.org/how-to-perform-form-validation-in-react/) - [10 minutes]
-   - [article: React form validation with React Hook Form and Yup](https://dev.to/franciscomendes10866/react-form-validation-with-react-hook-form-and-yup-4a98) - [20 minutes]
-   - [article: Creating a React Form Using React Hook Form and Yup in TypeScript](https://medium.com/@msgold/creating-a-react-form-using-react-hook-form-and-yup-in-typescript-640168c5ed57) - [30 minutes]
-   - [Yup](https://github.com/jquense/yup?tab=readme-ov-file#yup) - [25 minutes]
-   - [Zod](https://github.com/colinhacks/zod) - [30 minutes]
+   - [статья: How to perform form validation in React?](https://www.geeksforgeeks.org/how-to-perform-form-validation-in-react/) — [10 минут]
+   - [статья: React form validation with React Hook Form and Yup](https://dev.to/franciscomendes10866/react-form-validation-with-react-hook-form-and-yup-4a98) — [20 минут]
+   - [статья: Creating a React Form Using React Hook Form and Yup in TypeScript](https://medium.com/@msgold/creating-a-react-form-using-react-hook-form-and-yup-in-typescript-640168c5ed57) — [30 минут]
+   - [Yup](https://github.com/jquense/yup?tab=readme-ov-file#yup) — [25 минут]
+   - [Zod](https://github.com/colinhacks/zod) — [30 минут]
 
-8. **How to handle file uploads in React forms:**
+8. **Как обрабатывать загрузку файлов в формах React:**
 
-   - [article: File uploading in React.js](https://www.geeksforgeeks.org/file-uploading-in-react-js/) - [10 minutes]
-   - [video: How To Upload Files Using **React Hook Form**](https://www.youtube.com/watch?v=XlAs-Lid-TA) - [5 minutes]
+   - [статья: File uploading in React.js](https://www.geeksforgeeks.org/file-uploading-in-react-js/) — [10 минут]
+   - [видео: How To Upload Files Using **React Hook Form**](https://www.youtube.com/watch?v=XlAs-Lid-TA) — [5 минут]
 
-9. **How to create dynamic forms in React:**
+9. **Как создавать динамические формы в React:**
 
-   - [article: How to Build Dynamic Forms in React?](https://www.geeksforgeeks.org/how-to-build-dynamic-forms-in-react/) - [15 minutes]
-   - [article: Build Dynamic Forms with **React Hook Form**](https://claritydev.net/blog/build-dynamic-forms-react-hook-form) - [20 minutes]
+   - [статья: How to Build Dynamic Forms in React?](https://www.geeksforgeeks.org/how-to-build-dynamic-forms-in-react/) — [15 минут]
+   - [статья: Build Dynamic Forms with **React Hook Form**](https://claritydev.net/blog/build-dynamic-forms-react-hook-form) — [20 минут]
 
-10. **How to push submitted form data to the server or to state management libraries:**
-    - [article: Explain the process of submitting forms and handling form submissions in Redux](https://www.geeksforgeeks.org/explain-the-process-of-submitting-forms-and-handling-form-submissions-in-redux/) - [20 minutes]
-    - [article: **React Hook Form** - Integrating with services](https://react-hook-form.com/get-started#Integratingwithservices) - [5 minutes]
+10. **Как отправлять данные из формы на сервер или в библиотеки управления состоянием:**
+    - [статья: Explain the process of submitting forms and handling form submissions in Redux](https://www.geeksforgeeks.org/explain-the-process-of-submitting-forms-and-handling-form-submissions-in-redux/) — [20 минут]
+    - [статья: **React Hook Form** - Integrating with services](https://react-hook-form.com/get-started#Integratingwithservices) — [5 минут]
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-Expand your knowledge with these additional materials:
+Расширь свои знания с помощью этих дополнительных материалов:
 
-- [article: React Hook Form, Formik or Redux Form?](https://react-hook-form.com/faqs#ReactHookFormFormikorReduxForm) - [10 minutes]
-- [Formik](https://formik.org/docs/overview) - [60 minutes]
-- [article: **Formik** - Simply Handling Images/Files Upload](https://sinn.hashnode.dev/formik-simply-handling-imagesfiles-upload) - [5 minutes]
-- [article: **Formik** - Handling files and reCaptcha](https://hackernoon.com/formik-handling-files-and-recaptcha-209cbeae10bc) - [10 minutes]
-- [article: Building dynamic forms with **Formik** with React and TypeScript](https://scottdj92.ghost.io/building-dynamic-forms-with-formik-with-react-and-typescript/) - [20 minutes]
-- [article: **Formik** - Form Submission](https://formik.org/docs/guides/form-submission) - [5 minutes]
-- [react.dev: useFormState](<https://react.dev/reference/react-dom/hooks/useFormState#noun-labs-1201738-(2)>) - [10 minutes]
-- [react.dev: useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus) - [10 minutes]
+- [статья: React Hook Form, Formik or Redux Form?](https://react-hook-form.com/faqs#ReactHookFormFormikorReduxForm) — [10 минут]
+- [Formik](https://formik.org/docs/overview) — [60 минут]
+- [статья: **Formik** - Simply Handling Images/Files Upload](https://sinn.hashnode.dev/formik-simply-handling-imagesfiles-upload) — [5 минут]
+- [статья: **Formik** - Handling files and reCaptcha](https://hackernoon.com/formik-handling-files-and-recaptcha-209cbeae10bc) — [10 минут]
+- [статья: Building dynamic forms with **Formik** with React and TypeScript](https://scottdj92.ghost.io/building-dynamic-forms-with-formik-with-react-and-typescript/) — [20 минут]
+- [статья: **Formik** - Form Submission](https://formik.org/docs/guides/form-submission) — [5 минут]
+- [react.dev: useFormState](<https://react.dev/reference/react-dom/hooks/useFormState#noun-labs-1201738-(2)>) — [10 минут]
+- [react.dev: useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus) — [10 минут]
