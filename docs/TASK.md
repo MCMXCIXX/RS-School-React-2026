@@ -1,81 +1,81 @@
-# Task 1 — Functional Components, State & Testing (AI era)
+# Задание 1 — функциональные компоненты, состояние и тестирование (эпоха ИИ)
 
-> Part of the revised React core. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённого ядра React. Обоснование программы — в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`functional-components`** branch, and create your working branch from there.
+> **Стартовый проект:** возьми свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. [Требования к репозиторию](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), переключись на его ветку **`functional-components`** и создай рабочую ветку от неё.
 
-## 🧠 What you'll build
+## 🧠 Что ты построишь
 
-A **Weather dashboard**: search for a city, show its current weather, and keep a list of saved
-locations you can revisit. The app is small on purpose — the focus is on **React fundamentals with
-function components**, correct state modeling, side effects, and **unit testing**.
+**Погодный дашборд**: ищи город, показывай текущую погоду и веди список сохранённых локаций, к которым
+можно вернуться. Приложение намеренно небольшое — акцент на **основах React с функциональными
+компонентами**, правильном моделировании состояния, сайд-эффектах и **юнит-тестировании**.
 
-Suggested API: **[Open-Meteo](https://open-meteo.com/)** (no API key). You may use any key-free public
-API, or a tiny local mock. **Do not build a backend** — the focus is React.
+Предлагаемый API: **[Open-Meteo](https://open-meteo.com/)** (без API-ключа). Можно использовать любой
+публичный API без ключа или маленький локальный мок. **Бэкенд не нужен** — фокус на React.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Навыки / цели обучения
 
-- Build UIs from **function components** and props (no class components, except the Error Boundary).
-- Model state with **`useState`** (form input, units selection) and — **optionally** — **`useReducer`** for the saved-locations collection + per-item fetch lifecycle (choose one and justify it).
-- Handle side effects and data fetching with **`useEffect`**.
-- Extract reusable logic into a **custom hook** (`useLocalStorage`).
-- Show **loading** and **human-readable error** states.
-- Implement an **Error Boundary** (the one place a class component is still used) with a test trigger.
-- Write **unit tests** with **Vitest + React Testing Library**, focusing on behavior, not internals.
+- Строить интерфейсы на **функциональных компонентах** и пропсах (никаких классовых компонентов, кроме Error Boundary).
+- Моделировать состояние через **`useState`** (поле формы, выбор единиц измерения) и — **опционально** — **`useReducer`** для коллекции сохранённых локаций и жизненного цикла загрузки каждого элемента (выбери один вариант и обоснуй его).
+- Обрабатывать сайд-эффекты и загрузку данных с помощью **`useEffect`**.
+- Выносить переиспользуемую логику в **кастомный хук** (`useLocalStorage`).
+- Показывать состояния **загрузки** и **понятные человеку сообщения об ошибках**.
+- Реализовать **Error Boundary** (единственное место, где всё ещё используется классовый компонент) с тестовым триггером.
+- Писать **юнит-тесты** на **Vitest + React Testing Library**, проверяя поведение, а не внутренности.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
 - [Vite + React + TypeScript setup](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/react-setup-env/README.md)
-- [Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/hooks/README.md) — `useState`, `useReducer`, `useEffect`, custom hooks
+- [Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/hooks/README.md) — `useState`, `useReducer`, `useEffect`, кастомные хуки
 - [Error Boundaries](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/error-boundary/README.md)
 - [Testing](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/testing/README.md)
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-You are expected to complete this task **with an AI assistant** (Claude, Codex, GitHub Copilot, …). The
-assistant's job is to **coach you, not to write the app for you**. This starter ships the coaching harness
-(`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision in `docs/` —
-the assistant follows those rules and keeps the decision log with you.
+Это задание нужно выполнять **с ИИ-ассистентом** (Claude, Codex, GitHub Copilot, …). Задача ассистента —
+**наставлять тебя, а не писать приложение за тебя**. В стартовом проекте уже есть каркас коучинга
+(`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалы для чтения по каждому решению в
+`docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-- **You own the code.** You must be able to explain and defend every line.
-- **Decisions are yours.** At each **decision point** below, have the AI lay out the options with
-  pros/cons, then **you choose and write down why** in `CHANGELOG.md`.
-- **`CHANGELOG.md` is mandatory.** Keep an append-only log: what you did each session, which decisions you
-  made and your justification, and concepts the AI explained to you. Reviewers read it.
+- **Код — твой.** Ты должен уметь объяснить и защитить каждую строку.
+- **Решения — за тобой.** На каждой **точке принятия решения** ниже попроси ИИ разложить варианты с
+  плюсами и минусами, а затем **сам выбери и запиши почему** в `CHANGELOG.md`.
+- **`CHANGELOG.md` обязателен.** Веди журнал, в который записи только добавляются: что сделал за сессию,
+  какие решения принял и почему, какие понятия тебе объяснил ИИ. Ревьюеры его читают.
 
-**Decision points for this task:**
+**Точки принятия решений в этом задании:**
 
-- **`useState` vs `useReducer`** for the saved-locations collection + per-item fetch lifecycle. The
-  stored object shape is fixed (see Feature 4), but the state tool is your choice — a reducer is
-  recommended once the fetch lifecycle is involved; justify whatever you pick.
-- When a piece of logic deserves a **custom hook** vs staying inline.
-- Your **test strategy**: what counts as user-visible behavior vs an implementation detail.
+- **`useState` vs `useReducer`** для коллекции сохранённых локаций и жизненного цикла загрузки каждого
+  элемента. Форма хранимого объекта фиксирована (см. Фичу 4), но инструмент состояния выбираешь ты —
+  при наличии жизненного цикла загрузки рекомендуется редьюсер (reducer); обоснуй любой выбор.
+- Когда часть логики заслуживает **кастомного хука**, а когда её лучше оставить инлайн.
+- Твоя **стратегия тестирования**: что считается видимым пользователю поведением, а что — деталью реализации.
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Project setup (**5 points**)
+### Фича 1: настройка проекта (**5 баллов**)
 
-- Vite `react-ts` project with **Oxlint**, **Oxfmt**, and **Husky** (pre-commit: lint+format).
-- TypeScript throughout; no `any`, no `ts-ignore`.
+- Проект Vite `react-ts` с **Oxlint**, **Oxfmt** и **Husky** (pre-commit: lint+format).
+- Везде TypeScript; без `any`, без `ts-ignore`.
 
-### Feature 2: Layout, search input & units selector (**10 points**)
+### Фича 2: вёрстка, поле поиска и переключатель единиц (**10 баллов**)
 
-- A clear layout with a search area and a results area.
-- The city search input is **controlled** via `useState`.
-- A **units selector** (`metric` / `imperial`) sits next to the Search button; the chosen units apply to
-  this search and are stored with the resulting saved location.
+- Понятная вёрстка с областью поиска и областью результатов.
+- Поле поиска города — **контролируемый инпут** на `useState`.
+- Рядом с кнопкой поиска есть **переключатель единиц измерения** (`metric` / `imperial`); выбранные
+  единицы применяются к этому поиску и записываются в сохранённую локацию, которая получится в результате.
 
-### Feature 3: Fetch, loading & error (**15 points**)
+### Фича 3: запрос данных, загрузка и ошибка (**15 баллов**)
 
-- On submit, fetch current weather for the entered city **in the selected units**.
-- A **loading indicator** is shown while fetching and hidden when done.
-- On failure, a **clear, human-readable error message** is shown; the console stays clean.
+- По отправке формы запрашивай текущую погоду для введённого города **в выбранных единицах**.
+- Пока идёт загрузка, показывается **индикатор загрузки**, после завершения он скрывается.
+- При ошибке показывается **понятное человеку сообщение об ошибке**; консоль остаётся чистой.
 
-### Feature 4: Saved-locations list (**15 points**)
+### Фича 4: список сохранённых локаций (**15 баллов**)
 
-- Users can **add** the current result to a saved list, **remove** items, and **refetch** each item
-  individually.
-- Saved locations are displayed as a **list**; each stored item has this shape:
+- Пользователь может **добавить** текущий результат в список сохранённых, **удалять** элементы и
+  **перезапрашивать** каждый элемент отдельно.
+- Сохранённые локации отображаются **списком**; у каждого хранимого элемента такая структура:
 
 ```ts
 type Units = 'metric' | 'imperial';
@@ -93,61 +93,63 @@ interface SavedLocation {
 }
 ```
 
-- **`useReducer` is the recommended (optional) approach** for managing this collection together with the
-  per-item fetch lifecycle (`idle → loading → success/error`); `useState` is allowed if you can justify
-  it. Whichever you choose, keep the update logic **pure and testable** (Feature 8 tests it).
+- **`useReducer` — рекомендуемый (опциональный) подход** к управлению этой коллекцией вместе с
+  жизненным циклом загрузки каждого элемента (`idle → loading → success/error`); `useState` разрешён,
+  если можешь его обосновать. Что бы ты ни выбрал, держи логику обновления **чистой и тестируемой**
+  (её проверит Фича 8).
 
-### Feature 5: Persistence via a custom `useLocalStorage` hook (**10 points**)
+### Фича 5: сохранение данных через кастомный хук `useLocalStorage` (**10 баллов**)
 
-- Saved locations persist across reloads.
-- Persistence is implemented in a reusable **custom hook** (`useLocalStorage`), not inline in a component.
+- Сохранённые локации переживают перезагрузку страницы.
+- Сохранение реализовано в переиспользуемом **кастомном хуке** (`useLocalStorage`), а не инлайн в компоненте.
 
-### Feature 6: Data fetching via `useEffect` (**10 points**)
+### Фича 6: загрузка данных через `useEffect` (**10 баллов**)
 
-- Weather requests — the initial/search fetch and each per-item **refetch** — run through **`useEffect`**,
-  driving the `loading → success/error` transitions.
-- Effects **clean up** correctly (abort or ignore stale responses; no state updates after unmount; no
-  duplicate requests).
+- Погодные запросы — первичный/поисковый запрос и **перезапрос** каждого элемента — идут через
+  **`useEffect`** и управляют переходами `loading → success/error`.
+- Эффекты корректно **очищаются** (отменяют или игнорируют устаревшие ответы; нет обновления состояния
+  после размонтирования; нет дублирующихся запросов).
 
-### Feature 7: Error Boundary (**15 points**)
+### Фича 7: Error Boundary (**15 баллов**)
 
-- An **Error Boundary** (class component) renders a **fallback UI** when a child throws.
-- A **test button** triggers an error to demonstrate the boundary; the error is logged.
+- **Error Boundary** (классовый компонент) показывает **запасной интерфейс (fallback)**, когда дочерний
+  компонент выбрасывает ошибку.
+- **Тестовая кнопка** вызывает ошибку, чтобы продемонстрировать работу границы; ошибка логируется.
 
-### Feature 8: Unit tests (**20 points**)
+### Фича 8: юнит-тесты (**20 баллов**)
 
-- Vitest + RTL tests for components, the custom hook, and the reducer.
-- All external calls are **mocked** (Vitest mocks or MSW); no real network in tests.
-- **≥80% statement** coverage; branch/function/line ≥50%.
+- Тесты на Vitest + RTL для компонентов, кастомного хука и редьюсера.
+- Все внешние вызовы **замоканы** (моки Vitest или MSW); в тестах нет реальной сети.
+- **Покрытие по statements — ≥80%**; branch/function/line — ≥50%.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `functional-components_{your-github-account}` created from the `functional-components` branch of your `rs-react-setup` repository; open your Pull Request into `functional-components` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Stack: **Vite + React + TypeScript + Oxlint + Oxfmt + Husky + Vitest + RTL** (+ MSW optional).
-3. Decompose the UI into components (e.g., `SearchBar`, `WeatherCard`, `SavedLocations`, `ErrorBoundary`).
-4. Keep a `CHANGELOG.md` as described in "Working with AI".
-5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
+1. Работай в ветке `functional-components_{your-github-account}`, созданной от ветки `functional-components` твоего репозитория `rs-react-setup`; открывай пул-реквест в `functional-components` — никогда в `main`. Полный порядок действий — в [Требованиях к репозиторию](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. Стек: **Vite + React + TypeScript + Oxlint + Oxfmt + Husky + Vitest + RTL** (+ MSW по желанию).
+3. Декомпозируй UI на компоненты (например, `SearchBar`, `WeatherCard`, `SavedLocations`, `ErrorBoundary`).
+4. Веди `CHANGELOG.md`, как описано в разделе «Работа с ИИ».
+5. Задеплой приложение (например, на GitHub Pages, Netlify или Vercel) и добавь ссылку на живое демо в описание PR.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Class components other than the Error Boundary: **-50 each**.
-- Direct DOM manipulation inside components: **-50 each**.
-- Component libraries (MUI/AntD): **-100**.
-- Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all metrics <50%: **-50**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- TypeScript не используется: **-95** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Классовые компоненты, кроме Error Boundary: **-50 за каждый**.
+- Прямая работа с DOM внутри компонентов: **-50 за каждый случай**.
+- Библиотеки компонентов (MUI/AntD): **-100**.
+- Покрытие ниже порогов: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; все метрики <50%: **-50**.
+- Нет `CHANGELOG.md`: **-90**.
+- Приложение не задеплоено: **-20**.
 
 ## FAQ
 
-### Which weather API?
+### Какой погодный API?
 
-Open-Meteo is recommended (no key). Any key-free API works.
+Рекомендуется Open-Meteo (без ключа). Подойдёт любой API без ключа.
 
-### Do I need a backend?
+### Нужен ли бэкенд?
 
-No — use a public API or a tiny local mock.
+Нет — используй публичный API или маленький локальный мок.
 
-### Can the AI write the whole thing?
+### Может ли ИИ написать всё целиком?
 
-No. It coaches; you decide, implement with understanding, and log it.
+Нет. Он наставляет; ты решаешь, реализуешь с пониманием и записываешь это в журнал.

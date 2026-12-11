@@ -1,21 +1,22 @@
-# docs/ — what to read, and when
+# docs/ — что читать и когда
 
-Reference material for this task. When a decision comes up, read the relevant entry here (or the official
-docs it links), then make your choice and record a one-line justification in `CHANGELOG.md`.
+Справочные материалы для этого задания. Когда нужно принять решение, прочитай соответствующий пункт
+здесь (или официальную документацию по ссылкам), затем сделай выбор и запиши обоснование одной строкой в
+`CHANGELOG.md`.
 
-- **[`TASK.md`](./TASK.md)** — the assignment: what to build, the feature/points breakdown, and penalties.
-  Read this first.
-- **[`hooks.md`](./hooks.md)** — curated links to the official React hooks documentation.
+- **[`TASK.md`](./TASK.md)** — задание: что нужно сделать, разбивка по фичам и баллам, штрафы.
+  Читай первым.
+- **[`hooks.md`](./hooks.md)** — подборка ссылок на официальную документацию React по хукам.
 
-## Decision → reading map
+## Карта решений → что читать
 
-| When you're deciding…                                                          | Read                                                                                                                   |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| **State tool** for the saved-locations collection (`useState` vs `useReducer`) | `hooks.md` → _Basic Hooks_ (`useState`) and _Advanced Hooks_ (`useReducer`)                                            |
-| **Data fetching & cleanup** (search + per-item refetch)                        | `hooks.md` → _Basic Hooks_ (`useEffect`)                                                                               |
-| **Extracting a custom hook** (e.g. `useLocalStorage`)                          | `hooks.md` → _Custom Hooks_                                                                                            |
-| **Error Boundary** design (where it sits, fallback, recovery)                  | [React — Error Boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) |
-| **Testing strategy** (what to test, how to mock the network)                   | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
+| Когда ты решаешь…                                                                       | Что читать                                                                                                             |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Инструмент состояния** для коллекции сохранённых локаций (`useState` vs `useReducer`) | `hooks.md` → _Базовые хуки_ (`useState`) и _Продвинутые хуки_ (`useReducer`)                                           |
+| **Загрузка данных и очистка** (поиск + перезапрос каждого элемента)                     | `hooks.md` → _Базовые хуки_ (`useEffect`)                                                                              |
+| **Выделение кастомного хука** (например, `useLocalStorage`)                             | `hooks.md` → _Кастомные хуки_                                                                                          |
+| **Дизайн Error Boundary** (где он находится, fallback, восстановление)                  | [React — Error Boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) |
+| **Стратегия тестирования** (что тестировать, как мокать сеть)                           | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
 
-> The feature requirements themselves live in `TASK.md`. This folder is for the **background reading** that
-> helps you make the task's decisions yourself.
+> Сами требования к фичам лежат в `TASK.md`. Эта папка — для **фонового чтения**, которое помогает тебе
+> самому принимать решения по заданию.

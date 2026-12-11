@@ -1,1 +1,1 @@
-# Decision log — Weather Dashboard (Task 1)
+# Журнал решений — Weather Dashboard (Задание 1)

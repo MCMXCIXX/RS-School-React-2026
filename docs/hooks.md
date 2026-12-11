@@ -1,45 +1,50 @@
-# React Hooks and Custom Hooks 🎣
+# React Hooks и кастомные хуки 🎣
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding a hook.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки
+> ниже ведут на **официальную документацию** — читай их, когда решение в `TASK.md` зависит от понимания
+> хука.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-The "React Hooks and Custom Hooks" module delves into the modern approach of building React components using Hooks. It introduces the fundamental hooks provided by React, their practical applications, and the process of creating custom hooks for more complex state management and side effects. This module aims to equip students with the skills to leverage hooks for efficient and readable component design, enhancing their React development proficiency.
+Модуль «React Hooks и кастомные хуки» разбирает современный подход к построению React-компонентов на хуках.
+В нём рассказывается об основных хуках, которые предоставляет React, их практическом применении и о том, как
+создавать кастомные хуки для более сложного управления состоянием и работы с сайд-эффектами. Цель модуля —
+научить студентов применять хуки для эффективного и читаемого проектирования компонентов и тем самым повысить
+их уровень владения React.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Студенты научатся:
 
-- Understand the concept and advantages of React Hooks over class components.
-- Learn to use basic React Hooks such as `useState`, `useEffect`, `useContext`, and others.
-- Explore advanced hooks like `useReducer`, `useCallback` and `useMemo` for optimized performance.
-- Develop the ability to create custom hooks for reusing stateful logic across multiple components.
-- Apply hooks in practical scenarios to manage state, handle side effects, and integrate context.
+- Понимать концепцию и преимущества React Hooks по сравнению с классовыми компонентами.
+- Использовать базовые хуки React, такие как `useState`, `useEffect`, `useContext` и другие.
+- Осваивать продвинутые хуки вроде `useReducer`, `useCallback` и `useMemo` для оптимизации производительности.
+- Создавать кастомные хуки, чтобы переиспользовать логику с состоянием в нескольких компонентах.
+- Применять хуки на практике: управлять состоянием, обрабатывать сайд-эффекты и подключать контекст.
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to explore the following resources:
+Студентам стоит изучить следующие материалы:
 
-1. **Introduction to Hooks:**
+1. **Введение в хуки:**
    - [Introducing Hooks](https://react.dev/reference/react/hooks)
 
-2. **Basic Hooks:**
+2. **Базовые хуки:**
    - [Using the State Hook](https://react.dev/reference/react/useState)
    - [Using the Effect Hook](https://react.dev/reference/react/useEffect)
    - [Context in Hooks](https://react.dev/reference/react/useContext)
    - [Ref in Hooks](https://react.dev/reference/react/useRef)
 
-3. **Advanced Hooks:**
+3. **Продвинутые хуки:**
    - [Using the Reducer Hook](https://react.dev/reference/react/useReducer)
    - [Memoization in Hooks](https://react.dev/reference/react/useMemo)
    - [Cache a function in Hooks](https://react.dev/reference/react/useCallback)
 
-4. **Custom Hooks:**
+4. **Кастомные хуки:**
    - [Building Your Own Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks#custom-hooks-sharing-logic-between-components)
    - [React Custom Hooks Examples](https://usehooks.com/)
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
 1. [React Hooks FAQ](https://reactjs.org/docs/hooks-faq.html)
 2. [Common Mistakes with React Hooks](https://overreacted.io/a-complete-guide-to-useeffect/)
