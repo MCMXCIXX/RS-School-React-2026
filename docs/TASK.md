@@ -1,115 +1,116 @@
-# Task 3 — State Management + Context (AI era)
+# Задание 3 — управление состоянием + Context (State Management + Context, эпоха ИИ)
 
-> Part of the revised React program. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы по React. Обоснование программы см. в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`state-management`** branch, and create your working branch from there.
+> **Стартовый проект:** возьми свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. раздел [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) — требования к репозиторию), переключись на его ветку **`state-management`** и создай рабочую ветку от неё.
 
-## 🧠 What you'll build
+## 🧠 Что ты создашь
 
-A **Mini-shop**: a product list, a cart with quantities and totals, and a light/dark theme switch. The
-focus is **global state management** (a dedicated store) and understanding **when to use Context vs a
-store**.
+**Мини-магазин** (Mini-shop): список товаров, корзина с количеством и суммами и переключатель
+светлой/тёмной темы. Главный акцент — **управление глобальным состоянием** (отдельный стор) и понимание,
+**когда использовать Context, а когда стор**.
 
-Suggested API: **[FakeStore API](https://fakestoreapi.com/)** (no key) or a local `products.json`.
-**No backend** — the focus is React state.
+Рекомендуемый API: **[FakeStore API](https://fakestoreapi.com/)** (без ключа) или локальный `products.json`.
+**Без бэкенда** — акцент на состоянии React.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Навыки / цели обучения
 
-- Manage **global state** with a store (Redux Toolkit **or** Zustand), using **partial updates** so only
-  the components that use a slice re-render.
-- Use **React Context** for cross-cutting UI concerns (theme).
-- Understand and articulate the **context-vs-store distinction**: Context has **no selective
-  subscription** — every consumer re-renders on any value change — so it fits theme/i18n but is a poor
-  fit for frequently-changing state.
+- Управлять **глобальным состоянием** через стор (Redux Toolkit **или** Zustand), используя **частичные
+  обновления**, чтобы перерисовывались только компоненты, которые используют этот слайс.
+- Использовать **React Context** для сквозных задач UI (тема).
+- Понимать и объяснять **разницу между контекстом и стором**: у Context **нет селективных подписок** —
+  каждый потребитель перерисовывается при любом изменении значения, — поэтому он подходит для темы/i18n,
+  но плохо подходит для часто меняющегося состояния.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
 - [State management (Redux Toolkit / Zustand)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/README.md)
 - [Context API](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/context-api/README.md)
-- [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
+- [Playwright](https://playwright.dev/docs/intro) — end-to-end тестирование.
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **наставляет, решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги по сессиям + обоснованные решения).
+Полный протокол — в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). Этот стартовый проект поставляется вместе с
+каркасом коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалами для чтения
+по каждому решению в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этом задании:**
 
-- **State library:** Redux Toolkit **or** Zustand. AI presents tradeoffs **neutrally**; you choose and
-  justify. The AI should remind you this choice **pairs with the query library** in Task 4 (Redux→RTK
-  Query; Zustand→TanStack Query) — but must **not** influence your decision.
-- **Store shape / slices** (products, cart).
-- **What belongs in Context vs the store** (theme vs cart).
-- **E2E scope & structure:** which flows to cover with Playwright (add to cart, change quantity, cart
-  persists across navigation, theme toggle) and how to organize the specs.
+- **Библиотека состояния:** Redux Toolkit **или** Zustand. ИИ **нейтрально** излагает компромиссы;
+  выбираешь и обосновываешь ты. ИИ должен напомнить, что этот выбор **идёт в паре с библиотекой запросов**
+  в Task 4 (Redux → RTK Query; Zustand → TanStack Query), но **не должен** влиять на твоё решение.
+- **Форма стора / слайсы** (товары, корзина).
+- **Что класть в Context, а что в стор** (тема или корзина).
+- **Объём и структура E2E:** какие сценарии покрыть через Playwright (добавление в корзину, изменение
+  количества, сохранение корзины при навигации, переключение темы) и как организовать спеки.
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Project setup (**5 points**)
+### Фича 1: Настройка проекта (**5 баллов**)
 
-- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript throughout; no `any`/`ts-ignore`.
+- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript везде; без `any` и `ts-ignore`.
 
-### Feature 2: State library set up (**15 points**)
+### Фича 2: Подключение библиотеки состояния (**15 баллов**)
 
-- Redux Toolkit **or** Zustand integrated and configured; store used for app state.
+- Redux Toolkit **или** Zustand подключены и настроены; стор используется для состояния приложения.
 
-### Feature 3: Products + cart in the store (**15 points**)
+### Фича 3: Товары и корзина в сторе (**15 баллов**)
 
-- Product list rendered; users can **add / remove / change quantity** of cart items.
-- Cart lives in the **store** with partial updates (adding an item doesn't needlessly re-render unrelated UI).
+- Список товаров отрисован; пользователь может **добавлять / удалять / менять количество** товаров в корзине.
+- Корзина лежит в **сторе** и обновляется частично (добавление товара не вызывает лишних перерисовок несвязанного интерфейса).
 
-### Feature 4: Cart summary/flyout (**15 points**)
+### Фича 4: Сводка корзины / выпадающая панель (**15 баллов**)
 
-- A cart summary (e.g., sticky flyout) shows item count and totals and **persists across navigation**.
+- Сводка корзины (например, липкая выпадающая панель) показывает количество товаров и суммы и **сохраняется при навигации**.
 
-### Feature 5: Theme via Context API (**15 points**)
+### Фича 5: Тема через Context API (**15 баллов**)
 
-- A light/dark theme switch implemented with **Context API**, affecting the whole app; control at the top.
+- Переключатель светлой/тёмной темы реализован на **Context API** и влияет на всё приложение; элемент управления — наверху.
 
-### Feature 6: Context-vs-store rationale (**5 points**)
+### Фича 6: Обоснование «Context или стор» (**5 баллов**)
 
-- A short written rationale (in `README.md` or `CHANGELOG.md`) explaining why theme is in Context and cart is in the store.
+- Короткое письменное обоснование (в `README.md` или `CHANGELOG.md`), почему тема живёт в Context, а корзина — в сторе.
 
-### Feature 7: Cart persistence (**5 points**)
+### Фича 7: Сохранение корзины (**5 баллов**)
 
-- Cart persists to `localStorage` across reloads.
+- Корзина сохраняется в `localStorage` и переживает перезагрузку страницы.
 
-### Feature 8: Unit tests (**10 points**)
+### Фича 8: Юнит-тесты (**10 баллов**)
 
-- Vitest + RTL tests for the store (slice/actions/selectors), components, and the theme context. Coverage ≥ thresholds.
+- Тесты Vitest + RTL для стора (слайс/экшены/селекторы), компонентов и контекста темы. Покрытие ≥ порогов.
 
-### Feature 9: End-to-end tests (Playwright) (**15 points**)
+### Фича 9: End-to-end тесты (Playwright) (**15 баллов**)
 
-- Playwright E2E specs in `e2e/` cover the key journeys (add to cart, change quantity, cart persists across
-  navigation, theme toggle). Run against the built app (`pnpm build && pnpm preview`) and pass headlessly.
+- E2E-спеки Playwright в `e2e/` покрывают ключевые сценарии (добавление в корзину, изменение количества,
+  сохранение корзины при навигации, переключение темы). Тесты идут против собранного приложения
+  (`pnpm build && pnpm preview`) и проходят в headless-режиме.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `state-management_{your-github-account}` created from the `state-management` branch of your `rs-react-setup` repository; open your Pull Request into `state-management` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + chosen state library.
-3. No direct state mutation (Redux/Zustand). Direct DOM only for theme attribute toggling in a `useEffect`.
-4. Keep a `CHANGELOG.md`.
-5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
+1. Работай в ветке `state-management_{your-github-account}`, созданной от ветки `state-management` твоего репозитория `rs-react-setup`; открывай пул-реквест в `state-management` — никогда в `main`. Полный порядок действий — в разделе [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. Стек: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + выбранная библиотека состояния.
+3. Никакой прямой мутации состояния (Redux/Zustand). Прямой доступ к DOM — только для переключения атрибута темы в `useEffect`.
+4. Веди `CHANGELOG.md`.
+5. Разверни приложение (например, GitHub Pages, Netlify, Vercel) и добавь ссылку на живое приложение в описание PR.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Direct state mutation in the store: **-20 each**.
-- Direct DOM manipulation (except theme attribute toggling in `useEffect`): **-50 each**.
-- Component libraries (MUI/AntD): **-100**.
-- Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
-- No E2E (Playwright) tests: **-30**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- TypeScript не используется: **-95** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Прямая мутация состояния в сторе: **-20 за каждую**.
+- Прямая манипуляция DOM (кроме переключения атрибута темы в `useEffect`): **-50 за каждую**.
+- Библиотеки компонентов (MUI/AntD): **-100**.
+- Покрытие ниже порогов: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; всё <50%: **-50**.
+- Нет E2E-тестов (Playwright): **-30**.
+- Нет `CHANGELOG.md`: **-90**.
+- Приложение не развёрнуто: **-20**.
 
 ## FAQ
 
-### Redux Toolkit or Zustand?
+### Redux Toolkit или Zustand?
 
-Your choice — justify in `CHANGELOG.md`. AI stays neutral, but reminds you it pairs with Task 4.
+Твой выбор — обоснуй его в `CHANGELOG.md`. ИИ остаётся нейтральным, но напоминает, что выбор идёт в паре с Task 4.
 
-### Why not put the cart in Context?
+### Почему не положить корзину в Context?
 
-Explain this in your rationale.
+Объясни это в своём обосновании.

@@ -1,25 +1,26 @@
-# docs/ — what to read, and when
+# docs/ — что читать и когда
 
-Reference material for this task. When a decision comes up, read the relevant entry here (or the official
-docs it links), then make your choice and record a one-line justification in `CHANGELOG.md`.
+Справочные материалы для этого задания. Когда встаёт вопрос о решении, прочитай нужный пункт здесь
+(или официальную документацию по ссылке), затем сделай выбор и запиши обоснование одной строкой в
+`CHANGELOG.md`.
 
-- **[`TASK.md`](./TASK.md)** — the assignment: what to build, the feature/points breakdown, and penalties.
-  Read this first.
-- **[`state-management.md`](./state-management.md)** — curated links to the official Redux Toolkit / Zustand documentation.
-- **[`context-api.md`](./context-api.md)** — curated links to the official React Context documentation.
-- **[`router.md`](./router.md)** — curated links to the official React Router documentation.
+- **[`TASK.md`](./TASK.md)** — само задание: что нужно сделать, разбивка по фичам и баллам, штрафы.
+  Читай в первую очередь.
+- **[`state-management.md`](./state-management.md)** — подборка ссылок на официальную документацию Redux Toolkit / Zustand.
+- **[`context-api.md`](./context-api.md)** — подборка ссылок на официальную документацию React Context.
+- **[`router.md`](./router.md)** — подборка ссылок на официальную документацию React Router.
 
-## Decision → reading map
+## Карта «решение → материалы для чтения»
 
-| When you're deciding…                                             | Read                                                                                                                   |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **State library** (Redux Toolkit vs Zustand)                      | `state-management.md` → _Theory_ (both paths) and _Questions to weigh_                                                 |
-| **Store shape / slices** and selectors                            | `state-management.md` → your library's guide                                                                           |
-| **Context vs store** (theme vs cart)                              | `context-api.md` → _Understanding Context API_                                                                         |
-| **Cart persistence** (middleware vs custom hook)                  | `state-management.md` → your library's docs                                                                            |
-| **Router** (light; React Router / TanStack Router / none)         | `router.md`                                                                                                            |
-| **Unit testing strategy** (store, components, context)            | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
-| **E2E scope & structure** (journeys, isolation, network stubbing) | [Playwright](https://playwright.dev/docs/intro) · [Mock APIs](https://playwright.dev/docs/mock)                        |
+| Когда решаешь…                                                               | Что читать                                                                                                             |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Библиотека состояния** (Redux Toolkit или Zustand)                         | `state-management.md` → _Теория_ (оба пути) и _Вопросы, которые стоит взвесить (решаешь ты)_                           |
+| **Форма стора / слайсы** и селекторы                                         | `state-management.md` → _Теория_ (руководство по твоей библиотеке)                                                     |
+| **Context или стор** (тема или корзина)                                      | `context-api.md` → _Понимание Context API_                                                                             |
+| **Сохранение корзины** (middleware или кастомный хук)                        | `state-management.md` → _Теория_ (документация твоей библиотеки)                                                       |
+| **Маршрутизация** (по желанию; React Router / TanStack Router / без роутера) | `router.md`                                                                                                            |
+| **Стратегия юнит-тестов** (стор, компоненты, контекст)                       | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
+| **Объём и структура E2E** (сценарии, изоляция, заглушки сети)                | [Playwright](https://playwright.dev/docs/intro) · [Mock APIs](https://playwright.dev/docs/mock)                        |
 
-> The feature requirements themselves live in `TASK.md`. This folder is for the **background reading** that
-> helps you make the task's decisions yourself.
+> Сами требования к фичам лежат в `TASK.md`. Эта папка — для **фонового чтения**, которое помогает
+> принимать решения по заданию самостоятельно.

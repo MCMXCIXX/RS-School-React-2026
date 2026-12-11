@@ -1,68 +1,68 @@
 # React Router 🚏
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding routing.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки ниже ведут на
+> **официальную документацию** — читай их, когда какое-то решение в `TASK.md` зависит от понимания маршрутизации.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-The "React Router" module explores the powerful routing library for React applications, enabling the development of single-page applications (SPAs) with dynamic, client-side routing. Through this module, students will learn to manage and navigate between different components in a React application, simulating multi-page experiences within a single HTML document. The module covers fundamental concepts such as route configuration, navigation, route parameters, and protecting routes.
+Модуль «React Router» знакомит с мощной библиотекой маршрутизации для React-приложений: она позволяет делать одностраничные приложения (SPA) с динамической клиентской маршрутизацией. В этом модуле ты научишься работать с разными компонентами React-приложения и организовывать переходы между ними, имитируя многостраничность в пределах одного HTML-документа. Модуль разбирает базовые концепции: конфигурацию маршрутов, навигацию, параметры маршрутов и защиту маршрутов.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Чему ты научишься:
 
-- Grasp the importance of routing in SPAs and how React Router enhances user experiences.
-- Understand how to set up and use React Router in a React project.
-- Learn to configure routes for displaying different components based on the URL.
-- Master navigation between pages using `Link`, `NavLink`, and programmatic navigation with `Navigate`.
-- Implement protected routes and authentication flows in a React application.
+- Поймёшь, почему маршрутизация важна в SPA и как React Router улучшает пользовательский опыт.
+- Разберёшься, как подключить и использовать React Router в React-проекте.
+- Научишься настраивать маршруты, чтобы показывать разные компоненты в зависимости от URL.
+- Освоишь переходы между страницами с помощью `Link` и `NavLink`, а также программную навигацию через `Navigate`.
+- Реализуешь защищённые маршруты и сценарии аутентификации в React-приложении.
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **3 hours**
+- **3 часа**
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to explore the following resources:
+Познакомься со следующими материалами:
 
-1. **Getting Started with React Router:**
-   - [Getting Started with React Router](https://reactrouter.com/home)
-   - [React Router: A Complete Guide 2026](https://scrimba.com/articles/react-router-complete-guide-2026/)
+1. **С чего начать работу с React Router:**
+   - [Getting Started with React Router](https://reactrouter.com/home) — начало работы с React Router
+   - [React Router: A Complete Guide 2026](https://scrimba.com/articles/react-router-complete-guide-2026/) — полное руководство по React Router
    - [React Router v8](https://remix.run/blog/react-router-v8)
 
-2. **Basic Routing:**
-   - [Installation Declarative Mode](https://reactrouter.com/start/declarative/installation)
-   - [Routing](https://reactrouter.com/start/declarative/routing)
-   - [Navigating](https://reactrouter.com/start/declarative/navigating)
-   - [URL values](https://reactrouter.com/start/declarative/url-values)
+2. **Основы маршрутизации:**
+   - [Installation Declarative Mode](https://reactrouter.com/start/declarative/installation) — установка в декларативном режиме
+   - [Routing](https://reactrouter.com/start/declarative/routing) — маршрутизация
+   - [Navigating](https://reactrouter.com/start/declarative/navigating) — навигация
+   - [URL values](https://reactrouter.com/start/declarative/url-values) — значения из URL
 
-3. **API Reference:**
+3. **Справочник по API:**
    - [Router Provider](https://reactrouter.com/api/data-routers/RouterProvider)
    - [Browser Router](https://reactrouter.com/api/declarative-routers/BrowserRouter)
    - [Route](https://reactrouter.com/api/components/Route)
-   - [Upgrading from v7](https://reactrouter.com/upgrading/v7)
+   - [Upgrading from v7](https://reactrouter.com/upgrading/v7) — переход с седьмой версии
 
-4. **Navigation and Outlet:**
-   - [Navigating with React Router](https://reactrouter.com/api/components/Navigate)
+4. **Навигация и Outlet:**
+   - [Navigating with React Router](https://reactrouter.com/api/components/Navigate) — навигация средствами React Router
    - [Link](https://reactrouter.com/api/components/Link)
    - [NavLink](https://reactrouter.com/api/components/NavLink)
    - [Outlet](https://reactrouter.com/api/components/Outlet)
 
-5. **Protected Routes and Authentication:**
-   - [Private Routes](https://www.robinwieruch.de/react-router-private-routes/)
-   - [Auth Example](https://github.com/remix-run/react-router-examples/tree/main/auth)
-   - [Authentication](https://www.robinwieruch.de/react-router-authentication/)
+5. **Защищённые маршруты и аутентификация:**
+   - [Private Routes](https://www.robinwieruch.de/react-router-private-routes/) — приватные маршруты
+   - [Auth Example](https://github.com/remix-run/react-router-examples/tree/main/auth) — пример аутентификации
+   - [Authentication](https://www.robinwieruch.de/react-router-authentication/) — аутентификация
 
-6. **Hooks in React Router v7:**
+6. **Хуки в React Router v7:**
    - [useNavigate](https://reactrouter.com/api/hooks/useNavigate)
    - [useParams](https://reactrouter.com/api/hooks/useParams)
    - [useRoutes](https://reactrouter.com/api/hooks/useRoutes)
    - [useLocation](https://reactrouter.com/api/hooks/useLocation)
    - [useSearchParams](https://reactrouter.com/api/hooks/useSearchParams)
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-1. [How to use React Router v7](https://www.robinwieruch.de/react-router/)
-2. [How to use React Router v7 in React apps](https://blog.logrocket.com/react-router-v7-guide/)
+1. [How to use React Router v7](https://www.robinwieruch.de/react-router/) — как пользоваться React Router v7
+2. [How to use React Router v7 in React apps](https://blog.logrocket.com/react-router-v7-guide/) — как использовать React Router v7 в React-приложениях
 
-By the end of this module, students will have a comprehensive understanding of routing in React applications using React Router. They will be equipped with the skills to create sophisticated and user-friendly SPAs that simulate multi-page navigation seamlessly.
+К концу модуля у тебя сложится целостное понимание маршрутизации в React-приложениях с помощью React Router. Ты получишь навыки, чтобы создавать продуманные и удобные SPA, которые бесшовно имитируют навигацию по многостраничному сайту.

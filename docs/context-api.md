@@ -1,47 +1,47 @@
-# Context API🌟
+# Context API 🌟
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding Context.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки ниже ведут на
+> **официальную документацию** — читай их, когда какое-то решение в `TASK.md` зависит от понимания Context.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-This module introduces learners to the Context API in React. It is designed to offer a comprehensive understanding of
-how to manage and transfer data within a React application. The module extensively covers topics from understanding what
-the Context API is, to its implementation and utilization in a React application, as well as skillfully handling changes
-in the context.
+Этот модуль знакомит с Context API в React. Он даёт целостное понимание того, как управлять данными и
+передавать их внутри React-приложения. Модуль подробно разбирает темы — от понимания того, что такое
+Context API, до его реализации и использования в React-приложении, а также умелой обработки изменений
+контекста.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Чему ты научишься:
 
-- Understand what Context API is in React.
-- Learn how to implement Context API, including making contexts, giving context values, and using context data.
-- Explore how to react to context changes using Context API.
-- Get familiar with the concept of context propagation in React.
+- Поймёшь, что такое Context API в React.
+- Научишься реализовывать Context API: создавать контексты, передавать значения контекста и использовать данные из контекста.
+- Разберёшься, как реагировать на изменения контекста с помощью Context API.
+- Познакомишься с понятием распространения контекста (context propagation) в React.
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **[5-7 hours]**
+- **[5–7 часов]**
 
-## Theory 📖
+## Теория 📖
 
-Students are recommended to study the following resources:
+Рекомендуется изучить следующие материалы:
 
-1. **Understanding Context API:**
+1. **Понимание Context API:**
 
-   - [Context - createContext](https://react.dev/reference/react/createContext) - [30 minutes]
-   - [Passing Data Deeply with Context](https://react.dev/learn/passing-data-deeply-with-context) - [30 minutes]
+   - [Context - createContext](https://react.dev/reference/react/createContext) — [30 минут]
+   - [Passing Data Deeply with Context](https://react.dev/learn/passing-data-deeply-with-context) — [30 минут]
 
-2. **Implementing Context API:**
+2. **Реализация Context API:**
 
-   - How to Use the [React Context API](https://www.freecodecamp.org/news/context-api-in-react/) - [1 hour]
-   - [Learn useContext In 13 Minutes](https://www.youtube.com/watch?v=5LrDIWkK_Bc) - [15 minutes]
+   - Как использовать [React Context API](https://www.freecodecamp.org/news/context-api-in-react/) — [1 час]
+   - [Learn useContext In 13 Minutes](https://www.youtube.com/watch?v=5LrDIWkK_Bc) — [15 минут]
 
-3. **New `use` hook:**
-   - Usage of `use` - [new React API](https://react.dev/reference/react/use)
+3. **Новый хук `use`:**
+   - Использование `use` — [новый API React](https://react.dev/reference/react/use)
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-Broaden your knowledge with these extra materials:
+Расширь знания с помощью дополнительных материалов:
 
-1. [The use Hook](https://react.dev/reference/react/use) - [30 minutes]
+1. [The use Hook](https://react.dev/reference/react/use) — [30 минут]

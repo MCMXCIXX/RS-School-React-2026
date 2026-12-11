@@ -1,77 +1,81 @@
-# State Management 🌟
+# Управление состоянием 🌟
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding state management.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки ниже ведут в
+> **официальную документацию** — читай их, когда какое-то решение в `TASK.md` зависит от понимания управления
+> состоянием.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-This module introduces students to modern state management solutions in React applications. Students will learn about two popular approaches: Redux Toolkit and Zustand. The module covers core principles of state management and gives students the questions to ask when deciding which solution fits their needs.
+Этот модуль знакомит с современными решениями для управления состоянием в React-приложениях. Ты познакомишься с двумя
+популярными подходами: Redux Toolkit и Zustand. Модуль разбирает основные принципы управления состоянием и даёт вопросы,
+которые стоит задать себе при выборе решения под свои задачи.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Чему ты научишься:
 
-- Understand the principles of state management in React applications
-- Learn about different state management approaches and their trade-offs
-- Master either Redux Toolkit or Zustand for managing application state
-- Implement proper state organization and data flow patterns
-- Learn to use React Context API for theme management
+- Поймёшь принципы управления состоянием в React-приложениях
+- Разберёшься в разных подходах к управлению состоянием и их компромиссах
+- Освоишь Redux Toolkit или Zustand для управления состоянием приложения
+- Реализуешь правильную организацию состояния и паттерны потока данных
+- Научишься использовать React Context API для управления темой
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **6 hours**
+- **6 часов**
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to study the following resources based on their chosen state management solution:
+В зависимости от выбранного решения для управления состоянием изучи следующие материалы:
 
-1. **Redux Toolkit Path:**
+1. **Путь Redux Toolkit:**
 
-   - [Redux Essentials](https://redux.js.org/tutorials/essentials/part-1-overview-concepts) - 3 hours
-   - [Why Redux Toolkit is How To Use Redux Today](https://redux-toolkit.js.org/introduction/why-rtk-is-redux-today) - 1 hour
-   - [Redux Toolkit Getting Started](https://redux-toolkit.js.org/introduction/getting-started) - 1 hour
-   - [Redux DevTools Extension](https://redux.js.org/tutorials/fundamentals/part-6-async-logic#redux-devtools-extension) - 30 minutes
+   - [Redux Essentials](https://redux.js.org/tutorials/essentials/part-1-overview-concepts) — основы Redux (3 часа)
+   - [Why Redux Toolkit is How To Use Redux Today](https://redux-toolkit.js.org/introduction/why-rtk-is-redux-today) — почему сегодня Redux используют через Redux Toolkit (1 час)
+   - [Redux Toolkit Getting Started](https://redux-toolkit.js.org/introduction/getting-started) — с чего начать работу с Redux Toolkit (1 час)
+   - [Redux DevTools Extension](https://redux.js.org/tutorials/fundamentals/part-6-async-logic#redux-devtools-extension) — 30 минут
 
-2. **Zustand Path:**
+2. **Путь Zustand:**
 
-   - [Zustand Introduction](https://zustand.docs.pmnd.rs/getting-started/introduction) - 1 hour
-   - [Zustand Tutorial](https://zustand.docs.pmnd.rs/guides/updating-state) - 2 hours
-   - [Zustand Best Practices](https://zustand.docs.pmnd.rs/guides/practice-with-no-store-actions) - 1 hour
-   - [Zustand TypeScript Guide](https://zustand.docs.pmnd.rs/guides/typescript) - 1 hour
+   - [Zustand Introduction](https://zustand.docs.pmnd.rs/getting-started/introduction) — введение (1 час)
+   - [Zustand Tutorial](https://zustand.docs.pmnd.rs/guides/updating-state) — обновление состояния (2 часа)
+   - [Zustand Best Practices](https://zustand.docs.pmnd.rs/guides/practice-with-no-store-actions) — лучшие практики (1 час)
+   - [Zustand TypeScript Guide](https://zustand.docs.pmnd.rs/guides/typescript) — TypeScript в Zustand (1 час)
 
-3. **Context API (Required for all):**
-   - [React Context](https://react.dev/learn/passing-data-deeply-with-context) - 1 hour
+3. **Context API (обязательно для всех):**
+   - [React Context](https://react.dev/learn/passing-data-deeply-with-context) — передача данных вглубь через контекст (1 час)
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-### Redux Toolkit Resources
+### Ресурсы по Redux Toolkit
 
-- [Redux Principles](https://redux.js.org/introduction/three-principles)
-- [Redux Fundamentals](https://redux.js.org/tutorials/fundamentals/part-1-overview)
-- [React Redux Hooks](https://react-redux.js.org/api/hooks)
+- [Redux Principles](https://redux.js.org/introduction/three-principles) — три принципа Redux
+- [Redux Fundamentals](https://redux.js.org/tutorials/fundamentals/part-1-overview) — основы Redux
+- [React Redux Hooks](https://react-redux.js.org/api/hooks) — хуки React Redux
 
-### Zustand Resources
+### Ресурсы по Zustand
 
-- [Zustand Comparison](https://zustand.docs.pmnd.rs/getting-started/comparison)
-- [Zustand Testing](https://zustand.docs.pmnd.rs/guides/testing)
+- [Zustand Comparison](https://zustand.docs.pmnd.rs/getting-started/comparison) — сравнение с другими библиотеками
+- [Zustand Testing](https://zustand.docs.pmnd.rs/guides/testing) — тестирование Zustand
 
-### General State Management
+### Общие материалы по управлению состоянием
 
-- [State Management in React](https://www.patterns.dev/posts/state-management)
-- [Choosing the Right State Management Solution](https://react.dev/learn/choosing-the-state-structure)
+- [State Management in React](https://www.patterns.dev/posts/state-management) — управление состоянием в React
+- [Choosing the Right State Management Solution](https://react.dev/learn/choosing-the-state-structure) — как выбрать подходящее решение
 
-## Questions to weigh (you decide)
+## Вопросы, которые стоит взвесить (решаешь ты)
 
-> This copy replaces the course module's pros/cons and "use X if…" lists with **questions**: the choice
-> and its justification are yours to make and write down in `CHANGELOG.md`.
+> Здесь списки «плюсы и минусы» и «используй X, если…» из модуля курса заменены на **вопросы**: выбор и его обоснование —
+> за тобой, запиши их в `CHANGELOG.md`.
 
-- **Structure vs boilerplate:** how much setup are you willing to write, and how much do you want the
-  library's conventions (slices, actions, reducers) to shape your code?
-- **Selective subscriptions:** how does each library let a component subscribe to only the part of the state it
-  reads (selectors)? How will you check that adding an item doesn't re-render unrelated UI?
-- **Immutability:** how does each one keep updates immutable (Immer inside Redux Toolkit reducers, `set` in
-  Zustand)? What does an accidental direct mutation look like in each?
-- **Tooling:** which DevTools and middleware (e.g. persistence) do you need, and what does each library offer?
-- **Testing:** how will you test the store/slice in isolation, and how do you reset store state between tests?
-- **Pairing:** the query library in the Data Queries task pairs with this choice (Redux Toolkit → RTK Query,
-  Zustand → TanStack Query). Does that matter to you?
+- **Структура против шаблонного кода (boilerplate):** сколько обвязки ты готов писать сам и насколько хочешь, чтобы код
+  задавали соглашения библиотеки (слайсы, экшены, редьюсеры)?
+- **Селективные подписки:** как каждая библиотека позволяет компоненту подписаться только на ту часть состояния, которую он
+  читает (селекторы)? Как ты проверишь, что добавление товара не вызывает повторный рендеринг несвязанного интерфейса?
+- **Иммутабельность:** как каждая библиотека обеспечивает неизменяемые обновления (Immer внутри редьюсеров Redux Toolkit,
+  `set` в Zustand)? Как выглядит случайная прямая мутация в каждом из вариантов?
+- **Инструменты:** какие DevTools и middleware (например, для сохранения состояния) тебе нужны и что предлагает каждая
+  библиотека?
+- **Тестирование:** как ты будешь тестировать стор или слайс изолированно и как сбрасывать состояние стора между тестами?
+- **Связка с библиотекой запросов:** библиотека запросов из задачи Data Queries идёт в паре с этим выбором (Redux
+  Toolkit → RTK Query, Zustand → TanStack Query). Важно ли это для тебя?

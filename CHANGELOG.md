@@ -1,1 +1,1 @@
-# Decision log — Mini-shop (Task 3)
+# Журнал решений — Mini-shop (Задание 3)
