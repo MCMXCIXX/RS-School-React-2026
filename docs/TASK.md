@@ -1,114 +1,117 @@
-# Task 4 — Data Queries (AI era)
+# Задание 4 — запросы данных (Data Queries, эпоха ИИ)
 
-> Part of the revised React program. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы React. Обоснование программы — в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`queries`** branch, and create your working branch from there.
+> **Стартовый проект:** используй свой репозиторий, созданный по шаблону [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup), переключись на его ветку **`queries`** и создай из неё рабочую ветку (полный процесс — в разделе [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)).
 
-## 🧠 What you'll build
+## 🧠 Что ты построишь
 
-A **GitHub explorer**: search repositories or users, browse **paginated** results, open a **detail**
-view, and manually refresh data. The focus is **server-state**: fetching, **caching**, invalidation, and
-loading/error handling done by a proper query library.
+**GitHub Explorer**: ищи репозитории или пользователей, смотри результаты **с постраничной навигацией**, открывай
+**подробную карточку** и обновляй данные вручную. Главное здесь — **серверное состояние**: загрузка, **кеширование**,
+инвалидация, а также обработка загрузки и ошибок силами полноценной библиотеки запросов.
 
-Suggested API: **[GitHub REST API](https://docs.github.com/en/rest)** (unauthenticated; rate-limited but
-fine for learning). PokeAPI or any key-free API works. **No backend** — the focus is React data-fetching.
+Предлагаемый API: **[GitHub REST API](https://docs.github.com/en/rest)** (без аутентификации; с ограничением частоты
+запросов, но для обучения это нормально). Подойдёт также PokeAPI или любой API без ключа. **Серверной части нет** —
+всё внимание на загрузку данных в React.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Навыки / цели обучения
 
-- Understand the difference between **client state** and **server state**.
-- Use a query library — **RTK Query** (with Redux) **or** **TanStack Query** (with Zustand) — for all API calls.
-- Implement **caching** (revisiting a loaded page makes no new request), loading/error states, and
-  **manual cache invalidation / refetch**.
+- Поймёшь разницу между **клиентским** и **серверным состоянием**.
+- Будешь использовать библиотеку запросов — **RTK Query** (с Redux) **или** **TanStack Query** (с Zustand) — для всех вызовов API.
+- Реализуешь **кеширование** (повторный заход на загруженную страницу не делает новый запрос), состояния загрузки и
+  ошибок, а также **ручную инвалидацию кеша / повторную загрузку**.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
-- [Query solutions (RTK Query / TanStack Query)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/queries.md)
-- [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
+- [Решения для запросов (RTK Query / TanStack Query)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/queries.md)
+- [Playwright](https://playwright.dev/docs/intro) — end-to-end-тестирование.
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **наставляет, а решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги за сессию + обоснованные решения). Полный
+протокол — в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). В стартовом проекте уже есть
+каркас коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалы для чтения по каждому
+решению в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этой задаче:**
 
-- **Query library:** RTK Query **or** TanStack Query. It must be **consistent with your state-library
-  choice** (Redux→RTK Query; Zustand→TanStack Query). The AI reminds you of this coupling and presents
-  tradeoffs **neutrally**; you choose and justify.
-- **Cache strategy** (staleTime / cache TTL) — make the TTL configurable via an env variable.
-- **Invalidation approach** for the manual refresh.
-- **E2E scope & structure:** which flows to cover with Playwright (search + paginate, open a cached detail,
-  manual refresh, loading/error states with the network stubbed via Playwright routes).
+- **Библиотека запросов:** RTK Query **или** TanStack Query. Она должна быть **согласована с выбранной
+  библиотекой состояния** (Redux→RTK Query; Zustand→TanStack Query). ИИ напоминает об этой связке и **нейтрально**
+  показывает компромиссы; выбираешь и обосновываешь ты.
+- **Стратегия кеширования** (staleTime / TTL кеша) — сделай TTL настраиваемым через переменную окружения.
+- **Подход к инвалидации** для ручного обновления.
+- **Объём и структура E2E-тестов:** какие сценарии покрыть в Playwright (поиск + постраничная навигация, открытие
+  кешированной карточки, ручное обновление, состояния загрузки/ошибки при подмене сети через маршруты Playwright).
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Project setup (**5 points**)
+### Фича 1: настройка проекта (**5 баллов**)
 
-- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript throughout; no `any`/`ts-ignore`.
+- Vite `react-ts` + Oxlint + Oxfmt + Husky. Везде TypeScript; без `any` и `ts-ignore`.
 
-### Feature 2: Query library set up (**15 points**)
+### Фича 2: настройка библиотеки запросов (**15 баллов**)
 
-- RTK Query or TanStack Query integrated and configured; **all** API calls go through it.
-- Cache TTL configurable via an environment variable.
+- RTK Query или TanStack Query подключены и настроены; **все** вызовы API идут через них.
+- TTL кеша настраивается через переменную окружения.
 
-### Feature 3: Search + paginated results (**15 points**)
+### Фича 3: поиск + постраничные результаты (**15 баллов**)
 
-- Search plus paginated results, driven by query hooks.
+- Поиск и результаты с постраничной навигацией, управляемые хуками запросов.
 
-### Feature 4: Detail view with cached fetch (**15 points**)
+### Фича 4: карточка с кешированной загрузкой (**15 баллов**)
 
-- Opening an item fetches and **caches** its detail; reopening it makes no new request.
+- Открытие элемента загружает его подробности и **кеширует** их; повторное открытие не делает новый запрос.
 
-### Feature 5: Loading & error states (**15 points**)
+### Фича 5: состояния загрузки и ошибок (**15 баллов**)
 
-- Loading indicators while fetching; clear, human-readable error messages on failure.
+- Индикаторы загрузки во время запроса; понятные, человекочитаемые сообщения об ошибках при сбое.
 
-### Feature 6: Manual cache invalidation / refetch (**5 points**)
+### Фича 6: ручная инвалидация кеша / повторная загрузка (**5 баллов**)
 
-- A refresh control **invalidates** the relevant cache and triggers a refetch.
+- Кнопка обновления **инвалидирует** нужный кеш и запускает повторную загрузку.
 
-### Feature 7: Cache reuse across navigation (**5 points**)
+### Фича 7: переиспользование кеша при навигации (**5 баллов**)
 
-- Returning to a previously loaded page/query serves from cache (no unnecessary request).
+- Возврат на ранее загруженную страницу/запрос отдаётся из кеша (без лишнего запроса).
 
-### Feature 8: Unit tests (**10 points**)
+### Фича 8: юнит-тесты (**10 баллов**)
 
-- Vitest + RTL tests covering loading, error, and caching behavior. Network mocked. Coverage ≥ thresholds.
+- Тесты на Vitest + RTL, покрывающие загрузку, ошибки и кеширование. Сеть замокана. Покрытие не ниже порогов.
 
-### Feature 9: End-to-end tests (Playwright) (**15 points**)
+### Фича 9: end-to-end-тесты (Playwright) (**15 баллов**)
 
-- Playwright E2E specs in `e2e/` cover the key journeys (search + paginate, open a cached detail, manual
-  refresh, loading/error). Run against the built app (`pnpm build && pnpm preview`) and pass headlessly.
+- Спеки Playwright E2E в `e2e/` покрывают ключевые сценарии (поиск + постраничная навигация, открытие кешированной
+  карточки, ручное обновление, загрузка/ошибка). Запускай их против собранного приложения (`pnpm build && pnpm preview`),
+  и они должны проходить в headless-режиме.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `queries_{your-github-account}` created from the `queries` branch of your `rs-react-setup` repository; open your Pull Request into `queries` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + state library + query library.
-3. Keep a `CHANGELOG.md`.
-4. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
+1. Работай в ветке `queries_{your-github-account}`, созданной из ветки `queries` твоего репозитория `rs-react-setup`; открывай пул-реквест в `queries` — никогда в `main`. Полный процесс — в разделе [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. Стек: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + библиотека состояния + библиотека запросов.
+3. Веди `CHANGELOG.md`.
+4. Разверни приложение (например, на GitHub Pages, Netlify или Vercel) и добавь ссылку на живой сайт в описание пул-реквеста.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Each API call not made through the chosen query library: **-10 each**.
-- Direct DOM manipulation: **-50 each**. · Component libraries (MUI/AntD): **-100**.
-- Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
-- No E2E (Playwright) tests: **-30**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- TypeScript не используется: **-95** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Каждый вызов API в обход выбранной библиотеки запросов: **-10 за каждый**.
+- Прямая работа с DOM: **-50 за каждую манипуляцию**. · Библиотеки компонентов (MUI/AntD): **-100**.
+- Покрытие ниже порогов: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; все метрики <50%: **-50**.
+- Нет E2E-тестов (Playwright): **-30**.
+- Нет `CHANGELOG.md`: **-90**.
+- Приложение не развёрнуто: **-20**.
 
 ## FAQ
 
-### RTK Query or TanStack Query?
+### RTK Query или TanStack Query?
 
-Match your state library (Redux→RTK Query, Zustand→TanStack Query). Justify in `CHANGELOG.md`.
+Согласуй с выбранной библиотекой состояния (Redux→RTK Query, Zustand→TanStack Query). Обоснуй в `CHANGELOG.md`.
 
-### Invalidate vs refetch?
+### Инвалидация или повторная загрузка?
 
-Refetch re-requests the current query; invalidate clears the cache so the next access refetches.
+Повторная загрузка (refetch) заново запрашивает текущий запрос; инвалидация очищает кеш, и при следующем обращении
+данные загружаются снова.
 
-### Can I use TanStack Query / Redux DevTools?
+### Можно ли использовать TanStack Query / Redux DevTools?
 
-Yes — they aren't UI libraries.
+Да — это не библиотеки UI.

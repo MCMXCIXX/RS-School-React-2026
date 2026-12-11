@@ -1,1 +1,1 @@
-# Decision log — GitHub Explorer (Task 4)
+# Журнал решений — GitHub Explorer (Задание 4)

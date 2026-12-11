@@ -1,22 +1,22 @@
-# RS React — Task 4 starter (Data Queries)
+# RS React — стартовый проект для задания 4 (запросы данных)
 
-A pre-configured starter for **Task 4** of the RS School React course (AI era). You build a small
-**GitHub Explorer** — search, paginated results, a cached detail view and a manual refresh — with a
-**query library** (RTK Query or TanStack Query) handling server state, unit tests, and **end-to-end
-tests** (Playwright) — **with an AI assistant coaching you**, not writing it for you.
+Заранее настроенный стартовый проект для **задания 4** курса RS School React (эпоха ИИ). Ты собираешь небольшой
+**GitHub Explorer** — поиск, результаты с постраничной навигацией, кешированная карточка и ручное обновление — с
+**библиотекой запросов** (RTK Query или TanStack Query), которая отвечает за серверное состояние, плюс юнит-тесты и
+**end-to-end-тесты** (Playwright) — **при этом ИИ-ассистент наставляет тебя**, а не пишет всё за тебя.
 
-- 📋 **What to build:** [`docs/TASK.md`](./docs/TASK.md) — full requirements, feature/points breakdown, penalties.
-- 📚 **What to read:** [`docs/`](./docs/) — the task spec plus curated theory ([`docs/queries.md`](./docs/queries.md), [`docs/state-management.md`](./docs/state-management.md), [`docs/router.md`](./docs/router.md))
-  and an index ([`docs/README.md`](./docs/README.md)) mapping each decision to its reading.
-- 🤖 **How the AI must help you:** [`AGENTS.md`](./AGENTS.md) — the coaching contract (canonical source:
+- 📋 **Что делать:** [`docs/TASK.md`](./docs/TASK.md) — полные требования, разбивка по фичам и баллам, штрафы.
+- 📚 **Что читать:** [`docs/`](./docs/) — спецификация задачи, подборка теории ([`docs/queries.md`](./docs/queries.md), [`docs/state-management.md`](./docs/state-management.md), [`docs/router.md`](./docs/router.md))
+  и индекс ([`docs/README.md`](./docs/README.md)), который связывает каждое решение с нужными материалами.
+- 🤖 **Как ИИ должен тебе помогать:** [`AGENTS.md`](./AGENTS.md) — контракт наставничества (канонический источник:
   `CLAUDE.md`).
-- 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
+- 📝 **Твой журнал решений:** [`CHANGELOG.md`](./CHANGELOG.md) — **обязателен** (нет файла = -90 баллов).
 
-## How to use this repo
+## Как пользоваться этим репозиторием
 
-1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
-   Create a new repository**, and tick **Include all branches** — otherwise you only get `main`.
-2. **Clone your repository**, then create your working branch **from this module's branch**:
+1. **Создай свой репозиторий из шаблона `rs-react-setup`:** на GitHub нажми **Use this template →
+   Create a new repository** и отметь **Include all branches** — иначе ты получишь только ветку `main`.
+2. **Клонируй свой репозиторий**, затем создай рабочую ветку **из ветки этого модуля**:
 
    ```sh
    git switch queries
@@ -24,28 +24,28 @@ tests** (Playwright) — **with an AI assistant coaching you**, not writing it f
    pnpm install
    ```
 
-3. Work on your branch, commit, and push it to **your** repository.
-4. **Open a pull request from your branch into `queries`** in your repository. That PR is what gets
-   reviewed.
+3. Работай в своей ветке, коммить и пушить её в **свой** репозиторий.
+4. **Открой пул-реквест из своей ветки в `queries`** в своём репозитории. Именно этот PR проверяют.
 
-### Branch rules
+### Правила веток
 
-- Working branches are named **`{module_name}_{github_account}`** — here
-  `queries_your-github-account`, created from `queries`.
-- **Pull requests go into the module branch (`queries`) only — never into `main`.**
-- Don't merge one module's work into another module's branch; each module starts from its own branch.
+- Рабочие ветки называются **`{module_name}_{github_account}`** — здесь это
+  `queries_your-github-account`, созданная из `queries`.
+- **Пул-реквесты идут только в ветку модуля (`queries`) — никогда в `main`.**
+- Не вливай работу одного модуля в ветку другого модуля; каждый модуль начинается со своей ветки.
 
-## Prerequisites
+## Что понадобится
 
-- **Node.js 24** (LTS) — the version CI uses. `.nvmrc` pins it, so `nvm use` / `fnm use` picks it up.
-- **pnpm** — install it once with `corepack enable` or from <https://pnpm.io/installation>. Other package
-  managers are blocked (`only-allow pnpm`).
-- **LF line endings** — `.gitattributes` makes Git check files out with LF on every OS, which the
-  formatter expects. If your files were checked out before it was added (e.g. on Windows, where
-  `pnpm format` then flags every file), commit your work and re-checkout once:
+- **Node.js 24** (LTS) — версия, которую использует CI. Она закреплена в `.nvmrc`, так что `nvm use` / `fnm use`
+  подхватят её.
+- **pnpm** — установи один раз через `corepack enable` или с <https://pnpm.io/installation>. Другие пакетные
+  менеджеры заблокированы (`only-allow pnpm`).
+- **Переводы строк LF** — `.gitattributes` заставляет Git выгружать файлы с LF в любой ОС, а форматтер этого и
+  ожидает. Если файлы были выгружены до его появления (например, на Windows, где `pnpm format` после этого ругается
+  на каждый файл), закоммить работу и перевыгрузи их один раз:
   `git rm --cached -r -q . && git reset --hard`.
 
-## Quick start
+## Быстрый старт
 
 ```sh
 pnpm install     # install dependencies + set up Husky hooks
@@ -58,100 +58,107 @@ pnpm format      # Oxfmt (check); pnpm format:fix to write
 pnpm build       # type-check + production build
 ```
 
-> First E2E run: `pnpm exec playwright install chromium` downloads the browser once.
+> Перед первым запуском E2E: `pnpm exec playwright install chromium` один раз скачивает браузер.
 
-## What's already set up
+## Что уже настроено
 
-- **Vite + React 19 + TypeScript** (`strict`, no `any`, no `ts-ignore`).
-- **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
-- **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
-- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
-  `src/App.test.tsx` — replace it with real tests).
-- **Playwright** for end-to-end tests (config in `playwright.config.ts`, specs in `e2e/`; a smoke spec is
-  included). Vitest owns `src/**`, Playwright owns `e2e/**` — separate globs.
-- **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
-  `verify:harness` + `test`. (E2E runs in CI, not in local hooks — browser downloads are heavy.)
-- **Per-assistant enforcement hooks** (on top of the instruction files below):
-  - **Claude Code** (`.claude/settings.json`): starts in **plan mode**, uses the course's **Coach** output
-    style (`.claude/output-styles/coach.md`, part of the system prompt), and a `UserPromptSubmit` hook
-    re-states the coaching contract each turn. Personal overrides go in `.claude/settings.local.json` (git-ignored).
-  - **Codex** (`.codex/config.toml`): a `UserPromptSubmit` hook re-injects the same contract every turn
-    (runs once you _trust_ the project in Codex).
-  - **Cursor** (`.cursor/hooks.json`): the contract is always applied via `.cursor/rules/coaching.mdc`;
-    a `beforeSubmitPrompt` hook additionally **blocks** if the instruction files have been stripped.
-- **Coaching skills** (`.claude/skills/`, mirrored to `.agents/skills/`) — see [below](#coaching-skills).
-- **Playwright MCP, opt-in** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — see
-  [below](#browser-mcp-playwright-opt-in).
-- Optional: add **MSW** yourself if you prefer it over Vitest mocks for the network layer.
+- **Vite + React 19 + TypeScript** (`strict`, без `any` и `ts-ignore`).
+- **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) в роли линтера.
+- **Oxfmt** (`.oxfmtrc.json`) в роли форматтера — единый инструментарий oxc вместе с Oxlint.
+- **Vitest + React Testing Library + jsdom + jest-dom** для юнит- и компонентных тестов (смоук-тест лежит в
+  `src/App.test.tsx` — замени его настоящими тестами).
+- **Playwright** для end-to-end-тестов (конфиг в `playwright.config.ts`, спеки в `e2e/`; смоук-спека уже
+  включена). Vitest отвечает за `src/**`, Playwright — за `e2e/**`; это разные шаблоны (glob).
+- **Хуки Husky**: pre-commit запускает `verify:harness` + `lint` + `format`, pre-push —
+  `verify:harness` + `test`. (E2E выполняются в CI, а не в локальных хуках — скачивание браузера слишком тяжёлое.)
+- **Хуки принудительного применения правил у каждого ассистента** (поверх файлов-инструкций ниже):
+  - **Claude Code** (`.claude/settings.json`): стартует в **режиме планирования**, использует **Coach** — стиль
+    вывода курса (`.claude/output-styles/coach.md`, часть системного промпта), а хук `UserPromptSubmit` заново
+    проговаривает контракт наставничества на каждом ходе. Личные переопределения — в `.claude/settings.local.json`
+    (игнорируется Git).
+  - **Codex** (`.codex/config.toml`): хук `UserPromptSubmit` заново подкладывает тот же контракт на каждом ходе
+    (срабатывает, когда ты _доверяешь_ проекту в Codex).
+  - **Cursor** (`.cursor/hooks.json`): контракт применяется всегда через `.cursor/rules/coaching.mdc`;
+    хук `beforeSubmitPrompt` вдобавок **блокирует** работу, если файлы-инструкции вырезаны.
+- **Скиллы для коучинга** (`.claude/skills/`, зеркало в `.agents/skills/`) — см. [ниже](#скиллы-для-коучинга).
+- **Playwright MCP, по желанию** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — см.
+  [ниже](#браузерный-mcp-playwright-по-желанию).
+- По желанию: добавь **MSW** сам, если предпочитаешь его мокам Vitest для сетевого слоя.
 
-## Working with your AI assistant
+## Работа с ИИ-ассистентом
 
-Whichever assistant you use follows the **same** coaching rules. **[`AGENTS.md`](./AGENTS.md) is the
-cross-tool standard baseline** — the open [agents.md](https://agents.md) convention read by Codex, OpenCode,
-Kiro, Windsurf, Amazon Q, Aider, Gemini, Zed, VS Code, and more. The other files below carry the **same full
-rules** (not pointers) as redundancy for assistants that prefer their own file:
+Ассистент общается с тобой по-русски: объяснения, вопросы, варианты решений, критерии и обратная
+связь — на русском. Код, имена файлов, команды и названия технологий остаются на английском, а сами
+правила обучения для ассистента (`AGENTS.md`, `CLAUDE.md`) — на английском, чтобы одинаково работать
+в разных инструментах.
 
-| Assistant                   | Instruction file                  |
-| --------------------------- | --------------------------------- |
-| **Any tool / the standard** | `AGENTS.md`                       |
-| Claude                      | `CLAUDE.md` (canonical source)    |
-| GitHub Copilot              | `.github/copilot-instructions.md` |
-| Gemini                      | `GEMINI.md`                       |
-| Cursor                      | `.cursor/rules/coaching.mdc`      |
+Какой бы ассистент ты ни использовал, он следует **одним и тем же** правилам наставничества. **[`AGENTS.md`](./AGENTS.md) —
+кросс-инструментальный стандарт**, открытая конвенция [agents.md](https://agents.md), которую читают Codex, OpenCode,
+Kiro, Windsurf, Amazon Q, Aider, Gemini, Zed, VS Code и другие. Остальные файлы ниже содержат **те же полные правила**
+(не ссылки на них) как дублирование для ассистентов, которые предпочитают свой файл:
 
-**Using another assistant?** Whatever tool you use, point it at **`AGENTS.md`** (or `CLAUDE.md`) — the same
-coaching rules apply no matter which file loaded. Convenience hooks (plan-mode default, a per-turn reminder,
-a tamper tripwire) ship for Claude/Codex/Cursor, but the rules **don't depend on them**.
+| Ассистент                       | Файл инструкций                     |
+| ------------------------------- | ----------------------------------- |
+| **Любой инструмент / стандарт** | `AGENTS.md`                         |
+| Claude                          | `CLAUDE.md` (канонический источник) |
+| GitHub Copilot                  | `.github/copilot-instructions.md`   |
+| Gemini                          | `GEMINI.md`                         |
+| Cursor                          | `.cursor/rules/coaching.mdc`        |
 
-The assistant will: **not** write the whole app; ask you to **plan first**; at each decision point lay out
-the **options + the criteria to weigh them + what to read** in `docs/`, then let **you choose and justify**
-(it will decline "just build it" **and** "which is better? / you decide" — it won't hand you the pick);
-and record every decision in `CHANGELOG.md`. You own the code and must be able to explain every line.
+**Используешь другого ассистента?** Каким бы инструментом ты ни пользовался, укажи ему на **`AGENTS.md`** (или
+`CLAUDE.md`) — одни и те же правила наставничества действуют независимо от того, какой файл загрузился. Удобные хуки
+(режим планирования по умолчанию, напоминание на каждом ходе, ловушка на подмену) поставляются для
+Claude/Codex/Cursor, но правила **от них не зависят**.
 
-> This repo ships a **coaching-harness integrity check** (`pnpm verify:harness`, run by the Husky hooks
-> and CI): it confirms the instruction files and the in-code `AI-COACH-RULES` notes are present. Removing
-> them is not the assignment — the check will fail your commit, and it's visible in review.
+Ассистент: **не** будет писать всё приложение целиком; попросит тебя **сначала спланировать**; в каждой точке принятия
+решения разложит **варианты + критерии для их сравнения + что читать** в `docs/`, а затем даст **тебе выбрать и
+обосновать** (он откажется и от «просто сделай за меня», **и** от «что лучше? / решай сам» — не подкинет готовый
+выбор); и запишет каждое решение в `CHANGELOG.md`. Код принадлежит тебе, и ты должен уметь объяснить каждую строку.
 
-## Coaching skills
+> В репозитории есть **проверка целостности каркаса коучинга** (`pnpm verify:harness`, её запускают хуки Husky и
+> CI): она убеждается, что файлы-инструкции и заметки `AI-COACH-RULES` в коде на месте. Удалять их — не задание:
+> проверка провалит твой коммит, и это будет видно на ревью.
 
-Slash-command helpers that **coach, never implement** — they report findings, point to the reading and ask
-you questions; you make the changes. You run them on purpose (`/review`, `/quiz-me`, …); the AI can suggest
-them but never triggers them by itself.
+## Скиллы для коучинга
 
-| Always available      | What it does                                                                   |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `/explain [concept]`  | Explains a concept with a small example unrelated to your task + where to read |
-| `/options [decision]` | Options + criteria + reading for a decision — you pick                         |
-| `/review [path]`      | Findings on your changes (severity, rule, reading) — no rewrites               |
-| `/test-ideas`         | Behaviors worth testing (Given/When/Then) — no test code                       |
-| `/debug-coach`        | Hypotheses + what to inspect — not the fix                                     |
-| `/quiz-me`, `/defend` | Self-check and a mock cross-check on your own code                             |
-| `/log-decision`       | Drafts the `CHANGELOG.md` entry from **your** words                            |
+Хелперы-слэш-команды, которые **наставляют, но никогда не реализуют** — они сообщают находки, указывают на материалы
+для чтения и задают тебе вопросы; изменения вносишь ты. Ты запускаешь их намеренно (`/review`, `/quiz-me`, …); ИИ
+может их предложить, но никогда не запускает сам.
 
-**Topic skills** (`/hooks-review`, `/routing-review`, `/state-review`, `/query-review`, `/a11y-review`,
-`/composition-review`, `/forms-review`, `/perf-review`, `/rsc-review`, `/e2e-review`) are switched on per task
-in `.claude/settings.json` → `skillOverrides`. Turn on others for yourself in the git-ignored
+| Всегда доступны       | Что делает                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| `/explain [concept]`  | Объясняет понятие на небольшом примере, не связанном с твоей задачей, и где читать |
+| `/options [decision]` | Варианты + критерии + материалы для чтения по решению — выбираешь ты               |
+| `/review [path]`      | Находки по твоим изменениям (серьёзность, правило, чтение) — без переписывания     |
+| `/test-ideas`         | Поведение, которое стоит протестировать (Given/When/Then) — без кода тестов        |
+| `/debug-coach`        | Гипотезы + что проверить — а не готовое исправление                                |
+| `/quiz-me`, `/defend` | Самопроверка и учебная перекрёстная проверка твоего кода                           |
+| `/log-decision`       | Черновик записи в `CHANGELOG.md` из **твоих** слов                                 |
+
+**Тематические скиллы** (`/hooks-review`, `/routing-review`, `/state-review`, `/query-review`, `/a11y-review`,
+`/composition-review`, `/forms-review`, `/perf-review`, `/rsc-review`, `/e2e-review`) включаются для каждой задачи
+в `.claude/settings.json` → `skillOverrides`. Остальные можно включить себе в игнорируемом Git
 `.claude/settings.local.json`:
 
 ```json
 { "skillOverrides": { "a11y-review": "on" } }
 ```
 
-Skills used for a step are noted in `CHANGELOG.md`. Assistants other than Claude Code read the same skills
-from `.agents/skills/`; the coaching rules are written into each skill, so they apply there too.
+Скиллы, использованные на шаге, отмечаются в `CHANGELOG.md`. Ассистенты, кроме Claude Code, читают те же скиллы
+из `.agents/skills/`; правила наставничества записаны в каждый скилл, так что действуют и там.
 
-## Browser MCP (Playwright, opt-in)
+## Браузерный MCP (Playwright, по желанию)
 
-Lets your assistant **open the running app** to inspect it — accessibility tree, console, network — so it can
-help you debug and explore role-based locators. It is **off until you enable it**, pinned to one version,
-headless, and configured with `--codegen none`.
+Позволяет ассистенту **открыть запущенное приложение** и осмотреть его — дерево доступности, консоль, сеть, — чтобы
+помочь тебе с отладкой и поиском локаторов по ролям. Пока ты его не включишь, он **выключен**; версия закреплена,
+браузер работает без интерфейса (headless), а настройка — `--codegen none`.
 
-- **Claude Code:** asks for approval the first time (`.mcp.json`).
-- **Cursor:** enable `playwright` under _Settings → MCP_ (`.cursor/mcp.json`).
-- **Codex:** shipped with `enabled = false`; run `codex -c mcp_servers.playwright.enabled=true` to opt in.
-- **VS Code / Copilot:** discovers `.mcp.json` in trusted workspaces; disable it for yourself via
+- **Claude Code:** спрашивает разрешение при первом запуске (`.mcp.json`).
+- **Cursor:** включи `playwright` в _Settings → MCP_ (`.cursor/mcp.json`).
+- **Codex:** поставляется с `enabled = false`; чтобы включить, запусти `codex -c mcp_servers.playwright.enabled=true`.
+- **VS Code / Copilot:** находит `.mcp.json` в доверенных рабочих пространствах; отключить у себя можно через
   _MCP: List Servers_.
 
-> It will **not write your E2E tests** — those are graded work. Playwright's test agents
-> (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
-> fails if their files appear.
+> Он **не будет писать твои E2E-тесты** — это оцениваемая работа. Тестовые агенты Playwright
+> (`npx playwright init-agents`: planner / generator / healer) здесь запрещены, а проверка каркаса провалится, если
+> появятся их файлы.

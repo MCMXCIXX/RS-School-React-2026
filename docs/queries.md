@@ -1,74 +1,78 @@
-# Query Solutions 🌟
+# Решения для работы с запросами 🌟
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** — read them when a decision in `TASK.md` depends on understanding data fetching and caching.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки ниже ведут на
+> **официальную документацию** — читай их, когда какое-то решение в `TASK.md` зависит от понимания загрузки данных и кеширования.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-This module introduces students to modern data fetching and caching solutions in React applications. Based on their state management choice, students will learn either RTK Query (for Redux Toolkit users) or TanStack Query (for Zustand users). Both solutions provide powerful tools for managing server state, caching, and data synchronization.
+Этот модуль знакомит с современными решениями для загрузки данных и кеширования в React-приложениях. В зависимости от
+выбранного подхода к управлению состоянием ты освоишь RTK Query (если используешь Redux Toolkit) или TanStack Query
+(если используешь Zustand). Оба решения дают мощные инструменты для работы с серверным состоянием, кешированием и
+синхронизацией данных.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+Чему ты научишься:
 
-- Understand the difference between client and server state
-- Learn about data fetching, caching, and invalidation strategies
-- Master either RTK Query or TanStack Query for API integrations
-- Implement efficient data loading and error handling patterns
-- Learn to manage loading and error states effectively
+- Поймёшь разницу между клиентским и серверным состоянием
+- Разберёшься в стратегиях загрузки данных, кеширования и инвалидации
+- Освоишь RTK Query или TanStack Query для интеграции с API
+- Реализуешь эффективные паттерны загрузки данных и обработки ошибок
+- Научишься эффективно управлять состояниями загрузки и ошибок
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **6 hours**
+- **6 часов**
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to study the following resources based on their chosen query solution:
+В зависимости от выбранного решения для запросов изучи следующие материалы:
 
-1. **RTK Query Path (for Redux Toolkit users):**
+1. **Путь RTK Query (для тех, кто использует Redux Toolkit):**
 
-   - [RTK Query Overview](https://redux.js.org/toolkit/rtk-query/overview) - 1 hour
-   - [RTK Query Quick Start](https://redux.js.org/toolkit/tutorials/rtk-query) - 1 hour
-   - [RTK Query Usage Guide](https://redux.js.org/toolkit/rtk-query/usage/queries) - 2 hours
-   - [RTK Query Mutations](https://redux.js.org/toolkit/rtk-query/usage/mutations) - 1 hour
+   - [RTK Query Overview](https://redux.js.org/toolkit/rtk-query/overview) — обзор RTK Query (1 час)
+   - [RTK Query Quick Start](https://redux.js.org/toolkit/tutorials/rtk-query) — быстрый старт с RTK Query (1 час)
+   - [RTK Query Usage Guide](https://redux.js.org/toolkit/rtk-query/usage/queries) — руководство по использованию RTK Query (2 часа)
+   - [RTK Query Mutations](https://redux.js.org/toolkit/rtk-query/usage/mutations) — мутации в RTK Query (1 час)
 
-2. **TanStack Query Path (for Zustand users):**
-   - [TanStack Query Overview](https://tanstack.com/query/latest/docs/framework/react/overview) - 1 hour
-   - [TanStack Query Quick Start](https://tanstack.com/query/latest/docs/framework/react/quick-start) - 1 hour
-   - [TanStack Query Guide](https://tanstack.com/query/latest/docs/framework/react/guides/queries) - 2 hours
-   - [TanStack Query Mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations) - 1 hour
+2. **Путь TanStack Query (для тех, кто использует Zustand):**
+   - [TanStack Query Overview](https://tanstack.com/query/latest/docs/framework/react/overview) — обзор TanStack Query (1 час)
+   - [TanStack Query Quick Start](https://tanstack.com/query/latest/docs/framework/react/quick-start) — быстрый старт с TanStack Query (1 час)
+   - [TanStack Query Guide](https://tanstack.com/query/latest/docs/framework/react/guides/queries) — руководство по TanStack Query (2 часа)
+   - [TanStack Query Mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations) — мутации в TanStack Query (1 час)
 
-## Additional Resources 📘
+## Дополнительные материалы 📘
 
-### RTK Query Resources
+### Ресурсы по RTK Query
 
-- [RTK Query Cache Behavior](https://redux-toolkit.js.org/rtk-query/usage/cache-behavior)
-- [RTK Query Polling](https://redux-toolkit.js.org/rtk-query/usage/polling)
-- [RTK Query Error Handling](https://redux-toolkit.js.org/rtk-query/usage/error-handling)
+- [RTK Query Cache Behavior](https://redux-toolkit.js.org/rtk-query/usage/cache-behavior) — поведение кеша в RTK Query
+- [RTK Query Polling](https://redux-toolkit.js.org/rtk-query/usage/polling) — периодические запросы (polling) в RTK Query
+- [RTK Query Error Handling](https://redux-toolkit.js.org/rtk-query/usage/error-handling) — обработка ошибок в RTK Query
 
-### TanStack Query Resources
+### Ресурсы по TanStack Query
 
-- [TanStack Query Caching](https://tanstack.com/query/latest/docs/framework/react/guides/caching)
-- [TanStack Query Suspense](https://tanstack.com/query/latest/docs/framework/react/guides/suspense)
-- [TanStack Query Testing](https://tanstack.com/query/latest/docs/framework/react/guides/testing)
+- [TanStack Query Caching](https://tanstack.com/query/latest/docs/framework/react/guides/caching) — кеширование в TanStack Query
+- [TanStack Query Suspense](https://tanstack.com/query/latest/docs/framework/react/guides/suspense) — Suspense в TanStack Query
+- [TanStack Query Testing](https://tanstack.com/query/latest/docs/framework/react/guides/testing) — тестирование TanStack Query
 
-### General Resources
+### Общие материалы
 
-- [Data Fetching in React](https://react.dev/learn/synchronizing-with-effects#fetching-data)
+- [Data Fetching in React](https://react.dev/learn/synchronizing-with-effects#fetching-data) — загрузка данных в React
 
-## Questions to weigh (you decide)
+## Вопросы, которые стоит взвесить (решаешь ты)
 
-> This copy replaces the course module's pros/cons and "use X if…" lists with **questions**: the choice
-> and its justification are yours to make and write down in `CHANGELOG.md`.
+> В этой копии списки «плюсы и минусы» и «используй X, если…» из модуля курса заменены на **вопросы**: выбор и его
+> обоснование — за тобой, запиши их в `CHANGELOG.md`.
 
-- **Coupling with your store:** the course pairs Redux Toolkit → RTK Query and Zustand → TanStack Query. Which
-  store are you using, and what does that pairing imply for setup?
-- **Cache identity:** how does each library decide two requests are "the same data" (query keys vs endpoints +
-  arguments + tags)?
-- **Freshness:** which option controls how long cached data is reused (`staleTime`/`gcTime` vs
-  `keepUnusedDataFor`/`refetchOnMountOrArgChange`), and which one maps to your configurable cache TTL?
-- **Invalidation:** what does "refresh" mean in each (`invalidateQueries`/`refetch` vs tag invalidation/`refetch`),
-  and what exactly gets refetched?
-- **Loading vs fetching:** how does each library tell a first load apart from a background refetch, and what
-  should your UI show in each case?
-- **Testing:** how do you give each test a fresh client/store and mock the network (MSW or Vitest mocks)?
+- **Связка с твоим стором:** курс соединяет Redux Toolkit → RTK Query и Zustand → TanStack Query. Какой стор ты
+  используешь и что эта связка означает для настройки?
+- **Идентичность кеша:** как каждая библиотека решает, что два запроса — это «одни и те же данные» (ключи запросов
+  (query keys) против эндпоинтов + аргументов + тегов)?
+- **Свежесть данных:** какой вариант управляет тем, как долго переиспользуются кешированные данные
+  (`staleTime`/`gcTime` против `keepUnusedDataFor`/`refetchOnMountOrArgChange`) и какой из них соответствует
+  настраиваемому TTL кеша?
+- **Инвалидация:** что означает «обновить» в каждом варианте (`invalidateQueries`/`refetch` против инвалидации
+  тегов/`refetch`) и что именно загружается повторно?
+- **Загрузка против фонового обновления:** как каждая библиотека отличает первую загрузку от фонового повторного запроса
+  и что должен показывать интерфейс в каждом случае?
+- **Тестирование:** как дать каждому тесту свежий клиент/стор и замокать сеть (MSW или моки Vitest)?
