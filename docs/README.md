@@ -1,25 +1,28 @@
-# docs/ — what to read, and when
+# docs/ — что читать и когда
 
-Reference material for this task. When a decision comes up, read the relevant entry here (or the official
-docs it links), then make your choice and record a one-line justification in `CHANGELOG.md`.
+Материалы для чтения к этому заданию. Когда возникает решение, прочитай соответствующий пункт здесь (или
+официальную документацию, на которую он ссылается), затем сделай выбор и запиши обоснование одной строкой
+в `CHANGELOG.md`.
 
-- **[`TASK.md`](./TASK.md)** — the assignment: what to build, the feature/points breakdown, and penalties.
-  Read this first.
-- **[`advanced-hooks.md`](./advanced-hooks.md)** — curated links to the official advanced hooks & composition patterns documentation.
-- **[`portals.md`](./portals.md)** — curated links to the official portals & modals documentation.
+- **[`TASK.md`](./TASK.md)** — задание: что строить, разбивка по фичам и баллам, штрафы. Прочитай это
+  первым.
+- **[`advanced-hooks.md`](./advanced-hooks.md)** — подборка ссылок на официальную документацию по
+  продвинутым хукам и паттернам композиции.
+- **[`portals.md`](./portals.md)** — подборка ссылок на официальную документацию по порталам и модальным
+  окнам.
 
-## Decision → reading map
+## Карта решений и материалов для чтения
 
-| When you're deciding…                                            | Read                                                                                                                                                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Component API** (compound vs props-driven)                     | `advanced-hooks.md` → _Composition patterns_                                                                                                                                             |
-| **Controlled vs uncontrolled** (per component)                   | `advanced-hooks.md` → _Composition patterns_                                                                                                                                             |
-| **Imperative handle** (`useImperativeHandle`) — justified or not | `advanced-hooks.md` → _Refs and the DOM_                                                                                                                                                 |
-| **`useDeferredValue` vs `useTransition`**                        | `advanced-hooks.md` → _Concurrent features_                                                                                                                                              |
-| **Modal / popover** (portal, positioning, focus)                 | `portals.md` · `advanced-hooks.md` → _Layout and identity_, _Accessible widgets_                                                                                                         |
-| **Custom-hook boundaries**                                       | `advanced-hooks.md` · [Reusing logic with custom hooks](https://react.dev/learn/reusing-logic-with-custom-hooks)                                                                         |
-| **Unit testing strategy** (keyboard, focus, hooks)               | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) · [user-event](https://testing-library.com/docs/user-event/intro) |
-| **E2E scope & structure** (real keyboard/focus journeys)         | [Playwright](https://playwright.dev/docs/intro) · [Keyboard](https://playwright.dev/docs/input#keys-and-shortcuts)                                                                       |
+| Когда ты принимаешь решение…                                          | Что читать                                                                                                                                                                               |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **API компонента** (составной или на пропсах)                         | `advanced-hooks.md` → _Паттерны композиции_                                                                                                                                              |
+| **Контролируемый или неконтролируемый** (для каждого компонента)      | `advanced-hooks.md` → _Паттерны композиции_                                                                                                                                              |
+| **Императивный handle** (`useImperativeHandle`) — оправдан или нет    | `advanced-hooks.md` → _Рефы и DOM_                                                                                                                                                       |
+| **`useDeferredValue` vs `useTransition`**                             | `advanced-hooks.md` → _Конкурентные возможности_                                                                                                                                         |
+| **Модальное окно / поповер** (портал, позиционирование, фокус)        | `portals.md` · `advanced-hooks.md` → _Макет и идентичность_, _Доступные виджеты_                                                                                                         |
+| **Границы кастомных хуков**                                           | `advanced-hooks.md` · [Reusing logic with custom hooks](https://react.dev/learn/reusing-logic-with-custom-hooks)                                                                         |
+| **Стратегия юнит-тестов** (клавиатура, фокус, хуки)                   | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) · [user-event](https://testing-library.com/docs/user-event/intro) |
+| **Объём и структура E2E** (реальные сценарии с клавиатурой и фокусом) | [Playwright](https://playwright.dev/docs/intro) · [Keyboard](https://playwright.dev/docs/input#keys-and-shortcuts)                                                                       |
 
-> The feature requirements themselves live in `TASK.md`. This folder is for the **background reading** that
-> helps you make the task's decisions yourself.
+> Сами требования к фичам лежат в `TASK.md`. Эта папка — для **материалов для чтения**, которые помогают
+> тебе принимать решения по заданию самостоятельно.

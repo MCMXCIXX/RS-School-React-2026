@@ -1,122 +1,132 @@
-# Task 5 — Advanced Hooks & Patterns (AI era)
+# Задание 5 — продвинутые хуки и паттерны (эпоха ИИ)
 
-> Part of the revised React program. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы React. Обоснование программы см. в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`advanced-hooks`** branch, and create your working branch from there.
+> **Стартовый проект:** используй свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) — требования к репозиторию), переключись на его ветку **`advanced-hooks`** и создай рабочую ветку уже из неё.
 
-## 🧠 What you'll build
+## 🧠 Что ты построишь
 
-A small **reusable component kit** plus a **showcase page** that composes it. The focus is **advanced
-hooks** and **composition patterns** — designing clean, accessible, reusable component APIs.
+Небольшой **набор переиспользуемых компонентов** плюс **страница-витрина**, которая их собирает вместе. В
+центре внимания — **продвинутые хуки** и **паттерны композиции**: проектирование чистых, доступных и
+переиспользуемых API компонентов.
 
-> **Scope note:** memoization (`useMemo`, `useCallback`, `React.memo`) is intentionally **out of scope**
-> here — it belongs to the dedicated **Performance** task. Do not center this task on memoization.
+> **Ограничение объёма:** мемоизация (`useMemo`, `useCallback`, `React.memo`) здесь намеренно **вне
+> рамок** — она относится к отдельному заданию **Performance**. Не строй это задание вокруг мемоизации.
 
-> **Reused downstream:** the **accessible modal (Portal)**, **controlled vs uncontrolled**, and
-> **combobox / autocomplete** patterns you build here are the canonical versions — in
-> [Task 6 — Forms](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-6-forms.md) you can **reuse them or rebuild them the same way** (that task focuses on form
-> handling, not re-deriving these). Build them as clean, portable components you can carry across.
+> **Переиспользование в следующих заданиях:** **доступное модальное окно (Portal)**, **контролируемые и
+> неконтролируемые** компоненты и паттерн **комбобокс / автодополнение**, которые ты здесь построишь, —
+> канонические версии: в [Task 6 — Forms](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-6-forms.md) (в задании 6 «Формы») ты можешь **переиспользовать их или собрать заново так же** (там задание про обработку форм, а не про то, чтобы заново выводить эти паттерны). Делай их чистыми переносимыми компонентами, которые можно взять с собой.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Навыки / цели обучения
 
-- Advanced hooks: **`useRef`**, **`useLayoutEffect`**, **`useId`**, **`useImperativeHandle`**,
+- Продвинутые хуки: **`useRef`**, **`useLayoutEffect`**, **`useId`**, **`useImperativeHandle`**,
   **`useTransition` / `useDeferredValue`**.
-- Composition patterns: **compound components**, **custom hooks**, the **provider pattern**,
-  **controlled vs uncontrolled** components.
-- Bonus / legacy comprehension: **`useSyncExternalStore`** (e.g., a tiny toast store) and **render
-  props** (understand them; they're largely superseded by hooks).
+- Паттерны композиции: **составные компоненты (compound components)**, **кастомные хуки**, **паттерн
+  провайдера**, **контролируемые и неконтролируемые** компоненты.
+- Бонус / понимание легаси: **`useSyncExternalStore`** (например, крошечное хранилище тостов) и **рендер-пропсы**
+  (render props) — понимать их; сегодня их во многом вытеснили хуки.
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
-- [Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/advanced-hooks/README.md) — advanced hooks, custom hooks, compound components, render props
-- [Portals](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/portals/README.md) — for the modal/popover
-- [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
+- [Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/advanced-hooks/README.md) — продвинутые хуки, кастомные хуки, составные компоненты, рендер-пропсы
+- [Portals](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/portals/README.md) — для модального окна/поповера
+- [Playwright](https://playwright.dev/docs/intro) — сквозное тестирование.
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **наставляет, а решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги каждой сессии + обоснованные
+решения). Полный протокол см. в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). В этом стартовом проекте уже есть
+каркас коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалы для чтения по
+каждому решению в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этом задании:**
 
-- **Component API design:** compound-component API vs a props-driven API.
-- **Controlled vs uncontrolled** for each component.
-- **Where an imperative handle** (`useImperativeHandle` + ref) is genuinely justified vs an anti-pattern.
-- **E2E scope & structure:** which flows to cover with Playwright — real keyboard/focus behavior the modal
-  and combobox depend on (open/close, focus trap, ESC, arrow-key navigation) that unit tests approximate.
+- **Проектирование API компонента:** API на составных компонентах или API на пропсах.
+- **Контролируемые или неконтролируемые** компоненты — для каждого компонента.
+- **Где императивный handle** (`useImperativeHandle` + ref) действительно оправдан, а где это антипаттерн.
+- **Объём и структура E2E:** какие сценарии покрыть в Playwright — реальное поведение клавиатуры и фокуса,
+  от которого зависят модальное окно и комбобокс (открытие/закрытие, ловушка фокуса, ESC, навигация
+  стрелками), а юнит-тесты лишь приблизительно его воспроизводят.
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (максимум **100 баллов**)
 
-### Feature 1: Project setup (**5 points**)
+### Фича 1: Настройка проекта (**5 баллов**)
 
-- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript throughout; no `any`/`ts-ignore`.
+- Vite `react-ts` + Oxlint + Oxfmt + Husky. TypeScript во всём проекте; без `any` и `ts-ignore`.
 
-### Feature 2: Compound-component API (**15 points**)
+### Фича 2: API составных компонентов (**15 баллов**)
 
-- A component with a **compound API** (e.g., `<Tabs><Tab/></Tabs>` or an Accordion) sharing state via context.
+- Компонент с **составным API** (например, `<Tabs><Tab/></Tabs>` или аккордеон), разделяющий состояние
+  через контекст.
 
-### Feature 3: Accessible Modal/Popover (**15 points**)
+### Фича 3: Доступное модальное окно/поповер (**15 баллов**)
 
-- Rendered through a **Portal**; positioned/measured with **`useLayoutEffect`**; **focus management**
-  with **`useRef`** (focus trap, return focus, ESC to close, click-outside to close).
+- Рендерится через **портал (Portal)**; позиционируется и измеряется с **`useLayoutEffect`**;
+  **управление фокусом** через **`useRef`** (ловушка фокуса — focus trap, возврат фокуса, закрытие по ESC,
+  закрытие по клику снаружи).
 
-### Feature 4: Combobox / Autocomplete (**15 points**)
+### Фича 4: Комбобокс / автодополнение (**15 баллов**)
 
-- Uses **`useId`** for label/description wiring and **`useImperativeHandle`** to expose imperative
-  actions (e.g., focus/reset); full **keyboard navigation**.
+- Использует **`useId`** для связывания подписи и описания и **`useImperativeHandle`**, чтобы предоставить
+  императивные действия (например, фокус/сброс); полная **навигация с клавиатуры**.
 
-### Feature 5: Responsive filtered list (**10 points**)
+### Фича 5: Адаптивный список с фильтрацией (**10 баллов**)
 
-- A filterable list that stays responsive under load using **`useDeferredValue`** and/or **`useTransition`**.
+- Список с фильтрацией, который остаётся отзывчивым под нагрузкой с помощью **`useDeferredValue`** и/или
+  **`useTransition`**.
 
-### Feature 6: Custom-hooks library (**10 points**)
+### Фича 6: Библиотека кастомных хуков (**10 баллов**)
 
-- A few reusable **custom hooks** (e.g., `useOnClickOutside`, `useMediaQuery`).
+- Несколько переиспользуемых **кастомных хуков** (например, `useOnClickOutside`, `useMediaQuery`).
 
-### Feature 7: Showcase page (**5 points**)
+### Фича 7: Страница-витрина (**5 баллов**)
 
-- A page that composes the kit to demonstrate each component and hook.
+- Страница, которая собирает набор компонентов, чтобы показать каждый компонент и хук.
 
-### Feature 8: Unit tests (**10 points**)
+### Фича 8: Юнит-тесты (**10 баллов**)
 
-- Vitest + RTL tests for the components and hooks (including keyboard/focus behavior). Coverage ≥ thresholds.
+- Тесты на Vitest + RTL для компонентов и хуков (включая поведение клавиатуры и фокуса). Покрытие ≥
+  порогов.
 
-### Feature 9: End-to-end tests (Playwright) (**15 points**)
+### Фича 9: E2E-тесты (Playwright) (**15 баллов**)
 
-- Playwright E2E specs in `e2e/` exercise real browser behavior of the kit (open/close modal with focus
-  trap + ESC, keyboard-navigate the combobox, switch tabs/accordion). Run against the built app
-  (`pnpm build && pnpm preview`) and pass headlessly.
+- E2E-спеки Playwright в `e2e/` проверяют реальное поведение набора в браузере (открытие/закрытие
+  модального окна с ловушкой фокуса + ESC, навигация по комбобоксу с клавиатуры, переключение
+  вкладок/аккордеона). Запускаются на собранном приложении (`pnpm build && pnpm preview`) и проходят
+  в headless-режиме.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `advanced-hooks_{your-github-account}` created from the `advanced-hooks` branch of your `rs-react-setup` repository; open your Pull Request into `advanced-hooks` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
-3. Accessibility matters: keyboard operability and correct ARIA wiring are part of the score.
-4. Keep a `CHANGELOG.md`.
-5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
+1. Работай в ветке `advanced-hooks_{your-github-account}`, созданной из ветки `advanced-hooks` твоего
+   репозитория `rs-react-setup`; открывай пул-реквест в `advanced-hooks` — никогда в `main`. Полный
+   порядок действий см. в [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) (требования к репозиторию).
+2. Стек: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
+3. Доступность важна: работоспособность с клавиатуры и корректная ARIA-разметка входят в оценку.
+4. Веди `CHANGELOG.md`.
+5. Разверни приложение (например, на GitHub Pages, Netlify, Vercel) и добавь ссылку на живое приложение
+   в описание PR.
 
-## Penalties
+## Штрафы
 
-- TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Centering the task on `useMemo`/`useCallback`/`React.memo` instead of the listed hooks: **-20**.
-- Direct DOM manipulation outside justified refs/portals: **-50 each**. · Component libraries (MUI/AntD, including headless libraries such as Radix/Headless UI): **-100**.
-- Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
-- No E2E (Playwright) tests: **-30**.
-- Missing `CHANGELOG.md`: **-90**.
-- App not deployed: **-20**.
+- TypeScript не используется: **-95** · каждый `any`: **-20** · каждый `ts-ignore`: **-20**.
+- Построение задания вокруг `useMemo`/`useCallback`/`React.memo` вместо перечисленных хуков: **-20**.
+- Прямое манипулирование DOM вне оправданных рефов/порталов: **-50 за каждое**. · Библиотеки компонентов
+  (MUI/AntD, включая headless-библиотеки вроде Radix/Headless UI): **-100**.
+- Покрытие ниже порогов: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; всё <50%: **-50**.
+- Нет E2E-тестов (Playwright): **-30**.
+- Отсутствует `CHANGELOG.md`: **-90**.
+- Приложение не развёрнуто: **-20**.
 
 ## FAQ
 
-### Why no memoization?
+### Почему без мемоизации?
 
-It's covered thoroughly in the Performance task; this task is about hook mechanics and API design.
+Она подробно разбирается в задании Performance; это задание про механику хуков и проектирование API.
 
-### Is `useSyncExternalStore` required?
+### Обязателен ли `useSyncExternalStore`?
 
-No — it's a bonus (e.g., a toast store). Render props are for comprehension only.
+Нет — это бонус (например, хранилище тостов). Рендер-пропсы нужны только для понимания.
 
-### How do I test focus/keyboard?
+### Как тестировать фокус и клавиатуру?
 
-Use `userEvent` (tab, arrow keys, escape) and assert focus/roles with RTL.
+Используй `userEvent` (Tab, стрелки, Escape) и проверяй фокус и роли через RTL.

@@ -1,1 +1,1 @@
-# Decision log — Component Kit (Task 5)
+# Журнал решений — Component Kit (Задание 5)
