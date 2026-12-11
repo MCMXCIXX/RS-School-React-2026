@@ -1,1 +1,1 @@
-# Decision log — CO₂ dashboard performance (Task 7)
+# Журнал решений — CO₂ dashboard performance (Задание 7)

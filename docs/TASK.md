@@ -1,100 +1,108 @@
-# Task 7 — Performance (AI era)
+# Задание 7 — производительность (Performance, эпоха ИИ)
 
-> Part of the revised React program. See the rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Часть обновлённой программы React. Обоснование см. в [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
-> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`performance`** branch, and create your working branch from there.
+> **Стартовый проект:** используй свой репозиторий, созданный из шаблона [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) (см. [Требования к репозиторию](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), переключись на его ветку **`performance`** и создай из неё свою рабочую ветку.
 
-> This task is **profiling-focused** and starts from a **provided unoptimized app** (not a fresh scaffold).
+> Эта задача посвящена **профилированию** и начинается с **готового неоптимизированного приложения** (а не с чистого каркаса).
 
-> It is the one core task **without Playwright** — the focus is measurement and memoization.
+> Это единственная основная задача **без Playwright** — упор на измерения и мемоизацию.
 
-## 🧠 What you'll build
+## 🧠 Что ты будешь делать
 
-You **optimize an intentionally unoptimized** React app that displays CO₂-emissions data. All features are
-already implemented; your job is to **profile** it with the React DevTools Profiler, find the bottlenecks,
-apply React optimization techniques, and **measure the improvement** — documenting before/after in a
-`PERFORMANCE.md` report.
+Ты **оптимизируешь намеренно неоптимизированное** React-приложение, которое показывает данные о выбросах
+CO₂. Все фичи уже реализованы; твоя задача — **профилировать** его с помощью React DevTools Profiler,
+найти узкие места, применить техники оптимизации React и **измерить улучшение**, зафиксировав «до/после» в
+отчёте `PERFORMANCE.md`.
 
-This branch is the starter: the unoptimized app is already in `src/`. `pnpm install` also downloads the
-CO₂ dataset (~90 MB) into `public/data/` (re-run with `pnpm data` if it failed); then `pnpm dev`.
+Эта ветка — стартовый проект: неоптимизированное приложение уже лежит в `src/`. `pnpm install` также
+скачивает датасет CO₂ (~90 МБ) в `public/data/` (если не удалось — повтори через `pnpm data`); затем
+`pnpm dev`.
 
-## 🎯 Skills / Learning objectives
+## 🎯 Навыки / цели обучения
 
-- Use the **React DevTools Profiler** to find re-render and commit-duration bottlenecks.
-- Apply **memoization** correctly: `useMemo`, `useCallback`, `React.memo` — and know when _not_ to.
-- Optimize list rendering: proper **keys** and **virtualization**.
-- Measure and **document** improvement (before/after, % change).
+- Использовать **React DevTools Profiler**, чтобы находить узкие места в ре-рендерах и длительности
+  коммитов.
+- Правильно применять **мемоизацию**: `useMemo`, `useCallback`, `React.memo` — и знать, когда её _не_
+  нужно применять.
+- Оптимизировать рендеринг списков: правильные **ключи** и **виртуализация**.
+- Измерять и **документировать** улучшение («до/после», % изменения).
 
-## 📖 Required theory
+## 📖 Обязательная теория
 
-- [Profiling Workflow Guide](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-7-profiling-workflow-guide.md)
+- [Руководство по профилированию (Profiling Workflow Guide)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-7-profiling-workflow-guide.md)
 - [React DevTools Profiler](https://react.dev/learn/react-developer-tools)
 
-## 🤖 Working with AI (required)
+## 🤖 Работа с ИИ (обязательно)
 
-The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
-coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
-in `docs/` — the assistant follows those rules and keeps the decision log with you.
+ИИ **наставляет, а решаешь ты**. Веди обязательный **`CHANGELOG.md`** (шаги по сессиям + обоснованные
+решения). Полный протокол см. в [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). Этот стартовый проект поставляется с
+каркасом коучинга (`AGENTS.md` + зеркала для каждого ассистента, `CHANGELOG.md`) и материалами для чтения
+по каждому решению в `docs/` — ассистент следует этим правилам и ведёт журнал решений вместе с тобой.
 
-**Decision points for this task:**
+**Точки принятия решений в этой задаче:**
 
-- **Where each optimization belongs:** which computations deserve `useMemo`, which handlers `useCallback`,
-  which components `React.memo` — justified by _profiler evidence_, not applied blindly.
-- **Virtualization approach:** a library (`react-window`/`react-virtualized`) vs a hand-rolled window; the
-  tradeoffs.
-- **Measurement methodology:** which interactions to profile and which metrics prove the improvement.
+- **Где живёт каждая оптимизация:** какие вычисления заслуживают `useMemo`, какие обработчики —
+  `useCallback`, каким компонентам нужен `React.memo`, — и всё это на основе _доказательств из
+  профайлера_, а не вслепую.
+- **Подход к виртуализации:** библиотека (`react-window`/`react-virtualized`) или самописное окно; какие
+  компромиссы.
+- **Методика измерений:** какие взаимодействия профилировать и какие метрики доказывают улучшение.
 
-> The AI must not "optimize everything." Coach the student to change one thing at a time and **re-profile**,
-> so each optimization is justified by a measured effect (recorded in `CHANGELOG.md` and `PERFORMANCE.md`).
+> ИИ не должен «оптимизировать всё». Наставнику следует просить студента менять по одной вещи за раз и
+> **перепрофилировать** после каждого изменения, чтобы каждая оптимизация была обоснована измеренным
+> эффектом (записанным в `CHANGELOG.md` и `PERFORMANCE.md`).
 
-## Functional Requirements (max **100 points**)
+## Функциональные требования (макс. **100 баллов**)
 
-### Phase 1: Initial profiling / baseline (**15 points**)
+### Фаза 1: Начальное профилирование / базовый замер (**15 баллов**)
 
-- Profile the unoptimized app for the required interactions (sort, search, change year, toggle columns) and
-  capture commit/render durations + flame charts, documented with screenshots in `PERFORMANCE.md`.
+- Профилировать неоптимизированное приложение для обязательных взаимодействий (сортировка, поиск, смена
+  года, переключение столбцов) и зафиксировать длительности коммитов/рендеров + флейм-чарты (flame charts),
+  задокументировав всё это скриншотами в `PERFORMANCE.md`.
 
-### Phase 2: Apply optimizations (**70 points**)
+### Фаза 2: Применение оптимизаций (**70 баллов**)
 
-- `useMemo` for computed values: **+12**
-- `useCallback` for handlers: **+12**
-- `React.memo` to cut unnecessary re-renders: **+12**
-- Correct **keys** for all lists/tables: **+12**
-- **Virtualization** for the large list: **+22**
+- `useMemo` для вычисляемых значений: **+12**
+- `useCallback` для обработчиков: **+12**
+- `React.memo`, чтобы убрать лишние ре-рендеры: **+12**
+- Правильные **ключи** для всех списков/таблиц: **+12**
+- **Виртуализация** для большого списка: **+22**
 
-### Phase 3: Final profiling / comparison (**15 points**)
+### Фаза 3: Финальное профилирование / сравнение (**15 баллов**)
 
-- Re-profile the same interactions, compare to baseline in `PERFORMANCE.md` with screenshots, and compute
-  the **% improvement** per metric.
+- Перепрофилировать те же взаимодействия, сравнить с базовым замером в `PERFORMANCE.md`, приложив
+  скриншоты, и вычислить **% улучшения** по каждой метрике.
 
-## Technical Requirements
+## Технические требования
 
-1. Work on a branch named `performance_{your-github-account}` created from the `performance` branch of your `rs-react-setup` repository; open your Pull Request into `performance` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
-2. Run and profile in **development mode**; keep the app functional after optimizing.
-3. **No React Compiler / automatic memoization** — the goal is learning manual optimization.
-4. Keep both a `PERFORMANCE.md` (the report) and a `CHANGELOG.md` (decisions).
+1. Работай в ветке `performance_{your-github-account}`, созданной из ветки `performance` твоего репозитория `rs-react-setup`; открывай пул-реквест в `performance` — никогда в `main`. Полный процесс см. в [Требования к репозиторию](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements).
+2. Запускай и профилируй в **режиме разработки**; после оптимизации приложение должно оставаться рабочим.
+3. **Без React Compiler / автоматической мемоизации** — цель — научиться ручной оптимизации.
+4. Веди и `PERFORMANCE.md` (отчёт), и `CHANGELOG.md` (решения).
 
-## Penalties
+## Штрафы
 
-- Absence of the performance report (`PERFORMANCE.md`): **-100**.
-- Using the React Compiler / automatic memoization: **-50**.
-- Missing `CHANGELOG.md`: **-90**.
+- Отсутствие отчёта о производительности (`PERFORMANCE.md`): **-100**.
+- Использование React Compiler / автоматической мемоизации: **-50**.
+- Нет `CHANGELOG.md`: **-90**.
 
 ## FAQ
 
-### Why no Playwright here?
+### Почему здесь нет Playwright?
 
-This task is about profiling and memoization, not end-to-end behavior.
+Эта задача про профилирование и мемоизацию, а не про сквозное (end-to-end) поведение.
 
-### Can I use a virtualization library?
+### Можно ли использовать библиотеку виртуализации?
 
-Yes — `react-window`, `react-virtualized`, or your own.
+Да — `react-window`, `react-virtualized` или собственную.
 
-### Dev or production profiling?
+### Профилировать в dev или production?
 
-Dev mode — the Profiler works out of the box and shows full component names and render reasons. Absolute timings are inflated compared to production, so compare before/after measured under the same conditions.
+В dev-режиме — Profiler работает из коробки и показывает полные имена компонентов и причины рендера.
+Абсолютные тайминги завышены по сравнению с production, поэтому сравнивай «до/после», измеренные в
+одинаковых условиях.
 
-### Should I memoize everything?
+### Стоит ли мемоизировать всё?
 
-No — only where the profiler shows a real cost; over-memoizing can hurt.
+Нет — только там, где профайлер показывает реальные затраты; избыточная мемоизация может навредить.

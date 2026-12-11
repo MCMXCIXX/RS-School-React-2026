@@ -1,35 +1,36 @@
-# docs/ — what to read, and when
+# docs/ — что читать и когда
 
-Reference material for this task. When a decision comes up, read the relevant entry here (or the official
-docs it links), then make your choice and record a one-line justification in `CHANGELOG.md`.
+Материалы для чтения по этой задаче. Когда возникает точка принятия решения, прочитай соответствующий
+пункт здесь (или официальную документацию, на которую он ссылается), затем сделай выбор и запиши
+обоснование одной строкой в `CHANGELOG.md`.
 
-- **[`TASK.md`](./TASK.md)** — the assignment: what to optimize, the phase/points breakdown, and penalties.
-  Read this first.
-- **[`profiling-workflow-guide.md`](./profiling-workflow-guide.md)** — step by step: react-scan, recording
-  the four interactions in the React DevTools Profiler, and the `PERFORMANCE.md` structure.
-- **[`performance.md`](./performance.md)** — curated reading on memoization, keys, reconciliation,
-  virtualization and the React DevTools.
+- **[`TASK.md`](./TASK.md)** — задание: что оптимизировать, разбивка по фазам/баллам и штрафы. Прочитай
+  это первым.
+- **[`profiling-workflow-guide.md`](./profiling-workflow-guide.md)** — шаг за шагом: react-scan, запись
+  четырёх взаимодействий в React DevTools Profiler и структура `PERFORMANCE.md`.
+- **[`performance.md`](./performance.md)** — подобранные материалы про мемоизацию, ключи, согласование,
+  виртуализацию и React DevTools.
 
-Install the **React Developer Tools** extension first:
+Сначала установи расширение **React Developer Tools**:
 [Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) ·
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/react-devtools/).
 
-## Decision → reading map
+## Карта «решение → что читать»
 
-| When you're deciding…                                                           | Read                                                                                                                                                                         |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Measurement methodology** (which interactions, which metrics, how to compare) | `profiling-workflow-guide.md` · [React Developer Tools](https://react.dev/learn/react-developer-tools) · [`<Profiler>`](https://react.dev/reference/react/Profiler)          |
-| **Where `useMemo` belongs** (which computed values)                             | `performance.md` → _useCallback, useMemo, React.memo_ · [`useMemo`](https://react.dev/reference/react/useMemo) — incl. _Should you add useMemo everywhere?_                  |
-| **Where `useCallback` belongs** (which handlers)                                | [`useCallback`](https://react.dev/reference/react/useCallback) — incl. _Should you add useCallback everywhere?_                                                              |
-| **Which components get `React.memo`** (and keeping their props stable)          | [`memo`](https://react.dev/reference/react/memo) — incl. _Minimizing props changes_                                                                                          |
-| **Virtualization approach** (library vs hand-rolled window)                     | `performance.md` → _Virtualization techniques_ · [react-window](https://github.com/bvaughn/react-window) · [react-virtualized](https://github.com/bvaughn/react-virtualized) |
+| Когда ты решаешь…                                                                | Читать                                                                                                                                                                   |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Методика измерений** (какие взаимодействия, какие метрики, как сравнивать)     | `profiling-workflow-guide.md` · [React Developer Tools](https://react.dev/learn/react-developer-tools) · [`<Profiler>`](https://react.dev/reference/react/Profiler)      |
+| **Где нужен `useMemo`** (какие вычисляемые значения)                             | `performance.md` → _useCallback, useMemo, React.memo_ · [`useMemo`](https://react.dev/reference/react/useMemo) — включая _Should you add useMemo everywhere?_            |
+| **Где нужен `useCallback`** (какие обработчики)                                  | [`useCallback`](https://react.dev/reference/react/useCallback) — включая _Should you add useCallback everywhere?_                                                        |
+| **Каким компонентам нужен `React.memo`** (и как сохранять их пропсы стабильными) | [`memo`](https://react.dev/reference/react/memo) — включая _Minimizing props changes_                                                                                    |
+| **Подход к виртуализации** (библиотека или самописное окно)                      | `performance.md` → _Техники виртуализации_ · [react-window](https://github.com/bvaughn/react-window) · [react-virtualized](https://github.com/bvaughn/react-virtualized) |
 
-Also read while you work (these aren't decisions — they feed the ones above):
+Также прочитай по ходу работы (это не решения — они питают решения выше):
 
-- **Finding the cause** of a slow render (who re-rendered, and why): `profiling-workflow-guide.md` → _Using
-  react-scan_ · `performance.md` → _Reconciliation_ · [Render and commit](https://react.dev/learn/render-and-commit)
-- **Keys** for lists and tables (a graded requirement): `performance.md` → _React keys_ ·
+- **Поиск причины** медленного рендера (кто перерендерился и почему): `profiling-workflow-guide.md` →
+  _Использование react-scan_ · `performance.md` → _Согласование (reconciliation)_ · [Render and commit](https://react.dev/learn/render-and-commit)
+- **Ключи** для списков и таблиц (оцениваемое требование): `performance.md` → _React keys (ключи)_ ·
   [Keeping list items in order with `key`](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key)
 
-> The requirements themselves live in `TASK.md`. This folder is for the **background reading** that helps
-> you make the task's decisions yourself.
+> Сами требования живут в `TASK.md`. Эта папка — для **фонового чтения**, которое помогает тебе
+> самостоятельно принимать решения по задаче.

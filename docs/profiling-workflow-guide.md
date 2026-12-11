@@ -1,17 +1,21 @@
-# Performance Profiling Workflow Guide
+# Руководство по профилированию производительности
 
-## Overview
+## Обзор
 
-This guide provides step-by-step instructions for profiling the unoptimized CO2 emissions application and measuring improvements.
+Это руководство пошагово объясняет, как профилировать неоптимизированное приложение с выбросами CO₂ и
+измерять улучшения.
 
-## Using react-scan
+## Использование react-scan
 
-The application includes the **react-scan** package, which highlights component updates in real-time. This tool helps visualize which components are re-rendering and can be invaluable for identifying unnecessary renders. It also shows which props, state, or context changes caused a component to re-render, helping you pinpoint the exact cause.
+В приложение включён пакет **react-scan**, который подсвечивает обновления компонентов в реальном времени.
+Этот инструмент помогает визуализировать, какие компоненты перерендериваются, и может быть бесценен для
+поиска лишних рендеров. Он также показывает, какие изменения пропсов, состояния или контекста вызвали
+ре-рендер компонента, помогая точно определить причину.
 
-**To enable react-scan:**
+**Чтобы включить react-scan:**
 
-1. Open [`src/main.tsx`](../src/main.tsx)
-2. Change `enabled: false` to `enabled: true` in the `scan()` configuration:
+1. Открой [`src/main.tsx`](../src/main.tsx)
+2. Измени `enabled: false` на `enabled: true` в конфигурации `scan()`:
 
 ```tsx
 scan({
@@ -19,14 +23,15 @@ scan({
 });
 ```
 
-3. Refresh your application - you'll see colored overlays on components as they render
-4. Use this visual feedback to identify components that re-render unnecessarily
+3. Обнови приложение — увидишь цветные оверлеи на компонентах, когда они рендерятся
+4. Используй эту визуальную обратную связь, чтобы находить компоненты, которые перерендериваются без
+   необходимости
 
 ---
 
-## Create Performance Documentation
+## Создание документации по производительности
 
-Before starting the profiling process, create a `PERFORMANCE.md` file in your project root with the following structure:
+Прежде чем начинать профилирование, создай в корне проекта файл `PERFORMANCE.md` со следующей структурой:
 
 ```markdown
 # Performance Optimization Report
@@ -58,73 +63,73 @@ Before starting the profiling process, create a `PERFORMANCE.md` file in your pr
 - **Screenshot**: ![screenshot](image.png)
 ```
 
-## Phase 1: Initial Profiling (Baseline)
+## Фаза 1: Начальное профилирование (базовый замер)
 
-**Note:** Before starting, be ready to save your screenshots to the `screenshots/baseline/` directory.
+**Примечание:** перед началом приготовься сохранять скриншоты в директорию `screenshots/baseline/`.
 
-### Step 1: Record Baseline Performance
+### Шаг 1: Зафиксируй базовую производительность
 
-#### Recording a Profiling Session
+#### Запись сессии профилирования
 
-1. **Open React DevTools Profiler**
-   - Press F12 to open DevTools
-   - Click the "Profiler" tab
-   - Click the "Start profiling" button (circle icon)
+1. **Открой React DevTools Profiler**
+   - Нажми F12, чтобы открыть DevTools
+   - Перейди на вкладку «Profiler»
+   - Нажми кнопку «Start profiling» (иконка круга)
 
-2. **Perform the Following Interactions** (one at a time, separate recordings):
+2. **Выполни следующие взаимодействия** (по одному, отдельными записями):
 
-   **Interaction A: Sort countries**
-   - Click the sort button to sort by population
-   - Wait for the render to complete
-   - Click "Stop profiling"
+   **Взаимодействие A: сортировка стран**
+   - Нажми кнопку сортировки, чтобы отсортировать по населению
+   - Дождись завершения рендера
+   - Нажми «Stop profiling»
 
-   **Interaction B: Search countries**
-   - Type "United" in the search bar
-   - Wait for results to update
-   - Click "Stop profiling"
+   **Взаимодействие B: поиск стран**
+   - Введи «United» в поисковую строку
+   - Дождись обновления результатов
+   - Нажми «Stop profiling»
 
-   **Interaction C: Change Year**
-   - Select a different year from the year selector
-   - Wait for data to update
-   - Click "Stop profiling"
+   **Взаимодействие C: смена года**
+   - Выбери другой год в селекторе года
+   - Дождись обновления данных
+   - Нажми «Stop profiling»
 
-   **Interaction D: Toggle column**
-   - Open the column modal
-   - Toggle a column on/off
-   - Close the modal
-   - Click "Stop profiling"
+   **Взаимодействие D: переключение столбца**
+   - Открой модальное окно столбцов
+   - Включи или выключи столбец
+   - Закрой модальное окно
+   - Нажми «Stop profiling»
 
-3. **Analyze Each Recording**
+3. **Проанализируй каждую запись**
 
-   For each interaction, capture:
-   - Commit duration
-   - Render duration
-   - Flame chart
+   Для каждого взаимодействия зафиксируй:
+   - Длительность коммита (commit duration)
+   - Длительность рендера (render duration)
+   - Флейм-чарт (flame chart)
 
-### Step 2: Document Baseline Results
+### Шаг 2: Задокументируй результаты базового замера
 
-Update your `PERFORMANCE.md` file with the baseline measurements you recorded.
+Обнови файл `PERFORMANCE.md`, внеся записанные базовые измерения.
 
 ---
 
-## Phase 2: Apply Optimizations
+## Фаза 2: Применение оптимизаций
 
-## Phase 3: Final Profiling (Comparison)
+## Фаза 3: Финальное профилирование (сравнение)
 
-### Step 1: Record Optimized Performance
+### Шаг 1: Зафиксируй производительность после оптимизаций
 
-Repeat the same interactions from Phase 1:
+Повтори те же взаимодействия, что в фазе 1:
 
-1. **Start Profiling**
-2. **Perform Interaction A**: Sort countries
-3. **Stop Profiling**
-4. **Save Screenshots** to `screenshots/optimized/`
+1. **Начни профилирование**
+2. **Выполни взаимодействие A**: сортировка стран
+3. **Останови профилирование**
+4. **Сохрани скриншоты** в `screenshots/optimized/`
 
-Repeat for Interactions B, C, and D.
+Повтори для взаимодействий B, C и D.
 
-### Step 2: Document Optimized Results
+### Шаг 2: Задокументируй результаты после оптимизаций
 
-Update your `PERFORMANCE.md` file with the optimized measurements and comparison data.
+Обнови файл `PERFORMANCE.md`, внеся измерения после оптимизации и данные для сравнения.
 
 ```markdown
 ## Optimized Measurements

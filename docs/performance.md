@@ -1,84 +1,94 @@
-# [React](https://github.com/rolling-scopes-school/tasks/tree/master/react) Performance 🌟
+# [React](https://github.com/rolling-scopes-school/tasks/tree/master/react) — производительность 🌟
 
-> ℹ️ Copied from the course theory module for offline reference inside this starter. The links below go to
-> the **official documentation** and curated articles — read them when a decision in `TASK.md` depends on
-> understanding memoization, keys, reconciliation or virtualization.
+> ℹ️ Скопировано из теоретического модуля курса для офлайн-справки внутри этого стартового проекта. Ссылки
+> ниже ведут на **официальную документацию** и подобранные статьи — читай их, когда решение в `TASK.md`
+> зависит от понимания мемоизации, ключей, согласования или виртуализации.
 
-## Module Overview 📚
+## Обзор модуля 📚
 
-The "React Performance" module delves into techniques and best practices to optimize the performance of React applications. Students will gain insights into various strategies to enhance the speed and efficiency of their React projects. The module covers topics such as code splitting, lazy loading, memoization, and the use of performance monitoring tools to identify and address bottlenecks.
+Модуль «React Performance» знакомит с техниками и лучшими практиками оптимизации производительности
+React-приложений. Студенты узнают о различных стратегиях повышения скорости и эффективности своих
+React-проектов. Модуль охватывает такие темы, как разделение кода, ленивая загрузка, мемоизация и
+использование инструментов мониторинга производительности для поиска и устранения узких мест.
 
-## Learning Objectives 🎯
+## Цели обучения 🎯
 
-Students will:
+В результате изучения модуля студенты смогут:
 
-- Understand the importance of performance optimization in React applications.
-- Learn how to use React's **memoization** techniques to prevent unnecessary re-renders.
-- Know how to effectively use **React keys** to optimize list rendering.
-- Understand the use of **React's useCallback** hook to memoize callback functions.
-- Understand how to use **React.memo** to optimize functional components.
-- Learn how to use **React's Profiler** to identify performance bottlenecks.
-- Learn about **code splitting** and **lazy loading** to improve application load times.
-- Understand the impact of **reconciliation** and how to optimize it.
-- Learn about **virtualization** techniques to efficiently render large lists.
-- Know how to use React Dev Tools track and improve application performance.
+- Понимать важность оптимизации производительности в React-приложениях.
+- Использовать **мемоизацию** в React, чтобы предотвращать лишние ре-рендеры.
+- Эффективно применять **React keys** для оптимизации рендеринга списков.
+- Использовать хук **useCallback** из React для мемоизации функций-обработчиков.
+- Применять **React.memo** для оптимизации функциональных компонентов.
+- Использовать **React Profiler** для поиска узких мест производительности.
+- Разбираться в **разделении кода** и **ленивой загрузке** для ускорения загрузки приложения.
+- Понимать влияние **согласования (reconciliation)** и способы его оптимизации.
+- Знать техники **виртуализации** для эффективного рендеринга больших списков.
+- Использовать React Dev Tools, чтобы отслеживать и улучшать производительность приложения.
 
-## Approximate Module Completion Time ⏱️
+## Примерное время прохождения модуля ⏱️
 
-- **7 hours**
+- **7 часов**
 
-## React Compiler (beta)
+## React Compiler (бета)
 
-### What is the React Compiler?
+### Что такое React Compiler?
 
-The React Compiler is an upcoming feature in React that aims to optimize the performance of React applications by transforming the code at build time. It analyzes the React components and applies various optimizations to improve the runtime performance and reduce the bundle size.
+React Compiler — грядущая возможность React, которая оптимизирует производительность React-приложений,
+преобразуя код во время сборки. Он анализирует компоненты React и применяет различные оптимизации, чтобы
+улучшить производительность во время выполнения и уменьшить размер бандла.
 
-### How is it Connected to React Performance?
+### Как он связан с производительностью React?
 
-The React Compiler enhances performance by:
+React Compiler повышает производительность за счёт:
 
-- **Code Transformation:** It transforms the React code to make it more efficient, reducing the amount of work the browser needs to do at runtime.
-- **Static Analysis:** By analyzing the code statically, it can identify and eliminate unnecessary re-renders and optimize the rendering process.
-- **Optimized Output:** The compiler generates optimized JavaScript code that runs faster and consumes less memory.
+- **Преобразования кода:** он преобразует код React, делая его эффективнее и уменьшая объём работы,
+  который браузер выполняет во время выполнения.
+- **Статического анализа:** анализируя код статически, он может находить и устранять лишние ре-рендеры и
+  оптимизировать процесс рендеринга.
+- **Оптимизированного вывода:** компилятор генерирует оптимизированный JavaScript, который работает
+  быстрее и потребляет меньше памяти.
 
-### Necessity of Understanding React Performance
+### Зачем понимать производительность React
 
-Understanding how React achieves performance is crucial because:
+Понимать, как React достигает производительности, критически важно, потому что:
 
-- **Efficient Development:** Knowledge of performance optimization techniques allows developers to write more efficient and scalable React applications.
-- **Debugging:** It helps in identifying and fixing performance bottlenecks in the application.
-- **Leveraging New Features:** Being aware of the upcoming features like the React Compiler enables developers to take full advantage of the latest optimizations and improvements in React.
+- **Эффективная разработка:** знание техник оптимизации позволяет разработчикам писать более эффективные и
+  масштабируемые React-приложения.
+- **Отладка:** это помогает находить и исправлять узкие места в приложении.
+- **Использование новых возможностей:** осведомлённость о грядущих возможностях вроде React Compiler
+  позволяет разработчикам в полной мере пользоваться последними оптимизациями и улучшениями React.
 
-For more information, refer to the [React Compiler documentation](https://react.dev/learn/react-compiler).
+Подробнее см. в [документации React Compiler](https://react.dev/learn/react-compiler).
 
-## Theory 📖
+## Теория 📖
 
-Students are encouraged to explore the following resources:
+Студентам рекомендуется изучить следующие ресурсы:
 
 1. **useCallback, useMemo, React.memo**
-   - [React useCallback - React official documentation](https://react.dev/reference/react/useCallback)
-   - [React useMemo - React official documentation](https://react.dev/reference/react/useMemo)
-   - [React.memo - React official documentation](https://react.dev/reference/react/memo)
+   - [React useCallback — официальная документация React](https://react.dev/reference/react/useCallback)
+   - [React useMemo — официальная документация React](https://react.dev/reference/react/useMemo)
+   - [React.memo — официальная документация React](https://react.dev/reference/react/memo)
 
-2. **React keys**
-   - [Keeping list items in order with key - React official documentation](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key)
+2. **React keys (ключи)**
+   - [Keeping list items in order with key — официальная документация React](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key)
 
 3. **React Profiler**
-   - [React Profiler - React official documentation](https://react.dev/reference/react/Profiler)
+   - [React Profiler — официальная документация React](https://react.dev/reference/react/Profiler)
 
-4. **Code splitting and lazy loading**
-   - [React.lazy() - React official documentation](https://react.dev/reference/react/lazy)
+4. **Разделение кода и ленивая загрузка**
+   - [React.lazy() — официальная документация React](https://react.dev/reference/react/lazy)
    - [Lazy loading in NextJS](https://nextjs.org/docs/pages/building-your-application/optimizing/lazy-loading)
    - [Effortless Speed: Next.js Lazy Loading](https://www.youtube.com/watch?v=vgh1InaRGUQ)
 
-5. **Reconciliation**
+5. **Согласование (reconciliation)**
    - [React reconciliation: how it works and why should we care](https://www.developerway.com/posts/reconciliation-in-react)
 
-6. **Virtualization techniques**
+6. **Техники виртуализации**
    - [react-virtualized vs. react-window)](https://blog.logrocket.com/react-virtualized-vs-react-window)
    - [react-virtualized](https://www.npmjs.com/package/react-virtualized)
    - [react-window](https://www.npmjs.com/package/react-window)
 
 7. **React Dev Tools**
-   - [React Dev Tools - React official documentation](https://react.dev/learn/react-developer-tools)
+   - [React Dev Tools — официальная документация React](https://react.dev/learn/react-developer-tools)
    - [How To Debug React Apps Like A Senior Developer - Web Dev Simplified](https://www.youtube.com/watch?v=l8knG0BPr-o)
