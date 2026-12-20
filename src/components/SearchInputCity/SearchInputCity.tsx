@@ -5,12 +5,13 @@ interface SearchInputCityProps {
   onValueChange: (newValueCity: string) => void;
   cityListData: CityMatch[];
   setWeatherCity: (currentCity: Weather) => void;
+  temperatureUnit: string;
 }
 export function SearchInputCity(props: SearchInputCityProps) {
-  const { value, onValueChange, cityListData, setWeatherCity } = props;
+  const { value, onValueChange, cityListData, setWeatherCity, temperatureUnit } = props;
   return (
     <div className={styles.inputContainer}>
-      <label htmlFor="inputCity">Введите название города</label>
+      <label htmlFor="inputCity">Enter city name</label>
       <input
         className={styles.input}
         type="text"
@@ -29,7 +30,7 @@ export function SearchInputCity(props: SearchInputCityProps) {
                 <button
                   className={styles.dropdownButton}
                   onClick={async () =>
-                    setWeatherCity(await getWeather(city.latitude, city.longitude))
+                    setWeatherCity(await getWeather(city.latitude, city.longitude, temperatureUnit))
                   }
                 >
                   {city.name} {city.country}

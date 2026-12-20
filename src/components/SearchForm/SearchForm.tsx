@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { SearchInputCity } from '../SearchInputCity/SearchInputCity';
 import { WeatherDashbord } from '../WeatherDashbord/WeatherDashbord';
+import { TemperatureUnitSwitcher } from '../TemperatureUnitSwitcher/TemperatureUnitSwitcher';
 
 async function getCity(cityName: string): Promise<CityMatch[]> {
   const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}`);
   if (!response.ok) {
-    throw new Error('Не удалось загрузить город');
+    throw new Error('Failed to load city');
   }
   const data: unknown = await response.json();
 
@@ -21,12 +22,12 @@ async function getCity(cityName: string): Promise<CityMatch[]> {
   return [];
 }
 
-export async function getWeather(latitude: number, longitude: number): Promise<Weather> {
+export async function getWeather(latitude: number, longitude: number, temperatureUnit: string): Promise<Weather> {
   const response = await fetch(
-    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code`,
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&temperature_unit=${temperatureUnit}`,
   );
   if (!response.ok) {
-    throw new Error('Не удалось загрузить погоду');
+    throw new Error('Failed to load weather');
   }
   const data: Weather = await response.json();
 
@@ -54,11 +55,13 @@ export interface Weather {
   };
 }
 
+
+
 export function SearchForm() {
   const [cityName, setCityName] = useState('');
   const [cityListData, setCityListData] = useState<CityMatch[]>([]);
   const [weatherCity, setWeatherCity] = useState<Weather | null>(null);
-
+  const [temperatureUnit, setTemperatureUnit] = useState<string>('celsius')
   return (
     <>
       <form
@@ -72,10 +75,11 @@ export function SearchForm() {
           onValueChange={setCityName}
           cityListData={cityListData}
           setWeatherCity={setWeatherCity}
+          temperatureUnit={temperatureUnit}
         />
-
-        <button type="submit"> отправить</button>
-        <p>город для поиска {}</p>
+        <TemperatureUnitSwitcher setTemperatureUnit={setTemperatureUnit} />
+        <button type="submit">Search</button>
+        <p>City to search: {}</p>
       </form>
       {weatherCity ? <WeatherDashbord weatherCity={weatherCity} /> : null}
     </>
